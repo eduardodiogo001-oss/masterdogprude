@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#cb1420">
+<title>Master Burguer &amp; Dog</title>
+<meta name="description" content="Master Burguer &amp; Dog, em Prudentópolis, Paraná. Veja o cardápio e jogue o nosso jogo.">
+<meta property="og:title" content="Master Burguer &amp; Dog">
+<meta property="og:description" content="Veja o cardápio e jogue o nosso jogo.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="jogo/icone-192.png">
+<style>
+  :root { --vermelho: #cb1420; --escuro: #9f1626; --amarelo: #ffc629; --creme: #fff4dc; --tinta: #3b2430; }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; min-height: 100vh; min-height: 100dvh; background: var(--vermelho); color: var(--tinta); font: bold 17px/1.4 Verdana, "DejaVu Sans", sans-serif; display: grid; grid-template-rows: auto 1fr; }
+  header { text-align: center; padding: 14px 16px 10px; color: var(--creme); }
+  header img { display: block; width: 132px; height: 132px; margin: 0 auto; }
+  h1 { font-size: 23px; line-height: 1.15; margin: 4px 0 2px; }
+  header p { margin: 0; font-size: 15px; color: #ffe0a0; }
+  main { width: 100%; max-width: 940px; margin: 0 auto; padding: 8px 16px 22px; display: grid; gap: 20px; align-content: center; }
+  .aba { display: grid; grid-template-rows: 1fr auto; background: var(--creme); color: inherit; text-decoration: none; border: 4px solid var(--tinta); border-radius: 6px; overflow: hidden; box-shadow: 0 7px 0 var(--tinta); transition: transform .08s, box-shadow .08s; }
+  .aba:active { transform: translateY(5px); box-shadow: 0 2px 0 var(--tinta); }
+  .aba:focus-visible { outline: 4px solid #fff; outline-offset: 4px; }
+  .foto { position: relative; height: 158px; overflow: hidden; border-bottom: 4px solid var(--tinta); image-rendering: auto; }
+  .cardapio .foto { background: repeating-linear-gradient(90deg, #ffc629 0 34px, #ffd65c 34px 68px); display: grid; place-items: center; }
+  .cardapio .foto img { width: min(74%, 290px); }
+  .jogo .foto { background: #54425a url(img/rua.webp) center / cover; }
+  .jogo .foto img { position: absolute; left: 50%; top: 50%; height: 138px; transform: translate(-50%, -50%); animation: anda .5s steps(2) infinite; }
+  @keyframes anda { 50% { margin-top: 2px; } }
+  .texto { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 16px 15px; }
+  .texto strong { display: block; font-size: 25px; line-height: 1.1; margin: 0 0 3px; color: var(--escuro); }
+  .texto small { display: block; margin: 0; font-size: 14px; line-height: 1.35; }
+  .vai { flex: none; background: #4fa35b; color: #fff; border: 3px solid var(--tinta); border-radius: 5px; padding: 11px 15px; font-size: 16px; box-shadow: inset 0 -4px 0 #357a47; }
+  @media (min-width: 760px) { main { grid-template-columns: 1fr 1fr; gap: 28px; } header img { width: 176px; height: 176px; } h1 { font-size: 32px; } .foto { height: 290px; } .jogo .foto img { height: 210px; } .cardapio .foto img { width: 78%; } }
+  @media (prefers-reduced-motion: reduce) { .jogo .foto img { animation: none; } }
+</style>
+</head>
+<body>
+<header>
+  <img src="img/logo.webp" alt="" width="480" height="480">
+  <h1>Master Burguer &amp; Dog</h1>
+  <p>Prudentópolis, Paraná</p>
+</header>
+<main>
+  <a class="aba cardapio" href="https://pedido.brendi.com.br/masterdog/?utm_source=site">
+    <span class="foto"><img src="img/lanche.webp" alt=""></span>
+    <span class="texto"><span><strong>Cardápio</strong><small>Veja os nossos lanches</small></span><span class="vai">Abrir</span></span>
+  </a>
+  <a class="aba jogo" href="jogo/">
+    <span class="foto"><img src="img/motinha.webp" alt=""></span>
+    <span class="texto"><span><strong>Jogo</strong><small>Monte lanches e entregue de motinha</small></span><span class="vai">Jogar</span></span>
+  </a>
+</main>
+</body>
+</html>
