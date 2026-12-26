@@ -43,7 +43,7 @@
     // Pontos de cada cliente, de 0 a 1. A nota do dia é a média. Errar ou deixar cansar vale 0.
     pontos: { rapido: 1, demorado: 0.7 },
     // [nota do dia, quantos clientes a clientela ganha ou perde]
-    curvaDaClientela: [[0.2, -1.25], [0.5, -0.6], [0.6, 0], [0.8, 0.8], [1, 1.15]],
+    curvaDaClientela: [[0.2, -1.25], [0.5, -0.6], [0.6, 0], [0.8, 0.3], [1, 0.45]], // sobe devagar: atendendo sempre bem, mais um a cada dois dias, e a loja só enche depois de um mês
     janelaDeChegada: 115, // segundos em que os clientes chegam
     intervaloMaximo: 20, // segundos entre um e outro: com pouca gente, o dia fica mais curto em vez de parado
     lugares: [1], // quais lugares do balcão a loja usa no começo, a partir do zero: um cliente por vez. As mesas e o salão abrem mais (melhorias.loja.pecas)
@@ -247,7 +247,7 @@
     esqueci: { paciencia: 0.25, magoa: 1.8, fala: 'Poxa, esqueceu?' },
     // Elogio à música: com o rádio da loja, um cliente feliz comenta. cadaDias: no máximo um a cada tantos dias. dura: segundos do balão na tela, para dar tempo de ler.
     elogio: { cadaDias: 2, dura: 2.6, falas: ['Gostei muito das músicas da loja!', 'Que música boa! Deu até vontade de dançar.', 'Adoro as músicas daqui!', 'Essa música é demais!'] },
-    // Uma melhoria por dia: cada uma tem a sua vez de ser novidade, e ninguém compra duas de uma vez.
+    // Por dia, uma melhoria de dinheiro e uma de estrela: cada uma tem a sua vez de ser novidade, e ninguém compra várias de uma vez.
     melhorias: {
       prensa: { nome: 'Chapa de prensa', custos: [1400], valor: 0 },
       cardapio: { nome: 'Cardápio', custos: [350, 1700], valor: 0 },
@@ -546,9 +546,11 @@
   // Quais lugares do balcão esta loja usa.
   const lugaresDe = (niveis = {}) => pecasDaLoja(niveis.loja).filter((p) => p.lugares).at(-1)?.lugares || D.lugares;
   // A melhoria que o dono sugere hoje, ou null com tudo comprado. falta: quanto falta para comprar. segura: comprando, o caixa ainda paga a conta de amanhã.
-  function sugestaoDeMelhoria(estado) {
+  // usadas: { caixa, estrelas }, o que já foi gasto hoje. A sugestão passa para a outra carteira.
+  function sugestaoDeMelhoria(estado, usadas = {}) {
     const { niveis } = estado, vistas = {}, fila = D.sugestoes.filter((id) => (vistas[id] = (vistas[id] || 0) + 1) > (niveis[id] || 0) && !faltaPara(niveis, id));
-    const id = fila.find((x) => carteiraDe(x) === 'estrelas' && comprar(estado, x)) || fila.find((x) => carteiraDe(x) === 'caixa') || fila[0];
+    const de = (carteira) => fila.find((x) => carteiraDe(x) === carteira), daLoja = de('estrelas');
+    const id = (!usadas.estrelas && daLoja && comprar(estado, daLoja) && daLoja) || (!usadas.caixa && de('caixa')) || (!usadas.estrelas && daLoja) || de('caixa') || fila[0];
     if (!id) return null;
     const custo = proximoCusto(niveis, id), depois = comprar(estado, id);
     return { id, custo, falta: Math.max(0, custo - (estado[carteiraDe(id)] || 0)), segura: !!depois && depois.caixa >= contaDoDia(depois.niveis) };
@@ -1936,7 +1938,7 @@ const IMAGENS_DA_RUA = {"imagens/rua-buraco.webp":"data:image/webp;base64,UklGRt
     fiscal: null, // última reação do fiscal: { pose, t }
     abriu: 0, // hora, no relógio do jogo, em que a loja abriu: o carro de som passa logo no começo
     cena: 'titulo', relogio: 0, pausado: false, som: salvo.som !== false, musica: salvo.musica !== false, recorde: salvo.recorde || 0, recordeDias: salvo.recordeDias || 0, novoRecorde: false,
-    dia: 1, tentativas: 0, convidado: null, caixa: D.caixaInicial, clientela: D.clientelaInicial, niveis: {}, chamaAjudante: true, feitos: {}, servico: null, estrelas: 0, perfeitos: 0, amizade: {}, gostos: {}, cartas: null, defeito: null, aulas: {}, fregues: null, entrega: null, entregaEm: null, jaPediram: [], missao: null, missoesVistas: [], comprouEm: null, elogioEm: null, pagina: 0, melhorSequencia: salvo.melhorSequencia || 0, fechamento: null, faixa: null, efeitos: [], tremor: 0, sinoTocado: 0,
+    dia: 1, tentativas: 0, convidado: null, caixa: D.caixaInicial, clientela: D.clientelaInicial, niveis: {}, chamaAjudante: true, feitos: {}, servico: null, estrelas: 0, perfeitos: 0, amizade: {}, gostos: {}, cartas: null, defeito: null, aulas: {}, fregues: null, entrega: null, entregaEm: null, jaPediram: [], missao: null, missoesVistas: [], comprouEm: {}, elogioEm: null, pagina: 0, melhorSequencia: salvo.melhorSequencia || 0, fechamento: null, faixa: null, efeitos: [], tremor: 0, sinoTocado: 0,
   };
   let botoes = [];
 
@@ -2018,7 +2020,7 @@ const IMAGENS_DA_RUA = {"imagens/rua-buraco.webp":"data:image/webp;base64,UklGRt
   // ---------- Fluxo ----------
   function novoJogo() {
     contar('comecou-partida');
-    Object.assign(jogo, { dia: 1, tentativas: 0, convidado: null, caixa: D.caixaInicial, clientela: D.clientelaInicial, niveis: {}, chamaAjudante: true, feitos: {}, estrelas: 0, perfeitos: 0, amizade: {}, gostos: R.completarGostos(), cartas: null, defeito: null, aulas: {}, fregues: null, entrega: null, entregaEm: null, jaPediram: [], missao: null, missoesVistas: [], comprouEm: null, elogioEm: null, pagina: 0, novoRecorde: false, cena: 'manha' });
+    Object.assign(jogo, { dia: 1, tentativas: 0, convidado: null, caixa: D.caixaInicial, clientela: D.clientelaInicial, niveis: {}, chamaAjudante: true, feitos: {}, estrelas: 0, perfeitos: 0, amizade: {}, gostos: R.completarGostos(), cartas: null, defeito: null, aulas: {}, fregues: null, entrega: null, entregaEm: null, jaPediram: [], missao: null, missoesVistas: [], comprouEm: {}, elogioEm: null, pagina: 0, novoRecorde: false, cena: 'manha' });
     gravar({ partida: null });
     if (RICO) { Object.assign(jogo, { dia: 5, caixa: 50000, clientela: 16, estrelas: 99, feitos: { dog: 9, bacon: 9, nachos: 9, prensado: 9, bebida: 9, fritas: 9 }, cena: 'melhorias' }); salvarPartida(jogo.dia); }
     else abrirLoja(); // no dia 1, o dono recebe o jogador direto no balcão
@@ -2041,7 +2043,7 @@ const IMAGENS_DA_RUA = {"imagens/rua-buraco.webp":"data:image/webp;base64,UklGRt
     const antiga = !p.reforma, pacotes = antiga ? niveis.loja || 0 : 0;
     const ultima = p.peca || (antiga ? ['mesas', 'mesas', 'salao', 'desenhos'][pacotes] : ['', 'varal', 'mesas', 'vasos', 'luminarias', 'salao', ...(p.reforma < 3 ? [] : ['letreiro']), 'desenhos'][niveis.loja || 0]);
     niveis.loja = D.melhorias.loja.pecas.findIndex((x) => x.id === ultima) + 1;
-    Object.assign(jogo, { dia: p.dia, tentativas: p.tentativas || 0, convidado: p.convidado || null, caixa: p.caixa + devolvido, clientela, niveis, chamaAjudante: p.chamaAjudante !== false, feitos: p.feitos || { prensado: p.prensadosFeitos || 0 }, estrelas: (p.estrelas || 0) + (pacotes === 1 ? 6 : 0), perfeitos: p.perfeitos || 0, amizade: p.amizade || {}, gostos: R.completarGostos(p.gostos), cartas: p.cartas?.opcoes.every((c) => D.cartas[c.id]) ? p.cartas : null, defeito: D.defeitos.lista[p.defeito?.id] || p.defeito?.id === null ? { custo: p.defeito.id ? R.custoDoConserto(p.defeito.id, p.caixa) : 0, ...p.defeito } : null, aulas: { ...p.aulas, ...(antiga && { sino: 1 }) }, entregaEm: p.entregaEm ?? null, jaPediram: p.jaPediram || [], missao: p.missao || null, missoesVistas: p.missoesVistas || [], comprouEm: p.comprouEm ?? null, elogioEm: p.elogioEm ?? null, entrega: null, fregues: null, pagina: 0, cena: 'melhorias' });
+    Object.assign(jogo, { dia: p.dia, tentativas: p.tentativas || 0, convidado: p.convidado || null, caixa: p.caixa + devolvido, clientela, niveis, chamaAjudante: p.chamaAjudante !== false, feitos: p.feitos || { prensado: p.prensadosFeitos || 0 }, estrelas: (p.estrelas || 0) + (pacotes === 1 ? 6 : 0), perfeitos: p.perfeitos || 0, amizade: p.amizade || {}, gostos: R.completarGostos(p.gostos), cartas: p.cartas?.opcoes.every((c) => D.cartas[c.id]) ? p.cartas : null, defeito: D.defeitos.lista[p.defeito?.id] || p.defeito?.id === null ? { custo: p.defeito.id ? R.custoDoConserto(p.defeito.id, p.caixa) : 0, ...p.defeito } : null, aulas: { ...p.aulas, ...(antiga && { sino: 1 }) }, entregaEm: p.entregaEm ?? null, jaPediram: p.jaPediram || [], missao: p.missao || null, missoesVistas: p.missoesVistas || [], comprouEm: typeof p.comprouEm === 'object' ? p.comprouEm || {} : { caixa: p.comprouEm, estrelas: p.comprouEm }, elogioEm: p.elogioEm ?? null, entrega: null, fregues: null, pagina: 0, cena: 'melhorias' });
     salvarPartida(jogo.dia); // quem não tinha lanche fixo sorteado acabou de ganhar
   }
   // ---------- Carta do dia ----------
@@ -2099,14 +2101,15 @@ const IMAGENS_DA_RUA = {"imagens/rua-buraco.webp":"data:image/webp;base64,UklGRt
     Object.assign(jogo, { cena: 'servico', abriu: jogo.relogio, fiscal: null, fim: null, efeitos: [], faixa: null, depois: null, pausado: false, caderninho: false });
     [523, 659, 784].forEach((f, i) => bip(f, 0.12, 'triangle', 0.08, i * 0.09));
   }
-  // Uma melhoria por dia. A partida de teste não tem esse limite.
-  const jaComprouHoje = () => !RICO && jogo.comprouEm === jogo.dia;
+  // Por dia, uma melhoria paga em dinheiro e uma em estrelas. jogo.comprouEm: { caixa, estrelas }, o dia da última de cada. A partida de teste não tem esse limite.
+  const jaComprouHoje = (id) => !RICO && jogo.comprouEm[R.carteiraDe(id)] === jogo.dia;
+  const usadasHoje = () => ({ caixa: jaComprouHoje('delivery'), estrelas: jaComprouHoje('loja') });
   function comprar(id) {
-    if (jaComprouHoje()) return;
+    if (jaComprouHoje(id)) return;
     const depois = R.comprar(jogo, id);
     if (!depois) return;
     Object.assign(jogo, depois); // também desconta as estrelas, quando é com elas que se paga
-    jogo.comprouEm = jogo.dia;
+    jogo.comprouEm = { ...jogo.comprouEm, [R.carteiraDe(id)]: jogo.dia };
     contar(`comprou-${id}-${jogo.niveis[id]}`);
     if (id === 'ajudante') jogo.chamaAjudante = true;
     if (id === 'delivery') jogo.entregaEm = null; // comprou: a motinha sai no fim deste mesmo dia
@@ -2407,7 +2410,7 @@ const IMAGENS_DA_RUA = {"imagens/rua-buraco.webp":"data:image/webp;base64,UklGRt
     if (custo === null) { A.bloco(g, x, y, w, h, '#d9f2cf', C.verdeEsc); A.visto(g, cx - 5.5, cy - 5.5); }
     else if (falta) { A.bloco(g, x, y, w, h, C.inox, '#8d8a90'); txt(falta === 'delivery' ? 'Precisa do' : 'Precisa da', cx, cy - 6, 7.5, '#6d6a72', 'center'); txt(D.melhorias[falta].nome.toLowerCase(), cx, cy + 6, 7.5, '#6d6a72', 'center'); }
     else if (tem < custo) { A.bloco(g, x, y, w, h, C.inox, '#8d8a90'); preco(cy - 6, 11, '#6d6a72'); const falta = `faltam ${emEstrelas ? custo - tem : reais(custo - tem)}`; txt(falta, cx, cy + 9, cabe(falta, w - 6, 7), '#6d6a72', 'center'); }
-    else if (jaComprouHoje()) { A.bloco(g, x, y, w, h, C.inox, '#8d8a90'); preco(cy - 6, 11, '#6d6a72'); txt('amanhã', cx, cy + 8.5, 9, C.verdeEsc, 'center'); }
+    else if (jaComprouHoje(id)) { A.bloco(g, x, y, w, h, C.inox, '#8d8a90'); preco(cy - 6, 11, '#6d6a72'); txt('amanhã', cx, cy + 8.5, 9, C.verdeEsc, 'center'); }
     else { botao('', x, y, w, h, () => comprar(id)); preco(cy - 1, 11.5, C.branco); }
   }
   // A primeira tela traz só a sugestão do dono. "Melhorias" abre um caderninho com duas abas, que rolam com o dedo: a cozinha, paga em dinheiro, e a loja, paga em estrelas.
@@ -2484,14 +2487,14 @@ const IMAGENS_DA_RUA = {"imagens/rua-buraco.webp":"data:image/webp;base64,UklGRt
   }
   // Uma melhoria só, bem grande, com o conselho do dono sobre o dinheiro.
   function sugestaoDoDono(cartoes) {
-    const s = R.sugestaoDeMelhoria(jogo);
+    const s = R.sugestaoDeMelhoria(jogo, usadasHoje());
     A.bloco(g, 18, 66, 234, 262, C.branco, C.amareloEsc);
     if (!s) { figuraEm('logo', 80, 100, 110); paragrafo('A loja está completa. Parabéns!', 135, 240, 190, 14, C.verdeEsc); return; }
     const [textos, desenho] = cartoes[s.id], k = 2.4;
     g.save(); g.translate(135 - 23 * k, 74); g.scale(k, k); desenho(0, 0); g.restore();
     txt(nomeDaMelhoria(s.id), 135, 203, cabe(nomeDaMelhoria(s.id), 222, 17), C.vermelhoEsc, 'center');
     textos.forEach((x, i) => txt(x, 135, 222 + i * 14.5, cabe(x, 214, 12), C.texto, 'center'));
-    if (!s.falta) txt(jaComprouHoje() ? 'Uma melhoria por dia!' : 'Já dá para comprar!', 135, 264, 11.5, C.verdeEsc, 'center');
+    if (!s.falta) txt(jaComprouHoje(s.id) ? 'Já dá! Volte amanhã.' : 'Já dá para comprar!', 135, 264, 11.5, C.verdeEsc, 'center');
     else { A.ret(g, 60, 259, 150, 11, C.contorno); A.ret(g, 61, 260, 148, 9, C.creme2); A.ret(g, 61, 260, 148 * Math.max(0, 1 - s.falta / s.custo), 9, C.verde); } // quanto já juntou
     botaoComprar(s.id, 60, 279, 150, 40);
   }
@@ -2508,7 +2511,7 @@ const IMAGENS_DA_RUA = {"imagens/rua-buraco.webp":"data:image/webp;base64,UklGRt
       else txt(reais(jogo.caixa), 250, 44, cabe(reais(jogo.caixa), 78, 13), C.texto, 'right');
       A.bloco(g, 11, 57, 248, 309, C.branco, C.amareloEsc);
       Object.entries(ABAS).forEach(([aba, [nome, ids]], k) => {
-        const x = 14 + k * 78, aberta = aba === jogo.aba, y = aberta ? 28 : 33, podeComprar = !jaComprouHoje() && (aba === 'loja' ? ['loja'] : ids).some((id) => R.comprar(jogo, id));
+        const x = 14 + k * 78, aberta = aba === jogo.aba, y = aberta ? 28 : 33, podeComprar = (aba === 'loja' ? ['loja'] : ids).some((id) => !jaComprouHoje(id) && R.comprar(jogo, id));
         A.bloco(g, x, y, 75, 61 - y, aberta ? C.branco : C.amarelo, C.amareloEsc);
         if (aberta) A.ret(g, x + 1, 56, 73, 5, C.branco); // a aba aberta emenda na folha
         else A.ret(g, x - 1, 57, 77, 1, C.contorno);
@@ -2561,7 +2564,7 @@ const IMAGENS_DA_RUA = {"imagens/rua-buraco.webp":"data:image/webp;base64,UklGRt
     if (jogo.pagina === 2) albumDeFregueses();
     if (jogo.pagina === 0) {
       sugestaoDoDono(CARTOES);
-      botao('Melhorias', 20, 372, 112, 32, irPara(1, R.sugestaoDeMelhoria(jogo)?.id === 'loja' ? 'loja' : 'cozinha'), C.amarelo, C.amareloEsc);
+      botao('Melhorias', 20, 372, 112, 32, irPara(1, R.sugestaoDeMelhoria(jogo, usadasHoje())?.id === 'loja' ? 'loja' : 'cozinha'), C.amarelo, C.amareloEsc);
       if (clientesLiberados()) botao('Clientes', 138, 372, 112, 32, irPara(2), C.amarelo, C.amareloEsc);
       else { // cinza e com cadeado até o dono ensinar para que serve
         botao('', 138, 372, 112, 32, () => bip(180, 0.12, 'triangle', 0.06), '#d5d0cc', '#a59f9c');
