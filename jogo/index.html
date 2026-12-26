@@ -126,7 +126,7 @@
       ] },
     },
     // A fila de sugestões da tela de melhorias. O dono sugere a primeira que ainda falta; a da loja, paga em estrelas, passa na frente quando já dá para comprar.
-    sugestoes: ['delivery', 'cardapio', 'ajudante', 'embalagem', 'loja', 'geladeira', 'prensa', 'fritura', 'loja', 'embalagem', 'loja', 'cardapio', 'ajudante', 'loja', 'motoboy', 'delivery', 'loja', 'embalagem', 'ajudante', 'delivery', 'loja'],
+    sugestoes: ['delivery', 'cardapio', 'ajudante', 'embalagem', 'loja', 'geladeira', 'prensa', 'fritura', 'loja', 'embalagem', 'loja', 'cardapio', 'ajudante', 'loja', 'motoboy', 'delivery', 'loja', 'embalagem', 'ajudante', 'loja', 'delivery', 'loja'],
     // O dono volta no fim de cada dia, com um recado sobre como foi. Um por dia, em rodízio. {lucro}: quanto sobrou.
     // muitosProblemas: parte dos clientes que saiu sem o pedido certo, a partir da qual o dia foi ruim.
     recados: {
@@ -200,13 +200,13 @@
     },
     // Imprevistos: de vez em quando, algo quebra antes de abrir. O jogador paga o conserto ou fica sem aquilo no dia, e no outro dia a pergunta volta.
     // desdeDia: o primeiro dia em que pode acontecer. chance: em cada dia. descanso: dias de folga depois de uma quebra. dobraCom: a cada tanto no caixa, o conserto custa mais uma vez o preço de base, até `teto` vezes. O teto existe para sempre valer a pena consertar.
-    // custo: do conserto com o caixa vazio, cobrado no fechamento. movimento: parte dos clientes que vem enquanto não conserta. O resto só quebra se a loja tiver a melhoria de mesmo nome.
+    // custo: do conserto com o caixa vazio, cobrado no fechamento. movimento: parte dos clientes que vem enquanto não conserta. loja: só quebra com esta peça da reforma já comprada. O resto só quebra se a loja tiver a melhoria de mesmo nome.
     defeitos: { desdeDia: 7, chance: 0.5, descanso: 2, dobraCom: 750, teto: 4, lista: {
       geladeira: { nome: 'A geladeira pifou!', ainda: 'A geladeira continua parada', sem: 'Sem conserto, hoje não tem bebida.', custo: 60, conta: 'Conserto da geladeira' },
       fritura: { nome: 'A fritadeira queimou!', ainda: 'A fritadeira continua parada', sem: 'Sem conserto, hoje não tem fritas.', custo: 75, conta: 'Conserto da fritadeira' },
       prensa: { nome: 'A chapa não esquenta!', ainda: 'A chapa continua fria', sem: 'Sem conserto, hoje não tem prensado.', custo: 45, conta: 'Conserto da chapa' },
       delivery: { nome: 'Furou o pneu da moto!', ainda: 'A moto continua parada', sem: 'Sem conserto, hoje não tem delivery.', custo: 35, conta: 'Pneu da moto' },
-      letreiro: { nome: 'O letreiro apagou!', ainda: 'O letreiro continua apagado', sem: 'Sem conserto, vêm 15% menos clientes.', custo: 40, conta: 'Conserto do letreiro', movimento: 0.85, sempre: true },
+      letreiro: { nome: 'O letreiro apagou!', ainda: 'O letreiro continua apagado', sem: 'Sem conserto, vêm 15% menos clientes.', custo: 40, conta: 'Conserto do letreiro', movimento: 0.85, loja: 6 },
     } },
     // Horário de pico: no meio do expediente, parte dos clientes do dia chega de uma vez.
     // parte: quanto do movimento, entre min e max pessoas. intervalo: segundos entre um e outro na porta.
@@ -254,18 +254,19 @@
       motoboy: { nome: 'Motoboy', custos: [900], valor: 0, requer: ['delivery'] },
       // A reforma da loja, uma peça por vez, paga com as estrelas ganhas no fim dos dias.
       // icone: o desenho do cartão. Os objetos da calçada são os mesmos que vão para a cena.
-      loja: { nome: 'Loja', custos: [4, 6, 8, 10, 20, 28], valor: 0, moeda: 'estrelas', pecas: [
+      loja: { nome: 'Loja', custos: [4, 6, 8, 10, 20, 24, 28], valor: 0, moeda: 'estrelas', pecas: [
         { nome: 'Varal de luzes', icone: 'loja-varal' },
         { nome: 'Mesas na calçada', icone: 'loja-mesa' },
         { nome: 'Vasos de planta', icone: 'loja-vaso' },
         { nome: 'Luminárias', icone: 'loja-luminaria' },
         { nome: 'Salão com sofás', icone: 'loja-sofas' },
+        { nome: 'Letreiro luminoso', icone: 'logo', brilha: true, clientes: 0.1 }, // não muda a cena: só chama mais gente que as outras peças
         { nome: 'Desenhos na parede', icone: 'loja-desenhos' },
       ] },
     },
     calmaPorEmbalagem: 0.1, // e quanto a mais o cliente espera, em cada nível, de tão feliz com a caixinha
     gorjetaPorEmbalagem: 0.1, // quanto cada nível da embalagem soma à chance de gorjeta: 20%, 30%, 40%, 50%
-    clientesPorNivelDeLoja: 0.04, // cada peça da reforma traz 4% mais clientes por dia
+    clientesPorNivelDeLoja: 0.04, // cada peça da reforma traz 4% mais clientes por dia, menos a que diz outro valor em `clientes`
     pesoDaNovidade: 2, // o lanche mais novo do cardápio é o mais pedido: vale isto no lugar do `peso` dele, até chegar outro
     // Prensado, bebida e fritas logo depois da compra: quase todos pedem (chance), até o jogador já ter entregado `ate`. Dá uns três dias. Uma novidade por vez.
     novidade: { chance: 0.8, ate: 20 },
@@ -495,8 +496,8 @@
   function sortearDefeito({ niveis, dia, carta = null, quebrou = -99 }, rng = Math.random) {
     const { desdeDia, chance, descanso, lista } = D.defeitos;
     if (dia < desdeDia || dia - quebrou <= descanso || rng() >= chance) return null;
-    const anunciado = carta?.produto && (D.produtos[carta.produto].requer || carta.produto), ids = Object.keys(lista).filter((id) => (lista[id].sempre || niveis[id]) && id !== anunciado);
-    return ids[Math.floor(rng() * ids.length)];
+    const anunciado = carta?.produto && (D.produtos[carta.produto].requer || carta.produto), ids = Object.keys(lista).filter((id) => (lista[id].loja ? (niveis.loja || 0) >= lista[id].loja : niveis[id]) && id !== anunciado);
+    return ids[Math.floor(rng() * ids.length)] || null; // no começo, a loja não tem nada para quebrar
   }
   // Como a loja funciona com algo parado: a máquina quebrada conta como se não existisse.
   const semOQueParou = (niveis, id) => (id && niveis[id] ? { ...niveis, [id]: 0 } : niveis);
@@ -511,7 +512,9 @@
   // Corações do freguês, conforme os pedidos certos que ele já recebeu.
   const coracoes = (visitas = 0) => D.amizade.visitas.filter((n) => visitas >= n).length;
 
-  const clientesDoDia = (clientela, nivelLoja = 0, carta = null) => Math.round(clientela * (1 + nivelLoja * D.clientesPorNivelDeLoja) * (efeitoDe(carta).clientes || 1));
+  // O que as peças da reforma já compradas trazem de clientes a mais, em partes de 1
+  const chamarizDaLoja = (nivel = 0) => somar(D.melhorias.loja.pecas.slice(0, nivel), (p) => p.clientes ?? D.clientesPorNivelDeLoja);
+  const clientesDoDia = (clientela, nivelLoja = 0, carta = null) => Math.round(clientela * (1 + chamarizDaLoja(nivelLoja)) * (efeitoDe(carta).clientes || 1));
 
   const clientesNoPico = (dia, n) => (dia < D.pico.desdeDia ? 0 : Math.max(D.pico.min, Math.min(D.pico.max, Math.round(n * D.pico.parte))));
 
@@ -1253,7 +1256,7 @@ const IMAGENS_DA_LOJA = {"imagens/ajudante.webp":"data:image/webp;base64,UklGRrQ
   const situacao = () => (falhou ? 'erro' : NOMES.every((n) => imagens[n]) ? 'pronta' : 'carregando');
   // A loja em cada nível da melhoria, uma peça a mais por vez. No salão, a porta e o varal ficam longe e já vêm na arte: só entram os logos, pequenos, nos vidros.
   const LOJAS = [{ fundo: 'fundo-0' }, { fundo: 'fundo-0', varal: true }, { fundo: 'fundo-0', varal: true, mesas: true }, { fundo: 'fundo-0', varal: true, mesas: true, vasos: true },
-    { fundo: 'fundo-0', varal: true, mesas: true, vasos: true, luminarias: true }, { fundo: 'fundo-3', salao: true, lisa: true }, { fundo: 'fundo-3', salao: true }];
+    { fundo: 'fundo-0', varal: true, mesas: true, vasos: true, luminarias: true }, { fundo: 'fundo-3', salao: true, lisa: true }, { fundo: 'fundo-3', salao: true, lisa: true }, { fundo: 'fundo-3', salao: true }]; // a penúltima é o letreiro, que não muda a cena
   // Cada objeto é um desenho separado (ferramentas/preparar-calcada.py), posto do lado esquerdo e espelhado do direito.
   // cx: meio dele. pe: onde encosta no chão. alto: altura. sombra: largura da sombra no chão.
   const OBJETOS = { mesas: { nome: 'mesa', cx: 73, pe: 225, alto: 74, sombra: 54 }, vasos: { nome: 'vaso', cx: 32, pe: 230, alto: 35, sombra: 17 }, luminarias: { nome: 'luminaria', cx: 13, pe: 128, alto: 28 } };
@@ -1973,7 +1976,7 @@ const IMAGENS_DA_RUA = {"imagens/rua-buraco.webp":"data:image/webp;base64,UklGRt
   const clientelaDeHoje = () => R.movimentoCom(jogo.clientela, parado());
   // Em dia de folga, a loja funciona como se não tivesse ajudante, e o mesmo vale para a máquina quebrada. O nível continua guardado.
   const niveisDeHoje = () => R.semOQueParou(jogo.chamaAjudante ? jogo.niveis : { ...jogo.niveis, ajudante: 0 }, parado());
-  const salvarPartida = (dia) => gravar({ partida: { dia, tentativas: jogo.tentativas, convidado: jogo.convidado, caixa: jogo.caixa, clientela: jogo.clientela, niveis: jogo.niveis, chamaAjudante: jogo.chamaAjudante, feitos: jogo.feitos, estrelas: jogo.estrelas, perfeitos: jogo.perfeitos, amizade: jogo.amizade, gostos: jogo.gostos, cartas: jogo.cartas, defeito: jogo.defeito, aulas: jogo.aulas, entregaEm: jogo.entregaEm, jaPediram: jogo.jaPediram, missao: jogo.missao, missoesVistas: jogo.missoesVistas, comprouEm: jogo.comprouEm, reforma: 2 } });
+  const salvarPartida = (dia) => gravar({ partida: { dia, tentativas: jogo.tentativas, convidado: jogo.convidado, caixa: jogo.caixa, clientela: jogo.clientela, niveis: jogo.niveis, chamaAjudante: jogo.chamaAjudante, feitos: jogo.feitos, estrelas: jogo.estrelas, perfeitos: jogo.perfeitos, amizade: jogo.amizade, gostos: jogo.gostos, cartas: jogo.cartas, defeito: jogo.defeito, aulas: jogo.aulas, entregaEm: jogo.entregaEm, jaPediram: jogo.jaPediram, missao: jogo.missao, missoesVistas: jogo.missoesVistas, comprouEm: jogo.comprouEm, reforma: 3 } });
   function continuar(p) {
     contar('continuou-partida');
     // Antes da nota de atendimento, vinha um cliente a mais por dia.
@@ -1981,7 +1984,8 @@ const IMAGENS_DA_RUA = {"imagens/rua-buraco.webp":"data:image/webp;base64,UklGRt
     // A estufa saiu do jogo: quem já tinha comprado recebe o dinheiro de volta.
     const { estufa = 0, ...niveis } = p.niveis || {}, devolvido = [0, 80, 240, 560][estufa] || 0;
     // Antes a loja começava com dois lugares no balcão e melhorava em 3 pacotes, de 16, 24 e 36 estrelas. Quem já jogava não perde lugar nenhum: ganha as peças que faltam, e as 6 estrelas que sobram do primeiro pacote voltam.
-    const antiga = !p.reforma, pacotes = antiga ? niveis.loja || 0 : 0; if (antiga) niveis.loja = [2, 2, 5, 6][pacotes];
+    const antiga = !p.reforma, pacotes = antiga ? niveis.loja || 0 : 0; if (antiga) niveis.loja = [2, 2, 5, 7][pacotes];
+    if (p.reforma < 3 && niveis.loja === 6) niveis.loja = 7; // já tinha os desenhos na parede quando o letreiro entrou no meio: ganha o letreiro
     niveis.loja = Math.min(niveis.loja || 0, D.melhorias.loja.custos.length);
     Object.assign(jogo, { dia: p.dia, tentativas: p.tentativas || 0, convidado: p.convidado || null, caixa: p.caixa + devolvido, clientela, niveis, chamaAjudante: p.chamaAjudante !== false, feitos: p.feitos || { prensado: p.prensadosFeitos || 0 }, estrelas: (p.estrelas || 0) + (pacotes === 1 ? 6 : 0), perfeitos: p.perfeitos || 0, amizade: p.amizade || {}, gostos: R.completarGostos(p.gostos), cartas: p.cartas?.opcoes.every((c) => D.cartas[c.id]) ? p.cartas : null, defeito: D.defeitos.lista[p.defeito?.id] || p.defeito?.id === null ? { custo: p.defeito.id ? R.custoDoConserto(p.defeito.id, p.caixa) : 0, ...p.defeito } : null, aulas: { ...p.aulas, ...(antiga && { sino: 1 }) }, entregaEm: p.entregaEm ?? null, jaPediram: p.jaPediram || [], missao: p.missao || null, missoesVistas: p.missoesVistas || [], comprouEm: p.comprouEm ?? null, entrega: null, fregues: null, pagina: 0, cena: 'melhorias' });
     salvarPartida(jogo.dia); // quem não tinha lanche fixo sorteado acabou de ganhar
@@ -2398,8 +2402,15 @@ const IMAGENS_DA_RUA = {"imagens/rua-buraco.webp":"data:image/webp;base64,UklGRt
   const PECAS_DA_LOJA = D.melhorias.loja.pecas, pecaDeAgora = () => Math.min(jogo.niveis.loja || 0, PECAS_DA_LOJA.length - 1);
   const nomeDaMelhoria = (id) => (id === 'loja' ? PECAS_DA_LOJA[pecaDeAgora()].nome : D.melhorias[id].nome);
   // O que a peça i traz
-  const textosDaPeca = (i) => { const cabem = (loja) => R.lugaresDe({ loja }).length; return [...(cabem(i + 1) > cabem(i) ? [`Cabem ${cabem(i + 1)} clientes`] : []), 'Vem mais gente']; };
-  const fotoDaPeca = (i, x, y) => figuraEm(PECAS_DA_LOJA[i].icone, x, y - 1, 46);
+  const textosDaPeca = (i) => { const cabem = (loja) => R.lugaresDe({ loja }).length; return [...(cabem(i + 1) > cabem(i) ? [`Cabem ${cabem(i + 1)} clientes`] : []), PECAS_DA_LOJA[i].clientes ? 'Vem muita gente!' : 'Vem mais gente']; };
+  function fotoDaPeca(i, x, y) {
+    if (PECAS_DA_LOJA[i].brilha) { // letreiro aceso: a luz em volta pulsa devagar
+      const forca = 0.75 + 0.25 * Math.sin(jogo.relogio * 3), luz = g.createRadialGradient(x + 23, y + 22, 8, x + 23, y + 22, 28), antes = g.globalAlpha;
+      luz.addColorStop(0, 'rgba(255,214,60,.95)'); luz.addColorStop(0.6, 'rgba(255,205,50,.6)'); luz.addColorStop(1, 'rgba(255,205,50,0)');
+      g.globalAlpha = antes * forca; g.fillStyle = luz; g.fillRect(x - 5, y - 6, 56, 56); g.globalAlpha = antes;
+    }
+    figuraEm(PECAS_DA_LOJA[i].icone, x, y - 1, 46);
+  }
   // Uma melhoria só, bem grande, com o conselho do dono sobre o dinheiro.
   function sugestaoDoDono(cartoes) {
     const s = R.sugestaoDeMelhoria(jogo);
