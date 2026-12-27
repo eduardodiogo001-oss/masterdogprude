@@ -13,7 +13,8 @@ async function guardarJogo(pagina) {
     for (let a; (a = fila.shift());) if (!(await cofre.match(a))) await cofre.add(a);
   }));
   await cofre.put('./', pagina);
-  const valem = new Set(['./', ...lista].map((a) => new URL(a, self.registration.scope).href));
+  const musicas = texto.match(/musicas\/[\w-]+\.mp3\?v=\w+/g) || []; // não baixa todas: só guarda as que já tocaram
+  const valem = new Set(['./', ...lista, ...musicas].map((a) => new URL(a, self.registration.scope).href));
   for (const p of await cofre.keys()) if (!valem.has(p.url)) await cofre.delete(p);
   for (const n of await caches.keys()) if (n.startsWith('master-dog-') && n !== COFRE) await caches.delete(n); // a cópia antiga, com tudo em um arquivo só
 }
@@ -33,9 +34,17 @@ async function abrirJogo(e) {
   }).catch(() => {}));
   return Promise.race([rede.catch(() => guardado.clone()), new Promise((ok) => setTimeout(() => { abriuCopia = true; ok(guardado.clone()); }, ESPERA))]);
 }
+// A música do dia é guardada na primeira vez que toca
+async function tocarMusica(request) {
+  const guardada = await caches.match(request); if (guardada) return guardada;
+  const r = await fetch(request);
+  if (r.ok) { const copia = r.clone(); caches.open(COFRE).then((c) => c.put(request, copia)).catch(() => {}); }
+  return r;
+}
 self.addEventListener('fetch', (e) => {
   const { request } = e;
   if (request.method !== 'GET' || new URL(request.url).origin !== location.origin) return;
   if (request.mode === 'navigate') e.respondWith(abrirJogo(e));
+  else if (request.url.includes('/musicas/')) e.respondWith(tocarMusica(request));
   else e.respondWith(caches.match(request).then((r) => r || fetch(request)));
 });
