@@ -1,19 +1,37 @@
 // Guarda o jogo no aparelho, para abrir sem internet. Com internet, busca sempre a versão mais nova.
-const COFRE = 'master-dog-1', ESPERA = 4000; // ms até usar a cópia guardada, se a rede estiver lenta
-const ARQUIVOS = ['./', 'manifest.webmanifest', 'icone-192.png', 'icone-512.png'];
-self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(COFRE).then((c) => c.addAll(ARQUIVOS))); });
-self.addEventListener('activate', (e) => e.waitUntil(caches.keys()
-  .then((nomes) => Promise.all(nomes.filter((n) => n.startsWith('master-dog-') && n !== COFRE).map((n) => caches.delete(n))))
-  .then(() => self.clients.claim())));
+// As imagens têm ?v= no endereço, que muda quando a imagem muda. Por isso, as guardadas valem para sempre e só as novas são baixadas.
+const COFRE = 'master-dog-2', ESPERA = 4000; // ms até usar a cópia guardada, se a rede estiver lenta
+const ARQUIVOS = ['manifest.webmanifest', 'icone-192.png', 'icone-512.png'];
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+
+// Guarda a página e todas as imagens dela. A página entra por último: se a internet cair no meio, a cópia de antes continua inteira.
+async function guardarJogo(pagina) {
+  const cofre = await caches.open(COFRE), texto = await pagina.clone().text();
+  const lista = [...new Set(texto.match(/imagens\/[\w-]+\.webp\?v=\w+/g) || []), ...ARQUIVOS], fila = [...lista];
+  await Promise.all(Array.from({ length: 6 }, async () => {
+    for (let a; (a = fila.shift());) if (!(await cofre.match(a))) await cofre.add(a);
+  }));
+  await cofre.put('./', pagina);
+  const valem = new Set(['./', ...lista].map((a) => new URL(a, self.registration.scope).href));
+  for (const p of await cofre.keys()) if (!valem.has(p.url)) await cofre.delete(p);
+  for (const n of await caches.keys()) if (n.startsWith('master-dog-') && n !== COFRE) await caches.delete(n); // a cópia antiga, com tudo em um arquivo só
+}
+const buscarPagina = async () => { const r = await fetch('./', { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); return r; };
+// A página avisa quando já baixou todas as imagens. Antes disso, guardar disputaria a internet com o jogo.
+self.addEventListener('message', (e) => { if (e.data === 'guardar') e.waitUntil(buscarPagina().then(guardarJogo).catch(() => {})); });
 
 async function abrirJogo(e) {
-  const cofre = await caches.open(COFRE), guardado = await cofre.match('./');
-  const rede = fetch('./', { cache: 'no-cache' }).then(async (r) => { if (!r.ok) throw new Error(r.status); await cofre.put('./', r.clone()); return r; });
+  const guardado = await caches.match('./'), rede = buscarPagina();
   if (!guardado) return rede;
-  // Se a cópia abrir antes, a nova fica guardada e a página é avisada: na tela inicial, ela se recarrega sozinha.
+  // Se a cópia abrir antes, a nova é guardada e a página é avisada: na tela inicial, ela se recarrega sozinha.
   let abriuCopia = false; const marca = (r) => r.headers.get('etag') || r.headers.get('last-modified');
-  e.waitUntil(rede.then(async (r) => { if (abriuCopia && marca(r) && marca(r) !== marca(guardado)) for (const c of await self.clients.matchAll({ type: 'window', includeUncontrolled: true })) c.postMessage('versao-nova'); }).catch(() => {}));
-  return Promise.race([rede.catch(() => guardado), new Promise((ok) => setTimeout(() => { abriuCopia = true; ok(guardado.clone()); }, ESPERA))]);
+  e.waitUntil(rede.then(async (r) => {
+    if (!abriuCopia || !marca(r) || marca(r) === marca(guardado)) return;
+    await guardarJogo(r.clone());
+    for (const c of await self.clients.matchAll({ type: 'window', includeUncontrolled: true })) c.postMessage('versao-nova');
+  }).catch(() => {}));
+  return Promise.race([rede.catch(() => guardado.clone()), new Promise((ok) => setTimeout(() => { abriuCopia = true; ok(guardado.clone()); }, ESPERA))]);
 }
 self.addEventListener('fetch', (e) => {
   const { request } = e;
