@@ -18,12 +18,13 @@ async function guardarJogo(pagina) {
   for (const p of await cofre.keys()) if (!valem.has(p.url)) await cofre.delete(p);
   for (const n of await caches.keys()) if (n.startsWith('master-dog-') && n !== COFRE) await caches.delete(n); // a cópia antiga, com tudo em um arquivo só
 }
-const buscarPagina = async () => { const r = await fetch('./', { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); return r; };
+const consultar = async chave => (await caches.open(COFRE)).match(chave);
+const buscarPagina = async () => { const r = await fetch('./', { cache: 'no-cache', redirect: 'error' }); if (r.status !== 200 || !/^text\/html\b/i.test(r.headers.get('content-type') || '')) throw new Error(r.status); return r; };
 // A página avisa quando já baixou todas as imagens. Antes disso, guardar disputaria a internet com o jogo.
 self.addEventListener('message', (e) => { if (e.data === 'guardar') e.waitUntil(buscarPagina().then(guardarJogo).catch(() => {})); });
 
 async function abrirJogo(e) {
-  const guardado = await caches.match('./'), rede = buscarPagina();
+  const guardado = await consultar('./'), rede = buscarPagina();
   if (!guardado) return rede;
   // Se a cópia abrir antes, a nova é guardada e a página é avisada: na tela inicial, ela se recarrega sozinha.
   let abriuCopia = false; const marca = (r) => r.headers.get('etag') || r.headers.get('last-modified');
@@ -36,15 +37,15 @@ async function abrirJogo(e) {
 }
 // A música do dia é guardada na primeira vez que toca
 async function tocarMusica(request) {
-  const guardada = await caches.match(request); if (guardada) return guardada;
+  const guardada = await consultar(request); if (guardada) return guardada;
   const r = await fetch(request);
-  if (r.ok) { const copia = r.clone(); caches.open(COFRE).then((c) => c.put(request, copia)).catch(() => {}); }
+  if (r.status === 200 && !r.redirected && /^audio\//i.test(r.headers.get('content-type') || '')) { const copia = r.clone(); caches.open(COFRE).then((c) => c.put(request, copia)).catch(() => {}); }
   return r;
 }
 self.addEventListener('fetch', (e) => {
   const { request } = e;
-  if (request.method !== 'GET' || new URL(request.url).origin !== location.origin) return;
+  if (request.method !== 'GET' || !request.url.startsWith(self.registration.scope)) return;
   if (request.mode === 'navigate') e.respondWith(abrirJogo(e));
-  else if (request.url.includes('/musicas/')) e.respondWith(tocarMusica(request));
-  else e.respondWith(caches.match(request).then((r) => r || fetch(request)));
+  else if (request.url.startsWith(self.registration.scope + 'musicas/')) e.respondWith(tocarMusica(request));
+  else e.respondWith(consultar(request).then((r) => r || fetch(request)));
 });
