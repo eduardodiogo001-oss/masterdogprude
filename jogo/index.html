@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'sha256-N1CFTW3ULY3AKNllUjRXIZYo8SzRetwSXWkZGqtlCc8=' 'sha256-sRuv87w3B0Knclal02x0IXMtVKGPw43Eicouece0T/4=' 'sha256-+lwhFzzABB8Kdbet51MRR/p5KTx2+bYLFDYZ+JQ6gZw=' 'sha256-HV5jorBTll+/y721qfY1fexwVDHm4vZ2mhe5DAO9/pg=' 'sha256-glJctXAWZrbDXC9iobqVNCw4COz7P2wZMCJYlp1a7Sk=' 'sha256-R89jVDNZjjPaHdkjdrZO81XpOmzQ07qMYv3xlUjKZ9o=' 'sha256-tbynzjzHJk7DINS0t9MBqPB1TaRerFVUGrDJrX+vO/I=' 'sha256-6KAOwuE+4u7XkLSiNhs9JOXV27gKzxwZBmG3awlUerU=' 'sha256-iCxNvhJa7jYwBWpccNBZDpyrtMKwWKPJ8UK2Q5AaJ7Q=' 'sha256-x+/pMmugIX976VAnQkCl2BsRN/dvqrAV16w9aru7wEI=' 'sha256-EhqV4QdhuiP9TvkEzL/Kj+MXXPNRxL9SQs9fDEx2yfQ=' 'sha256-DhegJ6J2x9dGaf1UcIkZ4eT9ZnqOBiFV/ZYgNBNzzAA=' 'sha256-Lx5WMl+GvC4vYOV8Um9tIUr1s1s7jyWOHWtGdBHwkTY='; script-src-attr 'none'; style-src 'sha256-ug2te22XahN7hXXwKCQ0AjL4TgyRryoc7uoaEQMBqVI='; img-src 'self' data: https://master.goatcounter.com; connect-src 'self'; media-src 'self'; manifest-src 'self'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'sha256-N1CFTW3ULY3AKNllUjRXIZYo8SzRetwSXWkZGqtlCc8=' 'sha256-sRuv87w3B0Knclal02x0IXMtVKGPw43Eicouece0T/4=' 'sha256-+lwhFzzABB8Kdbet51MRR/p5KTx2+bYLFDYZ+JQ6gZw=' 'sha256-HV5jorBTll+/y721qfY1fexwVDHm4vZ2mhe5DAO9/pg=' 'sha256-glJctXAWZrbDXC9iobqVNCw4COz7P2wZMCJYlp1a7Sk=' 'sha256-R89jVDNZjjPaHdkjdrZO81XpOmzQ07qMYv3xlUjKZ9o=' 'sha256-tbynzjzHJk7DINS0t9MBqPB1TaRerFVUGrDJrX+vO/I=' 'sha256-6KAOwuE+4u7XkLSiNhs9JOXV27gKzxwZBmG3awlUerU=' 'sha256-iCxNvhJa7jYwBWpccNBZDpyrtMKwWKPJ8UK2Q5AaJ7Q=' 'sha256-x+/pMmugIX976VAnQkCl2BsRN/dvqrAV16w9aru7wEI=' 'sha256-EhqV4QdhuiP9TvkEzL/Kj+MXXPNRxL9SQs9fDEx2yfQ=' 'sha256-DhegJ6J2x9dGaf1UcIkZ4eT9ZnqOBiFV/ZYgNBNzzAA=' 'sha256-wybk3sMsrIoNwylqAt1FmmWHfjBiPpMlbEv38bFhCso='; script-src-attr 'none'; style-src 'sha256-ug2te22XahN7hXXwKCQ0AjL4TgyRryoc7uoaEQMBqVI='; img-src 'self' data: https://master.goatcounter.com; connect-src 'self'; media-src 'self'; manifest-src 'self'; worker-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
 <meta name="theme-color" content="#3b2430">
 <title>Master Burguer &amp; Dog: atrás do balcão</title>
@@ -3197,7 +3197,7 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
     A.bloco(g, 28, y, 214, h, '#3f4a45', C.amarelo);
     produtos.forEach(({ id, sabor }, i) => {
       const x = 36 + (i % 2) * 101, cy = y + 5 + (Math.floor(i / 2) + 0.5) * alto, preco = R.precoDe(id, jogo.niveis) + R.ajusteDaCarta(cartaDeHoje(), id, jogo.niveis) + (sabor ? D.chapa.sabores[sabor].mais : 0), subiu = preco > D.produtos[id].preco + (sabor ? D.chapa.sabores[sabor].mais : 0);
-      if (sabor) iconeDoLanche(id, false, x + 22, cy + 17, 82, sabor); else figuraDoProduto(id, x + 22, cy, Math.min(44, alto - 4));
+      if (sabor) { const larg = Math.min(82, (alto - 5) * 336 / A.imagem(`lanche-${id}-bacon`).height); iconeDoLanche(id, false, x + 22, cy + A.imagem(`lanche-${id}-${sabor}`).height * larg / 672, larg, sabor); } /* no meio da linha, e o mais alto, o de bacon, cabe nela sem encostar no de cima */ else figuraDoProduto(id, x + 22, cy, Math.min(44, alto - 4));
       txt(`${D.produtos[id].acrescimo ? '+' : ''}${reais(preco)}`, x + 49, cy, 13, subiu ? C.amarelo : C.creme);
       if (subiu) txt('▲', x + 49, cy - 13, 7, C.amarelo);
     });
@@ -3310,7 +3310,7 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
     const carta = cartaDeHoje();
     if (carta) { A.bloco(g, 28, 72, 214, 27, C.amarelo, C.amareloEsc); figuraDaCarta(carta, 46, 85.5, 21); const nome = nomeDaCarta(carta, true); txt(nome, 148, 85.5, linhasDe(nome, 178, 11.5).length > 1 ? 9 : 11.5, C.texto, 'center'); }
     if (temHamburguer()) escolhaDoBalcao(carta ? 102 : 74);
-    const missao = missaoDeHoje(), y = temHamburguer() ? placaDoCardapio(carta ? 141 : 113, carta ? 37 : 41) : placaDoCardapio(carta ? 103 : 76), meio = (y + (missao ? 338 : salario ? 371 : 398)) / 2 + (temHamburguer() && !conserto ? 12 : 0);
+    const missao = missaoDeHoje(), y = temHamburguer() ? placaDoCardapio(carta ? 141 : 113, carta && conserto ? 37 : 41) : placaDoCardapio(carta ? 103 : 76), meio = (y + (missao ? 338 : salario ? 371 : 398)) / 2 + (temHamburguer() && !conserto ? 12 : 0);
     txt(`${R.clientesDoDia(clientelaDeHoje(), jogo.niveis.loja, carta)} clientes hoje`, 135, meio - 24, 14, C.texto, 'center');
     txt(`Dinheiro: ${reais(jogo.caixa)}`, 135, meio, 14, C.verdeEsc, 'center');
     if (conserto) txt(`Conserto: ${reais(conserto)}`, 135, meio + 24, 14, C.vermelhoEsc, 'center');
