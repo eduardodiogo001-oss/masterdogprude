@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'sha256-N1CFTW3ULY3AKNllUjRXIZYo8SzRetwSXWkZGqtlCc8=' 'sha256-O6RARsNcHSG6SnqkriSArQX+msrgqxdYWpDfTiN6mrc=' 'sha256-Os1cbsa2sDuPtCYPz6+gnmXYye/EGC1lqL0Vh1dZZMA=' 'sha256-O6MaQ9hdOu9RB8yKo3bBWSJP/e5SrlqeXibNX7GnRC4=' 'sha256-R89jVDNZjjPaHdkjdrZO81XpOmzQ07qMYv3xlUjKZ9o=' 'sha256-p6cIcChv2JBZDIiTxTvWkMNGw3YKOmitKv/05H/xfYg=' 'sha256-8+Sq0hiR3B6XbK4rAyJg1A83Jd7JJz0Js7f1YUoapME=' 'sha256-T3xyoJmReRxrUYgdoZjgakkQuzB2OT/8nXlDAcVZHNY=' 'sha256-x+/pMmugIX976VAnQkCl2BsRN/dvqrAV16w9aru7wEI=' 'sha256-ny1QbPpuPM/UexL3v7Ige38re1edNCMI68tfl+NFBGQ=' 'sha256-DhegJ6J2x9dGaf1UcIkZ4eT9ZnqOBiFV/ZYgNBNzzAA=' 'sha256-i+KIjA4ML5nZwHbwQcXV9RNjVapXT1pDtGmQrmO4v38='; script-src-attr 'none'; style-src 'sha256-ug2te22XahN7hXXwKCQ0AjL4TgyRryoc7uoaEQMBqVI='; img-src 'self' data: https://master.goatcounter.com; connect-src 'self'; media-src 'self'; manifest-src 'self'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'sha256-N1CFTW3ULY3AKNllUjRXIZYo8SzRetwSXWkZGqtlCc8=' 'sha256-O6RARsNcHSG6SnqkriSArQX+msrgqxdYWpDfTiN6mrc=' 'sha256-Os1cbsa2sDuPtCYPz6+gnmXYye/EGC1lqL0Vh1dZZMA=' 'sha256-O6MaQ9hdOu9RB8yKo3bBWSJP/e5SrlqeXibNX7GnRC4=' 'sha256-R89jVDNZjjPaHdkjdrZO81XpOmzQ07qMYv3xlUjKZ9o=' 'sha256-p6cIcChv2JBZDIiTxTvWkMNGw3YKOmitKv/05H/xfYg=' 'sha256-8+Sq0hiR3B6XbK4rAyJg1A83Jd7JJz0Js7f1YUoapME=' 'sha256-T3xyoJmReRxrUYgdoZjgakkQuzB2OT/8nXlDAcVZHNY=' 'sha256-x+/pMmugIX976VAnQkCl2BsRN/dvqrAV16w9aru7wEI=' 'sha256-ny1QbPpuPM/UexL3v7Ige38re1edNCMI68tfl+NFBGQ=' 'sha256-DhegJ6J2x9dGaf1UcIkZ4eT9ZnqOBiFV/ZYgNBNzzAA=' 'sha256-/wpXgX57spWVLDEqSGb7zDIMI189NPOHf7gVsOPlbRc='; script-src-attr 'none'; style-src 'sha256-ug2te22XahN7hXXwKCQ0AjL4TgyRryoc7uoaEQMBqVI='; img-src 'self' data: https://master.goatcounter.com; connect-src 'self'; media-src 'self'; manifest-src 'self'; worker-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
 <meta name="theme-color" content="#3b2430">
 <title>Master Burguer &amp; Dog: atrás do balcão</title>
@@ -2348,7 +2348,37 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
   const CENTROS = [47, 135, 223];
 
   const reais = (v) => `${v < 0 ? '-' : ''}R$\u00a0${Math.abs(v).toLocaleString('pt-BR')}`; // espaço que não quebra a linha
-  function ler() { try { return JSON.parse(localStorage.getItem(CHAVE)) || {}; } catch { return {}; } }
+  function ler() {
+    try {
+      const dados = JSON.parse(localStorage.getItem(CHAVE));
+      const objeto = x => x !== null && typeof x === 'object' && !Array.isArray(x);
+      const natural = x => Number.isSafeInteger(x) && x >= 0;
+      if (!objeto(dados)) return {};
+      for (const campo of ['recordeDias', 'melhorSequencia', 'mapaGuardado']) {
+        if (!natural(dados[campo])) delete dados[campo];
+      }
+      if (!Number.isFinite(dados.recorde) || dados.recorde < 0) delete dados.recorde;
+      const p = dados.partida;
+      if (!objeto(p) || !natural(p.dia) || !p.dia || !Number.isFinite(p.caixa)) {
+        dados.partida = null;
+        return dados;
+      }
+      if (p.clientela != null && !Number.isFinite(p.clientela)) delete p.clientela;
+      if (p.clientela != null) p.clientela = Math.max(D.criancas.clientelaMinima, Math.min(D.clientelaMaxima, p.clientela));
+      for (const campo of ['tentativas', 'estrelas', 'perfeitos']) {
+        if (!natural(p[campo])) delete p[campo];
+      }
+      for (const campo of ['niveis', 'feitos', 'amizade', 'gostos', 'aulas']) {
+        if (!objeto(p[campo])) delete p[campo];
+      }
+      for (const campo of ['jaPediram', 'missoesVistas']) {
+        if (!Array.isArray(p[campo])) delete p[campo];
+      }
+      if (!Array.isArray(p.cartas?.opcoes) || !p.cartas.opcoes.length ||
+          !p.cartas.opcoes.every(c => objeto(c) && typeof c.id === 'string' && Object.hasOwn(D.cartas, c.id))) p.cartas = null;
+      return dados;
+    } catch { return {}; }
+  }
   function gravar(dados) { try { localStorage.setItem(CHAVE, JSON.stringify({ ...ler(), ...dados })); } catch { /* sem armazenamento, joga sem salvar */ } }
 
   // Contagem de visitas no GoatCounter: só o nome do que aconteceu, sem cookie, sem identificar ninguém. O nome da conta entra em ferramentas/gerar-pagina-web.js; vazio, nada é enviado.
