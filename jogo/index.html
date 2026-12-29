@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'sha256-N1CFTW3ULY3AKNllUjRXIZYo8SzRetwSXWkZGqtlCc8=' 'sha256-P+n3B06uFyCpjdMq9ZYcu5cGSFs/pSLZXcw5+gcGy9M=' 'sha256-+lwhFzzABB8Kdbet51MRR/p5KTx2+bYLFDYZ+JQ6gZw=' 'sha256-dI7cG9QlrNXaRsHholPJa+vKFBDuL7u1smGyPeP5wmc=' 'sha256-hR/pOo0U09JrRryfKp5psOKxe0qhZGnvVxy+xZa4wBc=' 'sha256-R89jVDNZjjPaHdkjdrZO81XpOmzQ07qMYv3xlUjKZ9o=' 'sha256-tbynzjzHJk7DINS0t9MBqPB1TaRerFVUGrDJrX+vO/I=' 'sha256-6KAOwuE+4u7XkLSiNhs9JOXV27gKzxwZBmG3awlUerU=' 'sha256-iCxNvhJa7jYwBWpccNBZDpyrtMKwWKPJ8UK2Q5AaJ7Q=' 'sha256-x+/pMmugIX976VAnQkCl2BsRN/dvqrAV16w9aru7wEI=' 'sha256-EhqV4QdhuiP9TvkEzL/Kj+MXXPNRxL9SQs9fDEx2yfQ=' 'sha256-DhegJ6J2x9dGaf1UcIkZ4eT9ZnqOBiFV/ZYgNBNzzAA=' 'sha256-61e6eKpkjFFYXGy73F38p1doQEc87lEaqJVYN4jiTS8='; script-src-attr 'none'; style-src 'sha256-ug2te22XahN7hXXwKCQ0AjL4TgyRryoc7uoaEQMBqVI='; img-src 'self' data: https://master.goatcounter.com; connect-src 'self'; media-src 'self'; manifest-src 'self'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'sha256-N1CFTW3ULY3AKNllUjRXIZYo8SzRetwSXWkZGqtlCc8=' 'sha256-NSHypPLDeC1HtFdF+olxr5gZz2e9Fo1jEm4facKexGI=' 'sha256-+lwhFzzABB8Kdbet51MRR/p5KTx2+bYLFDYZ+JQ6gZw=' 'sha256-dI7cG9QlrNXaRsHholPJa+vKFBDuL7u1smGyPeP5wmc=' 'sha256-hR/pOo0U09JrRryfKp5psOKxe0qhZGnvVxy+xZa4wBc=' 'sha256-R89jVDNZjjPaHdkjdrZO81XpOmzQ07qMYv3xlUjKZ9o=' 'sha256-tbynzjzHJk7DINS0t9MBqPB1TaRerFVUGrDJrX+vO/I=' 'sha256-6KAOwuE+4u7XkLSiNhs9JOXV27gKzxwZBmG3awlUerU=' 'sha256-iCxNvhJa7jYwBWpccNBZDpyrtMKwWKPJ8UK2Q5AaJ7Q=' 'sha256-x+/pMmugIX976VAnQkCl2BsRN/dvqrAV16w9aru7wEI=' 'sha256-EhqV4QdhuiP9TvkEzL/Kj+MXXPNRxL9SQs9fDEx2yfQ=' 'sha256-DhegJ6J2x9dGaf1UcIkZ4eT9ZnqOBiFV/ZYgNBNzzAA=' 'sha256-61e6eKpkjFFYXGy73F38p1doQEc87lEaqJVYN4jiTS8='; script-src-attr 'none'; style-src 'sha256-ug2te22XahN7hXXwKCQ0AjL4TgyRryoc7uoaEQMBqVI='; img-src 'self' data: https://master.goatcounter.com; connect-src 'self'; media-src 'self'; manifest-src 'self'; worker-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
 <meta name="theme-color" content="#3b2430">
 <title>Master Burguer &amp; Dog: atrás do balcão</title>
@@ -308,7 +308,7 @@
       geladeira: { nome: 'Geladeira', custos: [1000], valor: 0 },
       fritura: { nome: 'Fritadeira', custos: [1500], valor: 0 },
       // O balcão de hambúrguer, o capítulo 2: a chapa, com um hambúrguer por vez; o segundo lugar, na chapa e na bandeja; alface e tomate; e bacon. A cada manhã a criança escolhe em qual balcão trabalhar.
-      hamburguer: { nome: 'Chapa de hambúrguer', custos: [4000, 1500, 1500, 2000], valor: 0, requer: [['prensa', 'geladeira', 'fritura', ['cardapio', 2]]] },
+      hamburguer: { nome: 'Chapa de hambúrguer', custos: [2000, 1500, 1500, 2000], valor: 0, requer: [['prensa', 'geladeira', 'fritura', ['cardapio', 2]]] },
       // requer: o que a loja precisa ter para comprar cada nível. Uma lista dentro da lista: precisa de tudo; [melhoria, nível] pede mais de um nível
       ajudante: { nome: 'Ajudante', custos: [600, 1700, 3000], valor: 0, requer: [null, 'fritura', 'geladeira'] },
       embalagem: { nome: 'Embalagem personalizada', custos: [700, 1400, 2500], valor: 0 },
