@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'sha256-N1CFTW3ULY3AKNllUjRXIZYo8SzRetwSXWkZGqtlCc8=' 'sha256-sRuv87w3B0Knclal02x0IXMtVKGPw43Eicouece0T/4=' 'sha256-+lwhFzzABB8Kdbet51MRR/p5KTx2+bYLFDYZ+JQ6gZw=' 'sha256-HV5jorBTll+/y721qfY1fexwVDHm4vZ2mhe5DAO9/pg=' 'sha256-glJctXAWZrbDXC9iobqVNCw4COz7P2wZMCJYlp1a7Sk=' 'sha256-R89jVDNZjjPaHdkjdrZO81XpOmzQ07qMYv3xlUjKZ9o=' 'sha256-tbynzjzHJk7DINS0t9MBqPB1TaRerFVUGrDJrX+vO/I=' 'sha256-6KAOwuE+4u7XkLSiNhs9JOXV27gKzxwZBmG3awlUerU=' 'sha256-iCxNvhJa7jYwBWpccNBZDpyrtMKwWKPJ8UK2Q5AaJ7Q=' 'sha256-x+/pMmugIX976VAnQkCl2BsRN/dvqrAV16w9aru7wEI=' 'sha256-EhqV4QdhuiP9TvkEzL/Kj+MXXPNRxL9SQs9fDEx2yfQ=' 'sha256-DhegJ6J2x9dGaf1UcIkZ4eT9ZnqOBiFV/ZYgNBNzzAA=' 'sha256-wybk3sMsrIoNwylqAt1FmmWHfjBiPpMlbEv38bFhCso='; script-src-attr 'none'; style-src 'sha256-ug2te22XahN7hXXwKCQ0AjL4TgyRryoc7uoaEQMBqVI='; img-src 'self' data: https://master.goatcounter.com; connect-src 'self'; media-src 'self'; manifest-src 'self'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'sha256-N1CFTW3ULY3AKNllUjRXIZYo8SzRetwSXWkZGqtlCc8=' 'sha256-P+n3B06uFyCpjdMq9ZYcu5cGSFs/pSLZXcw5+gcGy9M=' 'sha256-+lwhFzzABB8Kdbet51MRR/p5KTx2+bYLFDYZ+JQ6gZw=' 'sha256-dI7cG9QlrNXaRsHholPJa+vKFBDuL7u1smGyPeP5wmc=' 'sha256-hR/pOo0U09JrRryfKp5psOKxe0qhZGnvVxy+xZa4wBc=' 'sha256-R89jVDNZjjPaHdkjdrZO81XpOmzQ07qMYv3xlUjKZ9o=' 'sha256-tbynzjzHJk7DINS0t9MBqPB1TaRerFVUGrDJrX+vO/I=' 'sha256-6KAOwuE+4u7XkLSiNhs9JOXV27gKzxwZBmG3awlUerU=' 'sha256-iCxNvhJa7jYwBWpccNBZDpyrtMKwWKPJ8UK2Q5AaJ7Q=' 'sha256-x+/pMmugIX976VAnQkCl2BsRN/dvqrAV16w9aru7wEI=' 'sha256-EhqV4QdhuiP9TvkEzL/Kj+MXXPNRxL9SQs9fDEx2yfQ=' 'sha256-DhegJ6J2x9dGaf1UcIkZ4eT9ZnqOBiFV/ZYgNBNzzAA=' 'sha256-61e6eKpkjFFYXGy73F38p1doQEc87lEaqJVYN4jiTS8='; script-src-attr 'none'; style-src 'sha256-ug2te22XahN7hXXwKCQ0AjL4TgyRryoc7uoaEQMBqVI='; img-src 'self' data: https://master.goatcounter.com; connect-src 'self'; media-src 'self'; manifest-src 'self'; worker-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
 <meta name="theme-color" content="#3b2430">
 <title>Master Burguer &amp; Dog: atrás do balcão</title>
@@ -58,7 +58,7 @@
     // {conta} vira o valor da conta do dia.
     // desculpas: o que ele diz ao abrir a loja no dia em que esqueceu um ingrediente. Uma por dia, em rodízio. {item}: o que faltou.
     desculpas: ['Ih, esqueci de comprar {item}! Hoje vai sem, tá?', 'Fui ao mercado e voltei com tudo... menos {item}. Foi mal!', 'Não me olhe assim! Esqueci {item}. Amanhã eu compro, prometo.'],
-    artigos: { vinagrete: 'o vinagrete', milho: 'o milho', batata: 'a batata palha', mostarda: 'a mostarda' },
+    artigos: { maionese: 'a maionese', ketchup: 'o ketchup', vinagrete: 'o vinagrete', milho: 'o milho', batata: 'a batata palha', mostarda: 'a mostarda' },
     visitantes: { diogo: { nome: 'Diogo' }, mauro: { nome: 'Seu Mauro' }, astronauta: { nome: 'Astronauta' }, alienigena: { nome: 'Alienígena' }, dinossauro: { nome: 'Dinossauro' }, pirata: { nome: 'Pirata' } },
     // As falas aparecem letra por letra e passam sozinhas. letras: por segundo. pausa: segundos parada depois de escrita, mais porLetra para dar tempo de ler.
     fala: { letras: 32, pausa: 1.2, porLetra: 0.018, pausaDaAula: 2 },
@@ -135,8 +135,8 @@
     // O dono explica as telas na primeira vez. mostra: o pedaço da tela que ele aponta (x, y, largura, altura). y: altura do balão.
     aulas: {
       fechamento: { dia: 1, passos: [
-        { mostra: [24, 62, 222, 100], y: 300, fala: 'Até dois erros: duas estrelas! Cumpriu a missão do dia: três! Com elas, você reforma a loja.' },
-        { mostra: [40, 294, 190, 22], y: 206, fala: 'Atendeu bem? Amanhã vem mais gente. Atendeu mal? Vem menos.' },
+        { mostra: [24, 62, 222, 86], y: 300, fala: 'Hoje, sem errar, você ganha três estrelas! Com um ou dois erros, ganha duas.' },
+        { mostra: [40, 294, 190, 22], y: 206, fala: 'Aqui você vê quantos clientes vêm amanhã. O sinal de igual quer dizer que a quantidade não mudou.' },
         { mostra: [35, 361, 200, 50], y: 276, fala: 'Ficou sem estrela? Você tenta de novo. Mas duas vezes seguidas, o jogo recomeça! Vamos às melhorias?' },
       ] },
       melhorias: { dia: 2, passos: [
@@ -616,6 +616,11 @@
   // O que as peças da reforma já compradas trazem de clientes a mais, em partes de 1
   const pecasDaLoja = (nivel = 0) => D.melhorias.loja.pecas.slice(0, nivel), temPeca = (niveis, id) => pecasDaLoja(niveis.loja).some((p) => p.id === id);
   const chamarizDaLoja = (nivel = 0) => somar(pecasDaLoja(nivel), (p) => p.clientes ?? D.clientesPorNivelDeLoja);
+  // Mesma loja nos dois dias, sem visitas, defeitos nem cartas temporárias.
+  function previsaoDeClientes(antes, depois, loja) {
+    const amanha = clientesDoDia(depois, loja);
+    return { amanha, tendencia: Math.sign(amanha - clientesDoDia(antes, loja)) };
+  }
   const clientesDoDia = (clientela, nivelLoja = 0, carta = null) => Math.round(clientela * (1 + chamarizDaLoja(nivelLoja)) * (efeitoDe(carta).clientes || 1));
 
   const clientesNoPico = (dia, n) => (dia < D.pico.desdeDia ? 0 : Math.max(D.pico.min, Math.min(D.pico.max, Math.round(n * D.pico.parte))));
@@ -894,7 +899,7 @@
           this.mudarFase(c, 'reagindo', { humor: 'bravo', fala: 'Cansei!' });
           this.evento('desistiu', { lugar: c.lugar }); this.contarMissao('desistiu');
         }
-      } else if (c.fase === 'reagindo' && c.t >= (c.elogia ? D.elogio.dura : 1)) this.mudarFase(c, 'saindo');
+      } else if (c.fase === 'reagindo' && c.t >= (c.elogia ? D.elogio.dura : c.explicaErro ? 3 : 1)) this.mudarFase(c, 'saindo');
       else if (c.fase === 'saindo' && c.t >= tempoDeAndar(c)) { if (c.visita?.partida) this.mudarFase(c, 'partindo'); else c.fase = 'foi'; }
       else if (c.fase === 'partindo' && c.t >= c.visita.partida) c.fase = 'foi';
     }
@@ -994,7 +999,7 @@
       if (!item || !origem || (item.prensado && this.combina(item, { ...m, prensado: true }))) return this.recusar(); // falta pouco: ainda não é um lanche, ou só falta prensar
       const valor = Math.round(this.precoDe(item) * D.pagamentoSeErrar);
       this.retirar(origem); this.r.vendas += valor;
-      this.evento('venda', { lugar: c.lugar, valor, gorjeta: 0, completo: false }); this.despedir(c, 'errou');
+      this.evento('venda', { lugar: c.lugar, valor, gorjeta: 0, completo: false, errado: true }); this.despedir(c, 'errou');
       return true;
     }
 
@@ -1018,7 +1023,7 @@
       this.retirar('bandeja');
       item.ok = c.atendido = true;
       this.r.vendas += valor; this.r.gorjetas += gorjeta; this.r.entregues[item.tipo]++;
-      this.evento('venda', { lugar: c.lugar, valor, gorjeta, completo: certo }); this.evento('memoria', { ganhou: gorjeta > 0 });
+      this.evento('venda', { lugar: c.lugar, valor, gorjeta, completo: certo, errado: !certo }); this.evento('memoria', { ganhou: gorjeta > 0 });
       if (c.visita.capitulo) this.virarPagina(c, certo);
       if (c.visita.capitulo && certo) { this.falar(c, c.visita.acertou, true); return true; }
       const falas = D.memoria[!certo ? 'errou' : c.reviu ? 'reviu' : 'acertou'];
@@ -1253,6 +1258,25 @@
       return { elogia: true, fala: D.elogio.falas[Math.floor(this.rng() * D.elogio.falas.length)] };
     }
 
+    falaDoErro(faltam, m) {
+      // Cada ingrediente diferente e a prensa contam uma diferença. Em empate, prefere o mesmo tipo.
+      const fixos = m.extras.filter(id => D.produtos[id]?.fixo === id);
+      const opcoes = faltam.map(item => {
+        const fixo = D.produtos[item.tipo].fixo;
+        const tipo = fixo ? fixos.length !== 1 || fixos[0] !== fixo : fixos.length > 0;
+        const prensa = !!item.prensado !== !!m.prensado;
+        const sobram = m.extras.filter(id => !item.pedido.includes(id));
+        const ausentes = item.pedido.filter(id => !m.extras.includes(id));
+        return { item, tipo, prensa, sobra: sobram[0], falta: ausentes[0], erros: sobram.length + ausentes.length + Number(prensa) };
+      });
+      const { item, tipo, prensa, sobra, falta } = opcoes.sort((a,b) => a.erros - b.erros || a.tipo - b.tipo || a.prensa - b.prensa)[0];
+      if (tipo) return `Eu pedi o ${D.produtos[item.tipo].nome}!`;
+      if (prensa) return item.prensado ? 'Era prensado!' : 'Não era prensado!';
+      if (sobra && D.artigos[sobra]) return `Era sem ${D.artigos[sobra].slice(2)}!`;
+      if (falta && D.artigos[falta]) return `Faltou ${D.artigos[falta]}!`;
+      return 'Não foi isso!';
+    }
+
     // Nada do que está pronto serve. Se há um lanche na bandeja ou na prensa, foi ele que o cliente recebeu.
     entregarErrado(c) {
       if (c.visita?.especial) return this.errarEspecial(c);
@@ -1263,11 +1287,12 @@
       const origem = !faltam.length ? null : soPrensado ? (this.prensa.lanche && !this.prensaPronta ? null : naPrensa || naBandeja) : naBandeja || naPrensa;
       if (!origem) return this.recusar();
       const valor = Math.round(this.precoDe(faltam[0]) * D.pagamentoSeErrar);
+      const fala = this.falaDoErro(faltam, origem === 'prensa' ? this.prensa.lanche : this.montagem);
       this.r.errados++;
       this.r.vendas += valor;
       this.retirar(origem);
       c.atendido = true;
-      this.mudarFase(c, 'reagindo', { humor: 'bravo', fala: 'Não foi isso!' });
+      this.mudarFase(c, 'reagindo', { humor: 'bravo', fala, explicaErro: !c.critico });
       this.evento('errado', { lugar: c.lugar, valor }); this.contarMissao('errado');
       return true;
     }
@@ -1370,6 +1395,11 @@
     return { tipo, bom, fala: dia === 1 ? primeiro[bom ? tipo : 'ruim'] : falas[tipo][dia % falas[tipo].length] };
   }
 
+  // Só a venda certa faz o valor subir na tela. No lanche errado o dinheiro entra no caixa sem aviso.
+  const mostraValor = (e) => e.tipo === 'venda' && !e.errado;
+  // o que se ouve na entrega: lanche errado, de quem quer que seja, só zumbe
+  const somDaEntrega = (e) => (mostraValor(e) ? 'dinheiro' : e.tipo === 'errado' || e.tipo === 'venda' ? 'erro' : null);
+
   function dicaDoDia(r) {
     const total = r.certos + r.errados + r.desistiu;
     if (total && r.desistiu / total >= 0.25) return 'A fila demorou demais. Tente montar mais rápido.';
@@ -1379,7 +1409,7 @@
     return 'Bom trabalho! Continue assim.';
   }
 
-  const Regras = { noBalcao, receitaDe, sortearPedido, calmaDoBalcao, capituloDoDia, visitaEspecial, aMais, visitaDaMemoria, completarGostos, pedemSempreIgual, clientelaAoRepetir, calmaNaTentativa, custoDoConserto, sortearDefeito, semOQueParou, movimentoCom, efeitoDe, tempoDeAndar, paraAnunciar, montarCarta, sortearEvento, ajusteDaCarta, coracoes, produtosDe, lanchesDe, ingredientesDe, partesDoItem, precoDe, notaDoDia, novaClientela, clientesDoDia, temPeca, contaDoDia, diariaDe, salarioDoAjudante, proximoCusto, faltaPara, carteiraDe, comprar, lugaresDe, sugestaoDeMelhoria, pacienciaDoDia, custoUnitario, sortearPedido, Servico, elencoDoDia, quemVaiPedirOSempre, deliveryDoDia, rendaDoDelivery, clientesNoPico, estrelasDoDia, bonusDoDiaPerfeito, fecharDia, visitaDoDia, recadoDoDono, dicaDoDia };
+  const Regras = { mostraValor, somDaEntrega, previsaoDeClientes, noBalcao, receitaDe, sortearPedido, calmaDoBalcao, capituloDoDia, visitaEspecial, aMais, visitaDaMemoria, completarGostos, pedemSempreIgual, clientelaAoRepetir, calmaNaTentativa, custoDoConserto, sortearDefeito, semOQueParou, movimentoCom, efeitoDe, tempoDeAndar, paraAnunciar, montarCarta, sortearEvento, ajusteDaCarta, coracoes, produtosDe, lanchesDe, ingredientesDe, partesDoItem, precoDe, notaDoDia, novaClientela, clientesDoDia, temPeca, contaDoDia, diariaDe, salarioDoAjudante, proximoCusto, faltaPara, carteiraDe, comprar, lugaresDe, sugestaoDeMelhoria, pacienciaDoDia, custoUnitario, sortearPedido, Servico, elencoDoDia, quemVaiPedirOSempre, deliveryDoDia, rendaDoDelivery, clientesNoPico, estrelasDoDia, bonusDoDiaPerfeito, fecharDia, visitaDoDia, recadoDoDono, dicaDoDia };
   if (typeof module !== 'undefined') module.exports = Regras;
   else raiz.Regras = Regras;
 })(this);
@@ -1579,11 +1609,17 @@
       const deOutro = j !== undefined && algumAberto && this.lanchesPedidos.some((p) => this.combina(p, this.mesa[j]));
       if (j === undefined || deOutro) { if (algumAberto && item) this.evento('faltaFechar'); return this.recusar(); }
       this.ativo = j;
-      const m = this.montagem;
-      const falta = item?.pedido.find((x) => !m.extras.includes(x)), sobra = item && m.extras.find((x) => !item.pedido.includes(x));
-      const levou = super.entregarErrado(c); this.acertarAtivo(); if (!levou) return false;
-      c.fala = m.carnes !== carnesDe(item) ? (carnesDe(item) > 1 ? 'Eram duas carnes!' : 'Era uma carne só!') : falta ? `Faltou ${ARTIGO[falta]}!` : sobra ? `Era sem ${ARTIGO[sobra].slice(2)}!` : c.fala;
-      return true;
+      const levou = super.entregarErrado(c); this.acertarAtivo(); return levou;
+    }
+    falaDoErro([item], m) {
+      if (m.carnes !== carnesDe(item)) return carnesDe(item) > 1 ? 'Eram duas carnes!' : 'Era uma carne só!';
+      // O pão não guarda o sabor. Reconhece outra receita pelas camadas que a distinguem.
+      const sobra = m.extras.find(id => !item.pedido.includes(id));
+      const falta = item.pedido.find(id => !m.extras.includes(id));
+      const saborDe = ids => ids.includes('bacon') ? 'bacon' : ids.includes('tomate') || ids.includes('alface') ? 'salada' : 'burguer';
+      if (item.sabor && saborDe(m.extras) !== saborDe(item.pedido) && !item.sem?.includes(sobra)) return `Eu pedi o ${C.sabores[item.sabor].nome}!`;
+      if (sobra) return `Era sem ${ARTIGO[sobra].slice(2)}!`;
+      return falta ? `Faltou ${ARTIGO[falta]}!` : 'Não foi isso!';
     }
 
     // ---------- Ajudante ----------
@@ -1630,8 +1666,18 @@
     }
   }
 
+  // ---------- Avisos do balcão ----------
+  // A carne queimada avisa "Queimou" e, um instante depois, ensina a tirar. ensina: hora de destacar a carne.
+  const avisoDaQueimada = (k) => (k.t - C.doura - C.queima < 1.5 ? { texto: 'Queimou', ensina: false } : { texto: 'Toque para tirar', ensina: true });
+  // "Comece pela carne" só vale com a bandeja e a chapa vazias.
+  const faltaComecar = (s) => !s.mesa.some((x) => x.pao) && s.chapa.every((k) => !k);
+  // A surpresa que é só do cachorro-quente (faltou ingrediente, marketing de um dog) prende o dia nele. O bloqueio e o aviso da manhã usam esta mesma conta.
+  const soCachorro = (carta) => !!carta && (!!carta.falta || (!!carta.produto && (D.produtos[carta.produto].balcao || 'dog') === 'dog'));
+  // De manhã, por que o hambúrguer está cinza. A frase do marketing é do dono do jogo.
+  const avisoSemChapa = (carta, niveis) => (!niveis.hamburguer || !soCachorro(carta) ? null : carta.falta ? 'Hoje só tem hot dog!' : 'Hoje o pessoal vai pedir mais hot dog, por isso não vai ter hambúrguer!');
+
   // Abre o dia no balcão de hoje.
-  R.saboresDe = saboresDe; R.visitaNoHamburguer = visitaNoHamburguer; R.aindaNaoFez = aindaNaoFez; R.ServicoHamburguer = ServicoHamburguer;
+  R.saboresDe = saboresDe; R.avisoDaQueimada = avisoDaQueimada; R.faltaComecar = faltaComecar; R.soCachorro = soCachorro; R.avisoSemChapa = avisoSemChapa; R.visitaNoHamburguer = visitaNoHamburguer; R.aindaNaoFez = aindaNaoFez; R.ServicoHamburguer = ServicoHamburguer;
   R.abrirServico = (o) => (o.niveis?.balcao === 'hamburguer' ? new ServicoHamburguer(o) : new R.Servico(o));
   if (typeof module !== 'undefined') module.exports = R;
 })(this);
@@ -2866,9 +2912,9 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
   // Em dia de folga, a loja funciona como se não tivesse ajudante, e o mesmo vale para a máquina quebrada. O nível continua guardado.
   const niveisDeHoje = () => { const n = R.semOQueParou(jogo.chamaAjudante ? jogo.niveis : { ...jogo.niveis, ajudante: 0 }, parado()); return noHamburguer() ? { ...n, balcao: 'hamburguer' } : n; };
   // ---------- Em qual balcão trabalhar hoje ----------
-  // jogo.balcao: o que a criança escolheu por último. A surpresa que é só do cachorro-quente (faltou ingrediente, marketing de um dog) prende o dia nele.
+  // jogo.balcao: o que a criança escolheu por último. R.soCachorro diz quando a surpresa prende o dia no cachorro-quente.
   const temHamburguer = () => !!jogo.niveis.hamburguer;
-  const soCachorroHoje = () => { const c = cartaDeHoje(); return !!c && (!!c.falta || (!!c.produto && (D.produtos[c.produto].balcao || 'dog') === 'dog')); };
+  const soCachorroHoje = () => R.soCachorro(cartaDeHoje());
   const noHamburguer = () => temHamburguer() && jogo.balcao === 'hamburguer' && !soCachorroHoje();
   function trocarBalcao(qual) {
     if (jogo.balcao === qual) return;
@@ -3015,8 +3061,7 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
     jogo.estrelas += f.estrelas.total; jogo.perfeitos = f.perfeitos; jogo.melhorSequencia = Math.max(jogo.melhorSequencia, f.perfeitos);
     const antes = jogo.clientela;
     jogo.clientela = R.novaClientela(antes, f, jogo.servico.carta, jogo.doisLanches);
-    f.tendencia = Math.sign(jogo.clientela - antes); // a clientela anda em frações, então pode mudar sem aparecer no número
-    f.amanha = R.clientesDoDia(jogo.clientela, loja);
+    Object.assign(f, R.previsaoDeClientes(antes, jogo.clientela, loja));
     Object.assign(jogo, { fechamento: f, caixa: f.caixa });
     for (const [id, n] of Object.entries(f.entregues)) jogo.feitos[id] = (jogo.feitos[id] || 0) + n;
     if (!f.faliu && jogo.dia > jogo.recordeDias) { jogo.recordeDias = jogo.dia; jogo.novoRecorde = true; }
@@ -3125,8 +3170,9 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
       if (e.tipo === 'faltaFechar') jogo.faltouFechar = jogo.relogio;
       if (e.tipo === 'recusado') { bip(140, 0.1); jogo.tremor = 0.25; }
       if (e.tipo === 'lixo') bip(200, 0.15, 'sawtooth');
-      if (e.tipo === 'venda') { bip(784, 0.09, 'triangle', 0.09); bip(1175, 0.16, 'triangle', 0.09, 0.08); subir(`+${reais(e.valor)}`, x, 214, C.verdeEsc); if (e.gorjeta) subir(`+${e.gorjeta} gorjeta`, x, 231, '#a8620a'); }
-      if (e.tipo === 'errado') { bip(220, 0.2, 'sawtooth'); subir(`+${reais(e.valor)}`, x, 214, C.vermelhoEsc); }
+      if (R.somDaEntrega(e) === 'dinheiro') { bip(784, 0.09, 'triangle', 0.09); bip(1175, 0.16, 'triangle', 0.09, 0.08); }
+      if (R.mostraValor(e)) { subir(`+${reais(e.valor)}`, x, 214, C.verdeEsc); if (e.gorjeta) subir(`+${e.gorjeta} gorjeta`, x, 231, '#a8620a'); }
+      if (R.somDaEntrega(e) === 'erro') bip(220, 0.2, 'sawtooth');
       if (e.tipo === 'errado' || (e.tipo === 'venda' && e.completo)) jogo.fiscal = { pose: e.tipo === 'errado' ? 'anotando' : 'aprovando', t: jogo.relogio };
       if (e.tipo === 'desistiu') bip(165, 0.22, 'sawtooth');
     }
@@ -3307,10 +3353,18 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
     const conserto = consertoDeHoje(), salario = R.salarioDoAjudante(jogo.niveis);
     fundo(); painel(16, 34, 238, salario ? 422 : 412);
     txt(`Dia ${jogo.dia}`, 135, 57, 20, C.vermelhoEsc, 'center');
-    const carta = cartaDeHoje();
-    if (carta) { A.bloco(g, 28, 72, 214, 27, C.amarelo, C.amareloEsc); figuraDaCarta(carta, 46, 85.5, 21); const nome = nomeDaCarta(carta, true); txt(nome, 148, 85.5, linhasDe(nome, 178, 11.5).length > 1 ? 9 : 11.5, C.texto, 'center'); }
-    if (temHamburguer()) escolhaDoBalcao(carta ? 102 : 74);
-    const missao = missaoDeHoje(), y = temHamburguer() ? placaDoCardapio(carta ? 141 : 113, carta && conserto ? 37 : 41) : placaDoCardapio(carta ? 103 : 76), meio = (y + (missao ? 338 : salario ? 371 : 398)) / 2 + (temHamburguer() && !conserto ? 12 : 0);
+    const carta = cartaDeHoje(), preso = R.avisoSemChapa(carta, jogo.niveis);
+    // Aviso comprido: a faixa amarela cresce, e o que vem embaixo desce junto.
+    const frase = preso ? linhasDe(preso, 206, 10) : [], alta = frase.length > 1, mais = alta ? frase.length * 11.5 - 10 : 0;
+    if (carta) {
+      A.bloco(g, 28, 72, 214, 27 + mais, C.amarelo, C.amareloEsc); figuraDaCarta(carta, 46, alta ? 82 : 85.5, alta ? 17 : 21);
+      const nome = nomeDaCarta(carta, true);
+      if (alta) { txt(nome, 148, 81.5, cabe(nome, 178, 9.5), C.texto, 'center'); frase.forEach((l, i) => txt(l, 135, 94.5 + i * 11.5, 10, C.vermelhoEsc, 'center')); }
+      else if (preso) { txt(nome, 148, 80, cabe(nome, 178, 9.5), C.texto, 'center'); txt(preso, 148, 91.5, cabe(preso, 178, 10), C.vermelhoEsc, 'center'); }
+      else txt(nome, 148, 85.5, linhasDe(nome, 178, 11.5).length > 1 ? 9 : 11.5, C.texto, 'center');
+    }
+    if (temHamburguer()) escolhaDoBalcao(carta ? 102 + mais : 74);
+    const missao = missaoDeHoje(), y = temHamburguer() ? placaDoCardapio(carta ? 141 + mais : 113, alta ? (conserto ? 32 : 34) : carta && conserto ? 37 : 41) : placaDoCardapio(carta ? 103 : 76), meio = (y + (missao ? 338 : salario ? 371 : 398)) / 2 + (temHamburguer() && !conserto ? 12 : 0);
     txt(`${R.clientesDoDia(clientelaDeHoje(), jogo.niveis.loja, carta)} clientes hoje`, 135, meio - 24, 14, C.texto, 'center');
     txt(`Dinheiro: ${reais(jogo.caixa)}`, 135, meio, 14, C.verdeEsc, 'center');
     if (conserto) txt(`Conserto: ${reais(conserto)}`, 135, meio + 24, 14, C.vermelhoEsc, 'center');
@@ -3889,6 +3943,10 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
       const linhas = linhasDe(c.fala, 88, 9.5), w = 116, h = linhas.length * 13 + 12, bx = Math.max(3, Math.min(L - w - 3, cx - w / 2)), by = 118 - h;
       A.bloco(g, bx, by, w, h, C.branco); A.ret(g, cx - 4, by + h - 1, 8, 6, C.contorno); A.ret(g, cx - 3, by + h - 2, 6, 5, C.branco);
       txt('♪', bx + 12, by + h / 2, 17, C.vermelho, 'center'); linhas.forEach((l, i) => txt(l, bx + 22, by + h / 2 + (i - (linhas.length - 1) / 2) * 13, 9.5, C.texto));
+    } else if (c.explicaErro && c.fase === 'reagindo') {
+      const linhas = linhasDe(c.fala, 74, 9), h = 10 + linhas.length * 12;
+      A.bloco(g, x, 118 - h, 82, h, '#ffd9cf');
+      linhas.forEach((l, i) => txt(l, x + 41, 129 - h + i * 12, 9, C.texto, 'center'));
     } else if (c.fala && c.fase === 'reagindo') {
       A.bloco(g, x, 96, 82, 22, c.humor === 'feliz' ? '#d9f2cf' : '#ffd9cf'); txt(c.fala, x + 41, 107, cabe(c.fala, 76, 8.5), C.texto, 'center');
     }
@@ -3932,7 +3990,7 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
     if (faltou && tem) { A.bloco(g, 24, 257, 90, 17, C.vermelho); txt('Feche o pão!', 69, 265, 10, C.branco, 'center'); }
     if (tem) { /* os lanches já estão desenhados */ }
     else if (s.niveis.ajudante) { figuraEm('ajudante', 14, 279, 48); txt(s.lanchesPedidos.length || s.clientes.some((c) => c.fase === 'esperando' && c.visita?.memoria) ? 'Carne na chapa!' : 'Tudo pronto!', 94, 303, cabe('Carne na chapa!', 66, 8.5), C.vermelhoEsc, 'center'); }
-    else if (aprendendoHamburguer() && !s.visitante) txt('Comece pela carne', 68.5, 303, 9, C.vermelhoEsc, 'center');
+    else if (aprendendoHamburguer() && !s.visitante && R.faltaComecar(s)) txt('Comece pela carne', 68.5, 303, 9, C.vermelhoEsc, 'center');
     // A chapa
     const { x, y, w, h } = CHAPA, carnes = carnesNaChapa(s), so = s.vagas < 2;
     g.imageSmoothingEnabled = true; g.drawImage(A.imagem('chapa'), x, y, w, h); g.imageSmoothingEnabled = false;
@@ -3945,8 +4003,13 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
         A.carne(g, cx, cy, estado, k.queijo, k.lado && k.idade < D.chapa.vira ? k.idade / D.chapa.vira : null, jogo.relogio);
         const pressa = s.quaseQueimando(k), pisca = Math.floor(jogo.relogio * 6) % 2;
         if (estado === 'crua' || estado === 'assando') { A.ret(g, cx - 20, 427, 40, 6, C.contorno); A.ret(g, cx - 19, 428, 38 * Math.min(1, k.t / D.chapa.doura), 4, C.amarelo); }
-        else if (!pressa || pisca) {
-          const [aviso, cor] = estado === 'queimada' ? ['Queimou', C.vermelhoEsc] : pressa ? [k.lado ? 'Tire já!' : 'Vire já!', C.vermelho] : estado === 'virar' ? ['Vire!', C.amareloEsc] : ['Pronta!', C.verde];
+        else if (estado === 'queimada') {
+          const { texto, ensina } = R.avisoDaQueimada(k);
+          if (ensina) destaque(cx - 27, 380, 54, 60);
+          if (ensina && !so) { A.bloco(g, cx - 26, 425, 52, 23, C.vermelhoEsc); ['Toque para', 'tirar'].forEach((l, n) => txt(l, cx, 431.5 + n * 10, cabe(l, 48, 8.5), C.branco, 'center')); }
+          else { const meio = ensina ? 48 : 24; A.bloco(g, cx - meio, 425, meio * 2, 13, C.vermelhoEsc); txt(texto, cx, 431, 8.5, C.branco, 'center'); }
+        } else if (!pressa || pisca) {
+          const [aviso, cor] = pressa ? [k.lado ? 'Tire já!' : 'Vire já!', C.vermelho] : estado === 'virar' ? ['Vire!', C.amareloEsc] : ['Pronta!', C.verde];
           A.bloco(g, cx - 24, 425, 48, 13, cor); txt(aviso, cx, 431, 8.5, estado === 'virar' && !pressa ? C.texto : C.branco, 'center');
         }
       }
