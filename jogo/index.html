@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'sha256-N1CFTW3ULY3AKNllUjRXIZYo8SzRetwSXWkZGqtlCc8=' 'sha256-O6RARsNcHSG6SnqkriSArQX+msrgqxdYWpDfTiN6mrc=' 'sha256-Os1cbsa2sDuPtCYPz6+gnmXYye/EGC1lqL0Vh1dZZMA=' 'sha256-O6MaQ9hdOu9RB8yKo3bBWSJP/e5SrlqeXibNX7GnRC4=' 'sha256-R89jVDNZjjPaHdkjdrZO81XpOmzQ07qMYv3xlUjKZ9o=' 'sha256-p6cIcChv2JBZDIiTxTvWkMNGw3YKOmitKv/05H/xfYg=' 'sha256-8+Sq0hiR3B6XbK4rAyJg1A83Jd7JJz0Js7f1YUoapME=' 'sha256-T3xyoJmReRxrUYgdoZjgakkQuzB2OT/8nXlDAcVZHNY=' 'sha256-x+/pMmugIX976VAnQkCl2BsRN/dvqrAV16w9aru7wEI=' 'sha256-ny1QbPpuPM/UexL3v7Ige38re1edNCMI68tfl+NFBGQ=' 'sha256-DhegJ6J2x9dGaf1UcIkZ4eT9ZnqOBiFV/ZYgNBNzzAA=' 'sha256-/wpXgX57spWVLDEqSGb7zDIMI189NPOHf7gVsOPlbRc='; script-src-attr 'none'; style-src 'sha256-ug2te22XahN7hXXwKCQ0AjL4TgyRryoc7uoaEQMBqVI='; img-src 'self' data: https://master.goatcounter.com; connect-src 'self'; media-src 'self'; manifest-src 'self'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'sha256-N1CFTW3ULY3AKNllUjRXIZYo8SzRetwSXWkZGqtlCc8=' 'sha256-sRuv87w3B0Knclal02x0IXMtVKGPw43Eicouece0T/4=' 'sha256-+lwhFzzABB8Kdbet51MRR/p5KTx2+bYLFDYZ+JQ6gZw=' 'sha256-HV5jorBTll+/y721qfY1fexwVDHm4vZ2mhe5DAO9/pg=' 'sha256-glJctXAWZrbDXC9iobqVNCw4COz7P2wZMCJYlp1a7Sk=' 'sha256-R89jVDNZjjPaHdkjdrZO81XpOmzQ07qMYv3xlUjKZ9o=' 'sha256-tbynzjzHJk7DINS0t9MBqPB1TaRerFVUGrDJrX+vO/I=' 'sha256-6KAOwuE+4u7XkLSiNhs9JOXV27gKzxwZBmG3awlUerU=' 'sha256-iCxNvhJa7jYwBWpccNBZDpyrtMKwWKPJ8UK2Q5AaJ7Q=' 'sha256-x+/pMmugIX976VAnQkCl2BsRN/dvqrAV16w9aru7wEI=' 'sha256-EhqV4QdhuiP9TvkEzL/Kj+MXXPNRxL9SQs9fDEx2yfQ=' 'sha256-DhegJ6J2x9dGaf1UcIkZ4eT9ZnqOBiFV/ZYgNBNzzAA=' 'sha256-Lx5WMl+GvC4vYOV8Um9tIUr1s1s7jyWOHWtGdBHwkTY='; script-src-attr 'none'; style-src 'sha256-ug2te22XahN7hXXwKCQ0AjL4TgyRryoc7uoaEQMBqVI='; img-src 'self' data: https://master.goatcounter.com; connect-src 'self'; media-src 'self'; manifest-src 'self'; worker-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
 <meta name="theme-color" content="#3b2430">
 <title>Master Burguer &amp; Dog: atrás do balcão</title>
@@ -51,7 +51,7 @@
     curvaDaClientela: [[0.2, -1.25], [0.5, -0.6], [0.6, 0], [0.8, 0.3], [1, 0.45]], // sobe devagar: atendendo sempre bem, mais um a cada dois dias, e a loja só enche depois de um mês
     janelaDeChegada: 115, // segundos em que os clientes chegam
     intervaloMaximo: 20, // segundos entre um e outro: com pouca gente, o dia fica mais curto em vez de parado
-    lugares: [1], // quais lugares do balcão a loja usa no começo, a partir do zero: um cliente por vez. As mesas e o salão abrem mais (melhorias.loja.pecas)
+    lugares: [1], // quais lugares do balcão a loja usa no começo, a partir do zero: um cliente por vez. As mesas abrem o segundo (melhorias.loja.pecas), e é o máximo: com três, dava ansiedade
     personagens: ['lurdes', 'caio', 'nestor', 'jana', 'teo', 'bia', 'zeca', 'sueli', 'dito', 'marina', 'ivo', 'helena', 'tonico', 'lia', 'nara', 'tiao', 'olga', 'davi', 'yumi', 'sandro', 'celia', 'amaro', 'tati', 'murilo'],
     // Quem aparece só para conversar. O dono é o primeiro cliente do jogo: ensina a montar o lanche e volta quando há novidade.
     // historia: a visita de cada dia. antes: falas ao chegar. pedido: se ele também compra, e o que manda tirar. passos: o que ele diz em cada toque da aula. depois: falas depois de receber.
@@ -179,7 +179,7 @@
       ] },
     },
     // A fila de sugestões da tela de melhorias. O dono sugere a primeira que ainda falta; a da loja, paga em estrelas, passa na frente quando já dá para comprar.
-    sugestoes: ['delivery', 'cardapio', 'ajudante', 'embalagem', 'loja', 'geladeira', 'prensa', 'fritura', 'loja', 'embalagem', 'loja', 'cardapio', 'ajudante', 'loja', 'motoboy', 'delivery', 'loja', 'embalagem', 'ajudante', 'loja', 'delivery', 'loja', 'loja', 'loja'],
+    sugestoes: ['delivery', 'cardapio', 'ajudante', 'embalagem', 'loja', 'geladeira', 'prensa', 'fritura', 'loja', 'embalagem', 'loja', 'cardapio', 'hamburguer', 'hamburguer', 'ajudante', 'loja', 'motoboy', 'hamburguer', 'delivery', 'loja', 'embalagem', 'hamburguer', 'ajudante', 'loja', 'delivery', 'loja', 'loja', 'loja'],
     // O dono volta no fim de cada dia, com um recado sobre como foi. Um por dia, em rodízio. {lucro}: quanto sobrou.
     // muitosProblemas: parte dos clientes que saiu sem o pedido certo, a partir da qual o dia foi ruim.
     recados: {
@@ -257,7 +257,7 @@
     defeitos: { desdeDia: 7, chance: 0.5, descanso: 2, dobraCom: 750, teto: 4, lista: {
       geladeira: { nome: 'A geladeira pifou!', ainda: 'A geladeira continua parada', sem: 'Sem conserto, hoje não tem bebida.', custo: 60, conta: 'Conserto da geladeira' },
       fritura: { nome: 'A fritadeira queimou!', ainda: 'A fritadeira continua parada', sem: 'Sem conserto, hoje não tem fritas.', custo: 75, conta: 'Conserto da fritadeira' },
-      prensa: { nome: 'A chapa não esquenta!', ainda: 'A chapa continua fria', sem: 'Sem conserto, hoje não tem prensado.', custo: 45, conta: 'Conserto da chapa' },
+      prensa: { nome: 'A prensa não esquenta!', ainda: 'A prensa continua fria', sem: 'Sem conserto, hoje não tem prensado.', custo: 45, conta: 'Conserto da prensa' },
       delivery: { nome: 'Furou o pneu da moto!', ainda: 'A moto continua parada', sem: 'Sem conserto, hoje não tem delivery.', custo: 35, conta: 'Pneu da moto' },
       letreiro: { nome: 'O letreiro apagou!', ainda: 'O letreiro continua apagado', sem: 'Sem conserto, vêm 15% menos clientes.', custo: 40, conta: 'Conserto do letreiro', movimento: 0.85, loja: 'letreiro' },
     } },
@@ -285,12 +285,15 @@
     // acrescimo: não é um lanche, é um valor a mais em qualquer lanche.
     // requer: a melhoria que libera o produto, e o nível dela. chance: quantos clientes querem um, além do lanche.
     produtos: {
+      // balcao: em qual balcão o lanche sai. Sem ele, é o de cachorro-quente; 'todos' vale nos dois. carnes: quantas o hambúrguer leva. desligado: ainda não vende; o duplo está pronto e testado, e para voltar basta tirar isso.
       dog: { nome: 'Tradicional', curto: 'Tradicional', breve: 'Trad.', lanche: true, preco: 15, peso: 1, receita: ['maionese', 'ketchup', 'mostarda', 'vinagrete', 'milho', 'batata'] },
       bacon: { nome: 'Dog bacon', curto: 'Bacon', lanche: true, preco: 20, peso: 1, requer: 'cardapio', nivel: 1, fixo: 'bacon', receita: ['maionese', 'ketchup', 'mostarda', 'vinagrete', 'milho', 'batata', 'bacon'] },
       nachos: { nome: 'Dog nachos', curto: 'Nachos', lanche: true, preco: 22, peso: 0.6, requer: 'cardapio', nivel: 2, fixo: 'nachos', receita: ['maionese', 'ketchup', 'mostarda', 'vinagrete', 'milho', 'batata', 'nachos'] },
       prensado: { nome: 'Prensar +', curto: 'Prensar +', acrescimo: true, preco: 4, requer: 'prensa' },
-      bebida: { nome: 'Bebida', curto: 'Bebida', preco: 7, requer: 'geladeira', chance: 0.6 },
-      fritas: { nome: 'Fritas', curto: 'Fritas', preco: 12, requer: 'fritura', chance: 0.45 },
+      simples: { nome: 'Hambúrguer', curto: 'Burguer', lanche: true, balcao: 'hamburguer', carnes: 1, preco: 32, peso: 1, requer: 'hamburguer', receita: ['cheddar', 'maionese', 'alface', 'tomate', 'bacon'] },
+      duplo: { nome: 'Hambúrguer duplo', curto: 'Duplo', lanche: true, balcao: 'hamburguer', carnes: 2, desligado: true, preco: 40, peso: 0.8, requer: 'hamburguer', receita: ['cheddar', 'maionese', 'alface', 'tomate', 'bacon'] },
+      bebida: { nome: 'Bebida', curto: 'Bebida', balcao: 'todos', preco: 7, requer: 'geladeira', chance: 0.6 },
+      fritas: { nome: 'Fritas', curto: 'Fritas', balcao: 'todos', preco: 12, requer: 'fritura', chance: 0.45 },
     },
     // valor: quantos R$ cada nível soma ao preço dos lanches
     // diaria: quanto a melhoria custa por dia, em cada nível, com o motivo. conta: como ela aparece no fechamento.
@@ -300,11 +303,13 @@
     elogio: { cadaDias: 2, dura: 2.6, falas: ['Gostei muito das músicas da loja!', 'Que música boa! Deu até vontade de dançar.', 'Adoro as músicas daqui!', 'Essa música é demais!'] },
     // Por dia, uma melhoria de dinheiro e uma de estrela: cada uma tem a sua vez de ser novidade, e ninguém compra várias de uma vez.
     melhorias: {
-      prensa: { nome: 'Chapa de prensa', custos: [1400], valor: 0 },
+      prensa: { nome: 'Prensa', custos: [1400], valor: 0 },
       cardapio: { nome: 'Cardápio', custos: [350, 1700], valor: 0 },
       geladeira: { nome: 'Geladeira', custos: [1000], valor: 0 },
       fritura: { nome: 'Fritadeira', custos: [1500], valor: 0 },
-      // requer: o que a loja precisa ter para comprar cada nível
+      // O balcão de hambúrguer, o capítulo 2: a chapa, com um hambúrguer por vez; o segundo lugar, na chapa e na bandeja; alface e tomate; e bacon. A cada manhã a criança escolhe em qual balcão trabalhar.
+      hamburguer: { nome: 'Chapa de hambúrguer', custos: [4000, 1500, 1500, 2000], valor: 0, requer: [['prensa', 'geladeira', 'fritura', ['cardapio', 2]]] },
+      // requer: o que a loja precisa ter para comprar cada nível. Uma lista dentro da lista: precisa de tudo; [melhoria, nível] pede mais de um nível
       ajudante: { nome: 'Ajudante', custos: [600, 1700, 3000], valor: 0, requer: [null, 'fritura', 'geladeira'] },
       embalagem: { nome: 'Embalagem personalizada', custos: [700, 1400, 2500], valor: 0 },
       delivery: { nome: 'Delivery', custos: [150, 1300, 2500], valor: 0 },
@@ -320,11 +325,16 @@
         { id: 'luminarias', nome: 'Luminárias', icone: 'loja-luminaria' },
         { id: 'caderninho', nome: 'Caderninho', icone: 'loja-caderninho', clientes: 0, textos: ['Anota o pedido', 'de quem sempre volta'] }, // fica no balcão e mostra "o de sempre", no lugar do botão "Esqueci!". Vem depois de alguns dias tentando lembrar, para a criança sentir falta dele
         { id: 'radio', nome: 'Rádio da loja', icone: 'loja-caixa', clientes: 0, calma: 0.1 },
-        { id: 'salao', nome: 'Salão com sofás', icone: 'loja-sofas', lugares: [0, 1, 2] },
+        { id: 'salao', nome: 'Salão com sofás', icone: 'loja-sofas', calma: 0.1, textos: ['Muda a loja toda!', 'Clientes esperam mais'] },
         { id: 'letreiro', nome: 'Letreiro luminoso', icone: 'logo', brilha: true, clientes: 0.1 }, // não muda a cena: só chama mais gente que as outras peças
         { id: 'desenhos', nome: 'Desenhos na parede', icone: 'loja-desenhos' },
       ] },
     },
+    // Cada coisa nova no balcão faz todos esperarem mais, sobre todo o resto: chapa, geladeira, fritadeira, bacon e nachos. Com as cinco, 50% a mais. Por nível da melhoria.
+    calmaPorCoisaNova: { prensa: 0.1, geladeira: 0.1, fritura: 0.1, cardapio: 0.1 },
+    // Pedido de dois lanches: começa no dia seguinte à visita do Dinossauro. parte: de cada dia, entre quanto e quanto dos clientes pede dois. Sem fritas nem prensado; bebida pode. semDois: os jeitos que não entram, porque um pede sempre igual e o outro pede tudo.
+    // tira: no máximo quantos ingredientes ele manda tirar de cada lanche. crescimento e clientelaMaxima: como cada um dá mais trabalho e rende mais, a clientela passa a crescer mais devagar e para antes.
+    doisLanches: { parte: [0.15, 0.3], semDois: ['sempre', 'fome'], tira: 2, crescimento: 0.6, clientelaMaxima: 17 },
     calmaPorEmbalagem: 0.1, // e quanto a mais o cliente espera, em cada nível, de tão feliz com a caixinha
     gorjetaPorEmbalagem: 0.1, // quanto cada nível da embalagem soma à chance de gorjeta: 20%, 30%, 40%, 50%
     clientesPorNivelDeLoja: 0.04, // cada peça da reforma traz 4% mais clientes por dia, menos a que diz outro valor em `clientes`
@@ -357,7 +367,17 @@
       // comOsDias: do dia 2 até o dia `ate`, a rua fica aos poucos mais rápida, com menos espaço e mais duplas, em qualquer nível. Depois para de subir. semNada: quantas ondas seguidas uma faixa pode ficar livre, para não dar para ficar parado. moedas: em cada onda, a chance de uma solta no caminho e de uma ao lado do obstáculo.
       duracao: 22, comeca: 1.7, folgaNoFim: 0.9, vel: [125, 145, 165], espaco: [1.5, 1.25, 1.08], dupla: [0.1, 0.3, 0.5], comOsDias: { ate: 30, vel: 0.15, espaco: 0.1, dupla: 0.15 }, semNada: 2, moedas: [0.9, 0.7], obstaculos: [['cone', 'buraco', 'caixote'], ['cone', 'buraco', 'caixote', 'poca', 'cavalete'], ['cone', 'buraco', 'caixote', 'poca', 'cavalete', 'carro', 'taxi']],
       troca: 0.16, alcance: { cone: 38, buraco: 34, caixote: 38, poca: 33, cavalete: 40, carro: 51, taxi: 51, moeda: 36 }, portras: 0.3, protecao: 1.1, lanches: 3, minimo: 4, porLanche: 4, moeda: 1, motoboy: 0.5 }, // motoboy: parte do valor da entrega perfeita que fica para a loja quando é ele que leva
-    pacienciaExtra: { bacon: 2, nachos: 2, prensado: 6, bebida: 2, fritas: 5 }, // segundos: quem pede mais coisa sabe que demora mais
+    // A chapa de hambúrguer (js/hamburguer.js). doura: segundos de cada lado. queima: quanto a carne aguenta depois de pronta, bem devagar. aviso: quanto antes de queimar ela avisa. descanso: depois de sair, o lugar não aceita outra carne, para o toque repetido não pôr uma sem querer.
+    // doisNoNivel: a compra que deixa fazer dois por vez.
+    // nivelDe: com qual compra cada ingrediente chega. tira: no máximo quantos o cliente manda tirar. vira: duração da espátula, só no desenho.
+    chapa: { doisNoNivel: 2, doura: 1.7, queima: 30, aviso: 6, descanso: 0.5, vira: 0.45, nivelDe: { alface: 3, tomate: 3, bacon: 4 }, tira: 1,
+      // O desenho do lanche, de baixo para cima (Arte.hamburguer e ferramentas/preparar-hamburguer.js). Em partes da largura do pão. sobe: quanto a próxima camada fica acima desta, que é o quanto desta aparece. desce: quanto ela cai por cima da de baixo. larg: mais larga que o pão.
+      camadas: { 'pao-baixo': { sobe: 0.16 }, carne: { sobe: 0.17 }, cheddar: { sobe: 0.05, desce: 0.19 }, bacon: { sobe: 0.13, desce: 0.16, larg: 1.24 }, tomate: { sobe: 0.12 }, alface: { sobe: 0.12 }, maionese: { sobe: 0.06, desce: 0.06 }, 'pao-cima': { sobe: 0 } },
+      // Os três tipos, como no cardápio da loja de verdade. nivel: a compra que traz cada um. mais: quanto custa a mais que o burguer.
+      sabores: { burguer: { nome: 'Burguer', nivel: 1, mais: 0, receita: ['cheddar', 'maionese'] }, salada: { nome: 'Salada', nivel: 3, mais: 4, receita: ['cheddar', 'maionese', 'alface', 'tomate'] }, bacon: { nome: 'Bacon', nivel: 4, mais: 8, receita: ['cheddar', 'maionese', 'alface', 'tomate', 'bacon'] } },
+      // O dono explica, na primeira vez em que a loja abre neste balcão.
+      aula: ['Chegou a chapa de hambúrguer! Vou te mostrar.', 'Toque na chapa para pôr a carne. Quando dourar, toque de novo para virar.', 'Ponha o queijo e toque na carne: ela vai para o pão.', 'Ponha o resto, olhando o desenho do pedido. No fim, toque no pão para fechar!'] },
+    pacienciaExtra: { simples: 18, duplo: 24, segundoLanche: 10, bacon: 2, nachos: 2, prensado: 6, bebida: 2, fritas: 5 }, // segundos: quem pede mais coisa sabe que demora mais
     custos: { pao: 0, salsicha: 0, complementos: 0, bacon: 0, nachos: 0, bebida: 0, fritas: 0 },
     complementos: [
       { id: 'maionese', nome: 'Maionese' },
@@ -370,7 +390,7 @@
     especiais: [{ id: 'bacon', nome: 'Bacon' }, { id: 'nachos', nome: 'Nachos' }],
     // O lanche vai completo, e o cliente fala só o que tirar.
     // A partir de cada dia: chance de querer tudo e quantos ingredientes, no máximo, ele manda tirar.
-    retiradas: [{ dia: 1, completo: 0.5, max: 1 }, { dia: 6, completo: 0.35, max: 2 }, { dia: 11, completo: 0.25, max: 3 }],
+    retiradas: [{ dia: 1, completo: 0.5, max: 1 }, { dia: 6, completo: 0.5, max: 2 }, { dia: 11, completo: 0.5, max: 3 }],
   };
   if (typeof module !== 'undefined') module.exports = Dados;
   else raiz.Dados = Dados;
@@ -381,10 +401,10 @@
 // Missão do dia: uma tarefa por dia, sorteada. Cumpriu, ganha a terceira estrela do dia; não cumpriu, não acontece nada. Só as regras, sem nada de tela.
 (function (raiz) {
   const D = typeof require !== 'undefined' ? require('./dados.js') : raiz.Dados;
-  // As 30 missões. {n}: quantas vezes. {nome}: o cliente.
+  // As 32 missões. {n}: quantas vezes. {nome}: o cliente.
   // tipo: o que conta. parte: de cada cliente do dia, quantos entram na meta (entre min e max). passo: a meta é redonda, de tanto em tanto. fixa: meta que não depende do movimento. desde: primeiro dia. tem: a melhoria (e o nível) que a loja precisa ter. fim: só se sabe no fim do dia.
-  const sem = (alvo, nome, desde = 2) => ({ id: `sem-${alvo}`, tipo: 'sem', alvo, desde, parte: 0.3, min: 2, max: 4, texto: `{n} lanches sem ${nome}`, curto: `Sem ${nome}` });
-  const produto = (alvo, tem, texto, curto, parte = 0.4) => ({ id: `vender-${alvo}`, tipo: 'produto', alvo, tem, desde: 2, parte, min: 2, max: 6, texto, curto });
+  const sem = (alvo, nome, desde = 2, mais = {}) => ({ id: `sem-${alvo}`, tipo: 'sem', alvo, desde, balcao: 'dog', ...mais, parte: 0.3, min: 2, max: 4, texto: `{n} lanches sem ${nome}`, curto: `Sem ${nome}` });
+  const produto = (alvo, tem, texto, curto, parte = 0.4) => ({ id: `vender-${alvo}`, tipo: 'produto', alvo, tem, desde: 2, parte, min: 2, max: 6, texto, curto, balcao: D.produtos[alvo].balcao || 'dog' });
   const jeito = (alvo, texto, curto) => ({ id: `jeito-${alvo}`, tipo: 'jeito', alvo, desde: 4, fixa: 1, texto, curto });
   const LISTA = [
     sem('milho', 'milho'), sem('vinagrete', 'vinagrete'), sem('batata', 'batata'), sem('mostarda', 'mostarda', 4), sem('ketchup', 'ketchup', 4),
@@ -405,6 +425,9 @@
     { id: 'moto-moedas', tipo: 'motoMoedas', desde: 3, fim: true, moto: true, metas: [8, 11, 14], texto: 'Colete {n} moedas na entrega', curto: 'Moedas' },
     produto('bacon', ['cardapio', 1], 'Entregue {n} dogs bacon', 'Dog bacon'), produto('nachos', ['cardapio', 2], 'Entregue {n} dogs nachos', 'Dog nachos'), produto('prensado', ['prensa', 1], 'Entregue {n} prensados', 'Prensados', 0.35),
     produto('bebida', ['geladeira', 1], 'Entregue {n} bebidas', 'Bebidas', 0.45), produto('fritas', ['fritura', 1], 'Entregue {n} fritas', 'Fritas', 0.35),
+    // As do balcão de hambúrguer (balcao: só aparece quando a loja trabalha nele)
+    // Quando o duplo voltar: produto('duplo', ['hamburguer', 1], 'Entregue {n} duplos', 'Duplos')
+    sem('alface', 'alface', 2, { balcao: 'hamburguer', tem: ['hamburguer', 3] }), sem('tomate', 'tomate', 2, { balcao: 'hamburguer', tem: ['hamburguer', 3] }),
     { id: 'combo-bebida', tipo: 'combo', alvos: ['bebida'], tem: ['geladeira', 1], desde: 2, parte: 0.3, min: 2, max: 4, texto: '{n} lanches com bebida', curto: 'Lanche e bebida' },
     { id: 'combo-fritas', tipo: 'combo', alvos: ['fritas'], tem: ['fritura', 1], desde: 2, parte: 0.28, min: 2, max: 4, texto: '{n} lanches com fritas', curto: 'Lanche e fritas' },
     { id: 'combo-inteiro', tipo: 'combo', alvos: ['bebida', 'fritas'], tem: ['geladeira', 1], tem2: ['fritura', 1], desde: 2, parte: 0.2, min: 2, max: 3, texto: '{n} lanches com bebida e fritas', curto: 'Combo completo' },
@@ -423,7 +446,8 @@
   // As que dá para cumprir hoje. carta: a surpresa do dia. moto: tem entrega hoje.
   function possiveis(hoje) {
     const { dia, niveis = {}, carta = null, moto = false } = hoje;
-    return LISTA.filter((m) => dia >= m.desde && loja(niveis, m.tem) && loja(niveis, m.tem2) && (!m.moto || moto) && !(m.tipo === 'sem' && m.alvo === carta?.falta) && !(m.tipo === 'completo' && (carta?.falta || D.cartas[carta?.id]?.tira))
+    const balcao = niveis.balcao || 'dog';
+    return LISTA.filter((m) => dia >= m.desde && (!m.balcao || m.balcao === 'todos' || m.balcao === balcao) && loja(niveis, m.tem) && loja(niveis, m.tem2) && (!m.moto || moto) && !(m.tipo === 'sem' && m.alvo === carta?.falta) && !(m.tipo === 'completo' && (carta?.falta || D.cartas[carta?.id]?.tira))
       && !(['produto', 'certos'].includes(m.tipo) && carta?.id === 'marketing' && D.produtos[m.alvo]?.lanche && m.alvo !== carta.produto) && candidatos(m, hoje)?.length !== 0);
   }
   // Ninguém repete antes de todas as possíveis aparecerem. vistas: as que já saíram, na ordem. Devolve { id, quem }.
@@ -444,23 +468,25 @@
   // ---------- Durante o dia ----------
   // Quanto o pedido de um cliente vale para a missão
   function valeNoPedido(m, itens) {
-    const lanche = itens.find((i) => D.produtos[i.tipo].lanche);
-    if (m.tipo === 'sem') return lanche?.sem?.includes(m.alvo) ? 1 : 0;
-    if (m.tipo === 'completo') return lanche && !lanche.sem.length ? 1 : 0;
+    const lanches = itens.filter((i) => D.produtos[i.tipo].lanche), lanche = lanches[0]; // quem pede dois pode valer por dois
+    if (m.tipo === 'sem') return lanches.filter((l) => l.sem?.includes(m.alvo)).length;
+    if (m.tipo === 'completo') return lanches.filter((l) => !l.sem.length).length;
     if (m.tipo === 'produto') return itens.filter((i) => i.tipo === m.alvo || (m.alvo === 'prensado' && i.prensado)).length;
     if (m.tipo === 'combo') return lanche && m.alvos.every((a) => itens.some((i) => i.tipo === a)) ? 1 : 0;
     return 0;
   }
   const PEDE = ['sem', 'completo', 'produto', 'combo'];
-  // Garante que os pedidos da missão apareçam: conforme sobram poucos clientes, muda o pedido para um que serve. restam: clientes que ainda vão pedir, com este. livre: false para quem pede sempre igual.
-  function ajeitar(m, itens, { restam, livre = true, falta = null, rng = Math.random }) {
+  // Garante que os pedidos da missão apareçam: conforme sobram poucos clientes, muda o pedido para um que serve. restam: clientes que ainda vão pedir, com este. livre: false para quem pede sempre igual. dois: este pede dois lanches, sem fritas nem prensado. deDois: quantos assim, entre os que restam.
+  const semDois = (m) => m.alvo === 'prensado' || m.alvo === 'fritas' || !!m.alvos?.includes('fritas');
+  function ajeitar(m, itens, { restam, dois = false, deDois = 0, livre = true, falta = null, rng = Math.random }) {
     if (!m || !PEDE.includes(m.tipo)) return itens;
+    if (semDois(m)) { restam -= deDois; if (dois) livre = false; }
     const precisa = m.meta + 2 - m.pedidos; // dois a mais, para a criança poder errar
     if (livre && precisa > 0 && !valeNoPedido(m, itens) && rng() < precisa / Math.max(1, restam)) {
-      const l = itens[0], receita = D.produtos[l.tipo].receita.filter((x) => x !== falta);
+      const l = itens[0], receita = D.produtos[l.tipo].receita.filter((x) => l.sem.includes(x) || l.pedido.includes(x));
       if (m.tipo === 'sem' && receita.includes(m.alvo)) { const so = l.sem.slice(0, Math.max(0, l.sem.length - 1)); l.sem = receita.filter((x) => x === m.alvo || so.includes(x)); l.pedido = receita.filter((x) => !l.sem.includes(x)); }
       if (m.tipo === 'completo') { l.sem = []; l.pedido = [...receita]; }
-      if (m.tipo === 'produto' && D.produtos[m.alvo].lanche) { const sem = l.sem.filter((x) => D.produtos[m.alvo].receita.includes(x)), nova = D.produtos[m.alvo].receita.filter((x) => x !== falta); Object.assign(l, { tipo: m.alvo, sem, pedido: nova.filter((x) => !sem.includes(x)) }); }
+      if (m.tipo === 'produto' && D.produtos[m.alvo].lanche) { const sem = l.sem.filter((x) => D.produtos[m.alvo].receita.includes(x)), nova = D.produtos[m.alvo].balcao === 'hamburguer' ? receita : D.produtos[m.alvo].receita.filter((x) => x !== falta); Object.assign(l, { tipo: m.alvo, sem, pedido: nova.filter((x) => !sem.includes(x)) }); }
       if (m.tipo === 'produto' && m.alvo === 'prensado') l.prensado = true;
       for (const a of m.tipo === 'combo' ? m.alvos : m.tipo === 'produto' && D.produtos[m.alvo].chance ? [m.alvo] : []) if (!itens.some((i) => i.tipo === a)) itens.push({ tipo: a, ok: false });
     }
@@ -506,10 +532,13 @@
     if (!p.lanche) return D.custos[produto];
     return D.custos.pao + D.custos.salsicha + D.custos.complementos + p.receita.filter(especial).reduce((soma, id) => soma + D.custos[id], 0);
   }
-  const produtosDe = (niveis = {}) => Object.keys(D.produtos).filter((p) => !D.produtos[p].requer || (niveis[D.produtos[p].requer] || 0) >= (D.produtos[p].nivel || 1));
+  // niveis.balcao: em qual balcão a loja trabalha hoje ('hamburguer', ou nada para o de cachorro-quente). Não é uma melhoria nem fica salvo ali: só acompanha os níveis do dia.
+  const noBalcao = (niveis, p) => { const b = D.produtos[p].balcao; return b === 'todos' || (b || 'dog') === (niveis?.balcao || 'dog'); };
+  const produtosDe = (niveis = {}) => Object.keys(D.produtos).filter((p) => !D.produtos[p].desligado && noBalcao(niveis, p)).filter((p) => !D.produtos[p].requer || (niveis[D.produtos[p].requer] || 0) >= (D.produtos[p].nivel || 1));
   const lanchesDe = (niveis) => produtosDe(niveis).filter((p) => D.produtos[p].lanche);
   // Tudo o que há para pôr no lanche hoje, conforme o cardápio.
-  const ingredientesDe = (niveis) => new Set(lanchesDe(niveis).flatMap((l) => D.produtos[l].receita));
+  const receitaDe = (lanche, niveis = {}) => D.produtos[lanche].receita.filter((id) => D.produtos[lanche].balcao !== 'hamburguer' || (D.chapa.nivelDe[id] || 1) <= (niveis.hamburguer || 1));
+  const ingredientesDe = (niveis) => new Set(lanchesDe(niveis).flatMap((l) => receitaDe(l, niveis)));
   // Um lanche prensado custa o preço dele mais o da prensa. `precoDe` aceita um produto ou essa lista.
   const partesDoItem = (item) => (item.prensado ? [item.tipo, 'prensado'] : [item.tipo]);
   const somar = (tipos, f) => [].concat(tipos).reduce((soma, x) => soma + f(x), 0);
@@ -532,7 +561,12 @@
 
   // Nota do dia, de 0 a 1, e a clientela que resulta dela.
   const notaDoDia = (r) => { const n = r.certos + r.errados + r.desistiu; return n ? r.pontos / n : 0; };
-  const novaClientela = (clientela, r, carta = null) => Math.max(D.clientelaMinima, Math.min(D.clientelaMaxima, clientela + naCurva(D.curvaDaClientela, notaDoDia(r)) + (r.critica || 0) * (efeitoDe(carta).critico || 0)));
+  // doisLanches: já tem quem peça dois. A loja cresce mais devagar e enche antes. Quem já tinha mais gente que isso perde no máximo um por dia.
+  const tetoDaClientela = (doisLanches) => (doisLanches ? D.doisLanches.clientelaMaxima : D.clientelaMaxima);
+  function novaClientela(clientela, r, carta = null, doisLanches = false) {
+    const muda = naCurva(D.curvaDaClientela, notaDoDia(r)), nova = clientela + muda * (doisLanches && muda > 0 ? D.doisLanches.crescimento : 1) + (r.critica || 0) * (efeitoDe(carta).critico || 0), teto = tetoDaClientela(doisLanches);
+    return Math.max(D.clientelaMinima, Math.min(clientela > teto ? Math.max(teto, clientela - 1) : teto, nova));
+  }
 
   // Carta do dia: { id }. Na "Faltou", vem também `falta`, o ingrediente que acabou. Na "Ação de marketing", o `produto` anunciado.
   function efeitoDe(carta) {
@@ -549,10 +583,10 @@
     return { id, produto: escolhido };
   }
   // Evento do dia, ou null em dia comum. ultimo: o dia do evento anterior. vistos: os que já apareceram, em ordem; os novos têm a vez, e o último nunca se repete em seguida. Com a clientela no máximo, não adianta mandar o crítico.
-  function sortearEvento(niveis, { dia, ultimo = null, vistos = [], clientela = 0 }, rng = Math.random) {
+  function sortearEvento(niveis, { dia, ultimo = null, vistos = [], clientela = 0, doisLanches = false }, rng = Math.random) {
     const { min, max, chuvaAte } = D.eventos, passou = ultimo === null ? max : dia - ultimo;
     if (dia < D.cartasDesdeDia || passou < min || (passou < max && rng() < 0.5)) return null;
-    const ids = Object.keys(D.cartas).filter((id) => id !== vistos.at(-1) && D.cartas[id].desdeDia <= dia && (!D.cartas[id].acoes || paraAnunciar(niveis).length) && !(D.cartas[id].critico && clientela >= D.clientelaMaxima));
+    const ids = Object.keys(D.cartas).filter((id) => id !== vistos.at(-1) && D.cartas[id].desdeDia <= dia && (!D.cartas[id].acoes || paraAnunciar(niveis).length) && !(D.cartas[id].critico && clientela >= tetoDaClientela(doisLanches)));
     if (dia > chuvaAte - max && dia <= chuvaAte && !vistos.includes('chuva')) return montarCarta('chuva', niveis, clientela, rng); // nestes dias sempre cai uma surpresa: é a última chance da chuva
     const novos = ids.filter((id) => !vistos.includes(id)), lista = novos.length ? novos : ids;
     return lista.length ? montarCarta(lista[Math.floor(rng() * lista.length)], niveis, clientela, rng) : null;
@@ -589,7 +623,7 @@
   // Melhorias: `niveis` guarda quantas vezes cada uma foi comprada, como { prensa: 1, loja: 2 }.
   function proximoCusto(niveis, id) { return D.melhorias[id].custos[niveis[id] || 0] ?? null; }
   // A melhoria que a loja precisa ter antes de comprar o próximo nível desta, ou null.
-  function faltaPara(niveis, id) { const r = D.melhorias[id].requer?.[niveis[id] || 0]; return r && !niveis[r] ? r : null; }
+  function faltaPara(niveis, id) { for (const r of [D.melhorias[id].requer?.[niveis[id] || 0] || []].flat()) { const [qual, nivel] = [r, 1].flat(); if ((niveis[qual] || 0) < nivel) return qual; } return null; }
   const carteiraDe = (id) => D.melhorias[id].moeda || 'caixa'; // de onde sai o pagamento: dinheiro ou estrelas
   function comprar(estado, id) {
     const { niveis } = estado, custo = proximoCusto(niveis, id), carteira = carteiraDe(id), tem = estado[carteira] || 0;
@@ -616,13 +650,16 @@
   const diariasDe = (niveis = {}) => Object.keys(D.melhorias).map((id) => ({ id, conta: D.melhorias[id].conta, valor: diariaDe(id, niveis[id] || 0) })).filter((x) => x.valor);
   const contaDaLoja = (niveis) => D.aluguel + somar(diariasDe(niveis), (x) => x.valor);
   const contaDoDia = (niveis) => contaDaLoja(niveis) + salarioDoAjudante(niveis);
+  // Quantas vezes a paciência normal, pelo que a loja já tem no balcão.
+  const calmaDoBalcao = (niveis = {}) => 1 + somar(Object.keys(D.calmaPorCoisaNova), (id) => (niveis[id] || 0) * D.calmaPorCoisaNova[id]);
   const pacienciaDoDia = (dia) => Math.max(D.pacienciaMinima, D.pacienciaDia1 - (dia - 1) * D.pacienciaPerdaPorDia) * (1 + D.comecoCalmo.mais * Math.max(0, 1 - (dia - 1) / D.comecoCalmo.ate)); // o que os novatos têm a mais some aos poucos, sem degrau
 
   // O lanche vai com tudo. `sem` é o que o cliente mandou tirar, e `pedido` é o que sobra para pôr.
   // falta: ingrediente que acabou hoje. tira: nunca pede completo.
-  function sortearPedido(rng, dia, lanche = 'dog', { falta = null, tira = false } = {}) {
-    const { completo, max } = [...D.retiradas].reverse().find((r) => dia >= r.dia);
-    const { fixo } = D.produtos[lanche], receita = D.produtos[lanche].receita.filter((id) => id !== falta), opcoes = receita.filter((id) => id !== fixo), tirar = [];
+  // ate: no máximo quantos ele manda tirar.
+  function sortearPedido(rng, dia, lanche = 'dog', { falta = null, tira = false, ate = Infinity, niveis, receita: base = receitaDe(lanche, niveis) } = {}) {
+    const { completo, max: doDia } = [...D.retiradas].reverse().find((r) => dia >= r.dia), max = Math.min(doDia, ate);
+    const { fixo } = D.produtos[lanche], receita = base.filter((id) => id !== falta), opcoes = receita.filter((id) => id !== fixo), tirar = [];
     const qtd = !tira && rng() < completo ? 0 : 1 + Math.floor(rng() * max);
     while (tirar.length < qtd) tirar.push(opcoes.splice(Math.floor(rng() * opcoes.length), 1)[0]);
     return { sem: receita.filter((id) => tirar.includes(id)), pedido: receita.filter((id) => !tirar.includes(id)) };
@@ -644,7 +681,7 @@
 
   class Servico {
     // carta: a carta do dia. amizade: pedidos certos que cada freguês já recebeu. gostos: o lanche de quem pede sempre o mesmo. Sem `amizade`, todos os clientes são iguais. visita: quem vem conversar no começo do dia (ver `historia`, nos dados).
-    constructor({ dia, niveis = {}, clientela = D.clientelaInicial, rng = Math.random, carta = null, amizade = null, gostos = {}, visita = null, calma = 1, convidado = null, feitos = null, missao = null, elogio = false, memoria = null }) {
+    constructor({ dia, niveis = {}, clientela = D.clientelaInicial, rng = Math.random, carta = null, amizade = null, gostos = {}, visita = null, calma = 1, convidado = null, feitos = null, missao = null, elogio = false, memoria = null, doisLanches = false }) {
       // feitos: quantos de cada produto o jogador já entregou nos outros dias. Uma novidade por vez, a que ele menos entregou: duas juntas pesariam demais.
       this.novidade = feitos ? produtosDe(niveis).filter((p) => !D.produtos[p].lanche && (feitos[p] || 0) < D.novidade.ate).sort((a, b) => (feitos[a] || 0) - (feitos[b] || 0))[0] || null : null;
       this.convidados = [convidado, missao?.quem].filter((q, i, todos) => q && todos.indexOf(q) === i); // quem vem com certeza neste dia, primeiro na fila
@@ -673,13 +710,32 @@
       else if (memoria) this.agenda.unshift({ id: 'memoria', chega: 0.3, visita: memoria }); // vem a mais: não conta entre os clientes do dia
       this.pico = { total: noPico, certos: 0, falhas: 0, comecou: false, acabou: !noPico };
       this.total = n;
+      if (doisLanches) this.marcarQuemPedeDois(n);
       // elogio: hoje alguém pode elogiar a música. Sorteia depois de quantos clientes felizes.
       this.elogioEm = elogio && temPeca(niveis, 'radio') ? 1 + Math.floor(rng() * Math.max(1, n * 0.6)) : null;
-      this.ingredientes = ingredientesDe(niveis);
+      this.ingredientes = ingredientesDe(this.niveis);
       if (carta?.falta) this.ingredientes.delete(carta.falta);
       this.montagem = this.montagemVazia();
       const zeros = () => Object.fromEntries(Object.keys(D.produtos).map((p) => [p, 0]));
       this.r = { semMissao: !missao, vendas: 0, gorjetas: 0, bonus: 0, ingredientes: 0, certos: 0, errados: 0, desistiu: 0, pontos: 0, entregues: zeros() };
+    }
+
+    // ---------- Pedido de dois lanches ----------
+    // Escolhe a quantidade do dia e quem, na fila. Fica de fora o ônibus, que já vem com pressa, e o dia em que todos querem fritas ou prensado.
+    marcarQuemPedeDois(n) {
+      const { parte: [de, ate] } = D.doisLanches, chance = this.efeito.chance || {};
+      if (chance.fritas || chance.prensado) return;
+      const fila = this.agenda.filter((c) => !c.visita && c.turista === undefined);
+      let q = Math.min(Math.floor(ate * n + 1e-9), Math.max(Math.ceil(de * n - 1e-9), Math.round((de + (ate - de) * this.rng()) * n)));
+      while (q-- > 0 && fila.length) fila.splice(Math.floor(this.rng() * fila.length), 1)[0].dois = true;
+    }
+    get proximoSemDois() { return [...this.naPorta, ...this.agenda].find((x) => !x.dois && !x.visita && x.turista === undefined); }
+    podePedirDois(quem) { return !D.doisLanches.semDois.includes(D.fregueses[quem]?.jeito); }
+    // Veio alguém que não pede dois: a vez passa para o próximo da fila.
+    passarOsDois(c) {
+      if (!c.dois || this.podePedirDois(c.quem)) return;
+      c.dois = false;
+      const outro = this.proximoSemDois; if (outro) outro.dois = true;
     }
 
     montagemVazia() { return { pao: false, salsicha: false, extras: [], prensado: false }; }
@@ -750,7 +806,8 @@
         if (!this.naPorta.length) break;
         if (this.clientes.some((c) => c.lugar === lugar)) continue;
         const novo = this.naPorta.shift();
-        this.clientes.push({ ...novo, lugar, quem: novo.visita ? novo.visita.quem : novo.passante ? this.sortearPassante() : novo.turista !== undefined ? D.turistas[novo.turista] : this.sortearPersonagem(), fase: novo.visita?.chegada ? 'chegando' : 'entrando', t: 0, humor: 'neutro', fala: '' });
+        this.clientes.push({ ...novo, lugar, quem: novo.visita ? novo.visita.quem : novo.passante ? this.sortearPassante() : novo.turista !== undefined ? D.turistas[novo.turista] : this.sortearPersonagem(novo.dois), fase: novo.visita?.chegada ? 'chegando' : 'entrando', t: 0, humor: 'neutro', fala: '' });
+        this.passarOsDois(this.clientes.at(-1));
         if (novo.visita?.capitulo) { this.jaVieram.add(novo.visita.quem); this.evento('capituloVem', { n: novo.visita.capitulo }); }
         else if (novo.visita?.especial) this.evento('especialVem', { quem: novo.visita.quem });
         if (novo.turista !== undefined) this.turistas.push(this.tempo - this.onibus); // hora em que ele deixou o vidro
@@ -778,7 +835,8 @@
     }
 
     // Nunca repete quem está no balcão nem quem acabou de entrar. Só repete alguém depois que todos já vieram no dia.
-    sortearPersonagem() {
+    // dois: de preferência, alguém que possa pedir dois lanches.
+    sortearPersonagem(dois = false) {
       // O convidado abre o dia, com o lanche dele ainda fresco na memória.
       if (this.convidados.length) { this.ultimo = this.convidados.shift(); this.jaVieram.add(this.ultimo); this.veioDeSempre ||= pedemSempreIgual.includes(this.ultimo); return this.ultimo; }
       // No dia do crítico, quem está de passagem já vem marcado na agenda.
@@ -786,6 +844,9 @@
       const livres = elencoDoDia(this.dia).filter((p) => p !== this.ultimo && !this.clientes.some((c) => c.quem === p) && !(this.veioDeSempre && pedemSempreIgual.includes(p))); // de quem pede sempre igual, só um por dia
       let novos = livres.filter((p) => !this.jaVieram.has(p));
       if (!novos.length) { this.jaVieram.clear(); novos = livres; }
+      let servem = dois ? novos.filter((p) => this.podePedirDois(p)) : novos;
+      if (!servem.length && !this.proximoSemDois) servem = livres.filter((p) => this.podePedirDois(p)); // não há para quem passar a vez: volta alguém que já veio
+      if (servem.length) novos = servem;
       this.ultimo = novos[Math.floor(this.rng() * novos.length)];
       this.jaVieram.add(this.ultimo); this.veioDeSempre ||= pedemSempreIgual.includes(this.ultimo);
       return this.ultimo;
@@ -817,8 +878,8 @@
       if (c.fase === 'chegando') { if (c.t >= c.visita.chegada) this.mudarFase(c, 'entrando'); } // o foguete pousa, a nave desce ou o chão treme
       else if (c.fase === 'entrando' && c.t >= tempoDeAndar(c)) { if (c.visita) this.falar(c, c.visita.antes); else this.mudarFase(c, 'lendo'); }
       else if (c.fase === 'lendo' && c.t >= 0.6) {
-        const itens = c.visita?.especial ? this.pedidoEspecial(c.visita) : c.visita ? this.pedidoDaVisita(c.visita.pedido) : this.sortearItens(c.quem), normal = itens.reduce((soma, i) => soma + somar(partesDoItem(i), (p) => D.pacienciaExtra[p] || 0), pacienciaDoDia(this.dia) + (c.pico ? D.pico.paciencia : 0));
-        const paciencia = normal * this.calma * (1 + (this.niveis.embalagem || 0) * D.calmaPorEmbalagem + somar(pecasDaLoja(this.niveis.loja), (p) => p.calma || 0)) * (this.jeitoDe(c.quem).paciencia || 1) * (this.efeito.paciencia || 1) * (c.turista !== undefined ? this.efeito.pressa : 1) * (c.visita?.pressa || 1);
+        const itens = c.visita?.especial ? this.pedidoEspecial(c.visita) : c.visita ? this.pedidoDaVisita(c.visita.pedido)  : this.sortearItens(c.quem, c.dois), normal = itens.reduce((soma, i) => soma + somar(partesDoItem(i), (p) => D.pacienciaExtra[p] || 0), pacienciaDoDia(this.dia) + (c.pico ? D.pico.paciencia : 0) + (c.dois ? D.pacienciaExtra.segundoLanche : 0));
+        const paciencia = normal * this.calma * calmaDoBalcao(this.niveis) * (1 + (this.niveis.embalagem || 0) * D.calmaPorEmbalagem + somar(pecasDaLoja(this.niveis.loja), (p) => p.calma || 0)) * (this.jeitoDe(c.quem).paciencia || 1) * (this.efeito.paciencia || 1) * (c.turista !== undefined ? this.efeito.pressa : 1) * (c.visita?.pressa || 1);
         this.mudarFase(c, 'esperando', { itens, pausa: 0, paciencia, pacienciaMax: paciencia });
       } else if (c.fase === 'esperando') {
         if (!c.visita || c.visita.pressa) c.paciencia -= dt;
@@ -862,20 +923,22 @@
     }
     // Quantos querem o produto: o normal, o que a carta do dia pede ou, logo depois da compra, quase todos.
     chanceDe(p, normal) { return Math.max(this.efeito.chance?.[p] ?? normal, p === this.novidade ? D.novidade.chance : 0); }
-    // Um lanche por cliente, prensado ou não, e, se a loja tiver, bebida e fritas.
-    sortearItens(quem) {
+    // Um lanche por cliente, prensado ou não, e, se a loja tiver, bebida e fritas. dois: são dois lanches, sem prensar e sem fritas.
+    sortearItens(quem, dois = false) {
       // Quem pede sempre igual já é assim desde o primeiro dia, antes de os jeitos começarem: senão, o lanche dele mudaria.
       const doMesmo = !!D.jeitos[D.fregueses[quem]?.jeito]?.lembrar, jeito = this.jeitoDe(quem), falta = this.carta?.falta;
-      const prensado = this.temPrensa && this.rng() < this.chanceDe('prensado', D.chanceDePedirPrensado), tipo = doMesmo ? 'dog' : this.sortearLanche();
-      const lanche = { tipo, prensado, ok: false, ...sortearPedido(this.rng, this.dia, tipo, { falta, tira: jeito.tira || this.efeito.tira }) };
+      const prensado = !dois && this.temPrensa && this.rng() < this.chanceDe('prensado', D.chanceDePedirPrensado), tipo = doMesmo ? 'dog' : this.sortearLanche();
+      const lanche = { tipo, prensado, ok: false, ...sortearPedido(this.rng, this.dia, tipo, { falta, tira: jeito.tira || this.efeito.tira, ...(dois && { ate: D.doisLanches.tira }) }) };
       if (jeito.mais) lanche.mais = jeito.mais;
       if (doMesmo) {
         const { receita } = D.produtos.dog, sem = (this.gostos[quem] ||= sortearPedido(this.rng, this.dia, 'dog', { tira: true }).sem);
         Object.assign(lanche, { sem: [...sem], pedido: receita.filter((id) => id !== falta && !sem.includes(id)), deSempre: !!jeito.lembrar && (this.amizade[quem] || 0) >= jeito.lembrar });
       }
       const itens = [lanche];
-      for (const tipo of produtosDe(this.niveis)) if (D.produtos[tipo].chance && this.rng() < (jeito.tudo ? 1 : this.chanceDe(tipo, D.produtos[tipo].chance))) itens.push({ tipo, ok: false });
-      return Missoes.ajeitar(this.missao, itens, { restam: this.faltam + this.clientes.filter((c) => ['entrando', 'lendo'].includes(c.fase)).length, livre: !doMesmo, falta, rng: this.rng });
+      if (dois) { const outro = this.sortearLanche(); itens.push({ ...lanche, tipo: outro, ...sortearPedido(this.rng, this.dia, outro, { falta, tira: jeito.tira || this.efeito.tira, ate: D.doisLanches.tira }) }); }
+      for (const tipo of produtosDe(this.niveis)) if (D.produtos[tipo].chance && !(dois && tipo === 'fritas') && this.rng() < (jeito.tudo ? 1 : this.chanceDe(tipo, D.produtos[tipo].chance))) itens.push({ tipo, ok: false });
+      const chegando = this.clientes.filter((c) => ['entrando', 'lendo'].includes(c.fase)), deDois = [...this.agenda, ...this.naPorta, ...chegando].filter((c) => c.dois).length;
+      return Missoes.ajeitar(this.missao, itens, { restam: this.faltam + chegando.length, dois, deDois, livre: !doMesmo, falta, rng: this.rng });
     }
     // ---------- Visitas ----------
     pedidoDaVisita({ sem }) { return [{ tipo: 'dog', prensado: false, ok: false, sem: [...sem], pedido: D.produtos.dog.receita.filter((id) => !sem.includes(id)) }]; }
@@ -946,6 +1009,7 @@
       c.reviu = true; this.evento('reviu');
       return true;
     }
+    falaDaMemoria(fala, c) { return falaDaMemoria(fala, c.visita.pedido.sem); }
     // Ele leva o que estiver na bandeja, certo ou errado, e paga o lanche. Não mexe nas estrelas nem na missão.
     entregarMemoria(c) {
       const [item] = c.itens, m = this.montagem;
@@ -958,7 +1022,7 @@
       if (c.visita.capitulo) this.virarPagina(c, certo);
       if (c.visita.capitulo && certo) { this.falar(c, c.visita.acertou, true); return true; }
       const falas = D.memoria[!certo ? 'errou' : c.reviu ? 'reviu' : 'acertou'];
-      this.falar(c, [falaDaMemoria(falas[this.dia % falas.length], c.visita.pedido.sem)], true);
+      this.falar(c, [this.falaDaMemoria(falas[this.dia % falas.length], c)], true);
       if (!certo) c.humor = 'neutro';
       return true;
     }
@@ -1118,10 +1182,12 @@
     }
     pendentes(c) { return c.itens.filter((i) => !i.ok); }
 
+    // Onde pode haver lanche pronto, cada um com o lugar dele
+    get lanchesFeitos() { return [['bandeja', this.montagem], ...(this.prensaPronta ? [['prensa', this.prensa.lanche]] : [])]; }
     // Tudo o que já está pronto e é deste cliente, com o lugar de onde sai.
     // antes: o item de quem foi tocado, quando duas pessoas pedem juntas.
     prontosPara(c, antes = null) {
-      const lanches = [['bandeja', this.montagem], ...(this.prensaPronta ? [['prensa', this.prensa.lanche]] : [])];
+      const lanches = this.lanchesFeitos;
       const lista = [];
       for (const item of this.pendentes(c).sort((a, b) => (b === antes) - (a === antes))) {
         if (!D.produtos[item.tipo].lanche) {
@@ -1266,12 +1332,12 @@
   }
 
   // O cliente especial de hoje, ou null. ultima: o dia do último que veio. ultimo: quem foi. tem: as figurinhas do álbum. sempre: o nome de um deles, para testar. mapa: quantos capítulos da história já passaram, ou null para não olhar.
-  function visitaEspecial(dia, { ultima = null, ultimo = null, tem = [], ocupado = false, sempre = null, invento: qual = null, mapa = null } = {}) {
+  function visitaEspecial(dia, { ultima = null, ultimo = null, tem = [], ocupado = false, sempre = null, invento: qual = null, mapa = null, semInvento = null } = {}) {
     const E = D.clientesEspeciais, todos = Object.keys(E.lista);
     if (!sempre && (ocupado || dia < E.desdeDia || (ultima !== null && dia - ultima < E.cadaDias))) return null;
     // Na ordem da lista, a partir de quem veio por último, e primeiro os que faltam no álbum.
     const depois = todos.indexOf(ultimo) + 1, roda = [...todos.slice(depois), ...todos.slice(0, depois)], semMapa = mapa !== null && mapa < D.mapaRasgado.pirataDepoisDe, podem = roda.filter((q) => (!E.lista[q].depoisDe || tem.includes(E.lista[q].depoisDe)) && !(semMapa && q === 'pirata')), quem = E.lista[sempre] ? sempre : podem.find((q) => !tem.includes(q)) || podem[0];
-    const v = E.lista[quem], ids = Object.keys(E.inventos), invento = quem === 'alienigena' ? (E.inventos[qual] ? qual : ids[dia % ids.length]) : null;
+    const v = E.lista[quem], ids = Object.keys(E.inventos).filter((i) => i !== semInvento), invento = quem === 'alienigena' ? (E.inventos[qual] ? qual : ids[dia % ids.length]) : null;
     return { quem, especial: true, pedido: {}, ...v, invento, antes: (mapa >= D.mapaRasgado.capitulos.length && v.depoisDoTesouro || v.antes).map((f) => f.replace('{invento}', E.inventos[invento])) };
   }
   const falaDaMemoria = (fala, sem = []) => fala.replace('{gorjeta}', `R$ ${D.memoria.gorjeta}`).replace('{sem}', `sem ${sem.map((id) => D.complementos.find((c) => c.id === id).nome.toLowerCase()).join(', ').replace(/, ([^,]*)$/, ' e $1')}`);
@@ -1313,9 +1379,261 @@
     return 'Bom trabalho! Continue assim.';
   }
 
-  const Regras = { capituloDoDia, visitaEspecial, aMais, visitaDaMemoria, completarGostos, pedemSempreIgual, clientelaAoRepetir, calmaNaTentativa, custoDoConserto, sortearDefeito, semOQueParou, movimentoCom, efeitoDe, tempoDeAndar, paraAnunciar, montarCarta, sortearEvento, ajusteDaCarta, coracoes, produtosDe, lanchesDe, ingredientesDe, partesDoItem, precoDe, notaDoDia, novaClientela, clientesDoDia, temPeca, contaDoDia, diariaDe, salarioDoAjudante, proximoCusto, faltaPara, carteiraDe, comprar, lugaresDe, sugestaoDeMelhoria, pacienciaDoDia, custoUnitario, sortearPedido, Servico, elencoDoDia, quemVaiPedirOSempre, deliveryDoDia, rendaDoDelivery, clientesNoPico, estrelasDoDia, bonusDoDiaPerfeito, fecharDia, visitaDoDia, recadoDoDono, dicaDoDia };
+  const Regras = { noBalcao, receitaDe, sortearPedido, calmaDoBalcao, capituloDoDia, visitaEspecial, aMais, visitaDaMemoria, completarGostos, pedemSempreIgual, clientelaAoRepetir, calmaNaTentativa, custoDoConserto, sortearDefeito, semOQueParou, movimentoCom, efeitoDe, tempoDeAndar, paraAnunciar, montarCarta, sortearEvento, ajusteDaCarta, coracoes, produtosDe, lanchesDe, ingredientesDe, partesDoItem, precoDe, notaDoDia, novaClientela, clientesDoDia, temPeca, contaDoDia, diariaDe, salarioDoAjudante, proximoCusto, faltaPara, carteiraDe, comprar, lugaresDe, sugestaoDeMelhoria, pacienciaDoDia, custoUnitario, sortearPedido, Servico, elencoDoDia, quemVaiPedirOSempre, deliveryDoDia, rendaDoDelivery, clientesNoPico, estrelasDoDia, bonusDoDiaPerfeito, fecharDia, visitaDoDia, recadoDoDono, dicaDoDia };
   if (typeof module !== 'undefined') module.exports = Regras;
   else raiz.Regras = Regras;
+})(this);
+
+</script>
+<script>
+// O balcão de hambúrguer, o capítulo 2 do jogo. Só as regras, sem nada de tela. Tudo o que é igual ao outro balcão (clientes, bebida, fritas, estrelas) continua em regras.js.
+// Tocar num lugar vazio da chapa põe a carne; tocar na carne vira; o queijo vai em cima; tocar de novo leva para o pão. Depois vêm os ingredientes, e um toque no pão fecha.
+(function (raiz) {
+  const D = typeof require !== 'undefined' ? require('./dados.js') : raiz.Dados, Missoes = typeof require !== 'undefined' ? require('./missoes.js') : raiz.Missoes, R = typeof require !== 'undefined' ? require('./regras.js') : raiz.Regras;
+  const C = D.chapa, carnesDe = (item) => D.produtos[item.tipo].carnes;
+  const saboresDe = (nivel = 1) => Object.keys(C.sabores).filter((s) => C.sabores[s].nivel <= nivel);
+  const ARTIGO = { cheddar: 'o queijo', maionese: 'a maionese', alface: 'a alface', tomate: 'o tomate', bacon: 'o bacon' };
+
+  // ---------- Visitas ----------
+  // A mesma visita do outro balcão, com o pedido e as falas daqui. Ela quer o lanche mais novo da loja. O Dog de Ouro é o nome do tesouro e não muda.
+  // sem: na história, um ingrediente só, que muda a cada parte; na brincadeira da memória, dois, se der.
+  function visitaNoHamburguer(v, nivel = 1) {
+    if (!v || v.tesouro) return v || null;
+    const trocar = (f) => (Array.isArray(f) ? f.map(trocar) : typeof f === 'string' ? f.replace(/\bdog(s?)\b/g, 'burguer$1') : f?.fala ? { ...f, fala: trocar(f.fala) } : f);
+    const sabor = saboresDe(nivel).at(-1), { receita } = C.sabores[sabor], n = v.capitulo || 0;
+    const nova = { ...v, ...Object.fromEntries(['antes', 'acertou', 'errou', 'demorou'].filter((k) => v[k]).map((k) => [k, trocar(v[k])])) };
+    if (v.memoria) { const fora = v.pedido.sem.map((id) => D.produtos.dog.receita.indexOf(id)), quantos = Math.min(2, receita.length - 1), sem = []; for (let k = 0; sem.length < quantos; k++) { const id = receita[(fora[k % fora.length] + k) % receita.length]; if (!sem.includes(id)) sem.push(id); } return { ...nova, pedido: { sabor, sem: receita.filter((id) => sem.includes(id)) } }; }
+    if (n) { const sem = v.sem?.length ? [receita[n % receita.length]] : []; return { ...nova, sabor, sem, pedido: { sabor, sem } }; }
+    return nova;
+  }
+  // Neste balcão, só vem quem a criança ainda não atendeu: a figurinha que falta, ou o Seu Mauro pela primeira vez. O Mapa Rasgado é todo no de cachorro-quente.
+  const aindaNaoFez = (v, { tem = [], memoriaEm = null } = {}) => (!v || v.capitulo ? null : v.memoria ? (memoriaEm === null ? v : null) : tem.includes(v.quem) ? null : v);
+
+  class ServicoHamburguer extends R.Servico {
+    // Aqui ninguém pede dois lanches (quem quer mais pede o duplo). As visitas da memória, da história e dos clientes especiais pedem hambúrguer.
+    constructor(o) {
+      super({ ...o, niveis: { ...o.niveis, balcao: 'hamburguer' }, doisLanches: false, memoria: visitaNoHamburguer(o.memoria, o.niveis.hamburguer) });
+      const vagas = o.niveis.hamburguer >= C.doisNoNivel ? 2 : 1; // quantos por vez, na chapa e na bandeja
+      Object.assign(this, { hamburguer: true, temPrensa: false, vagas, chapa: Array(vagas).fill(null), descanso: Array(vagas).fill(0) });
+    }
+    // ---------- Bandeja ----------
+    // Cabem dois lanches, lado a lado (mesa). ativo: em qual deles caem os ingredientes; é ele que o resto das regras chama de `montagem`.
+    get montagem() { return this.mesa[this.ativo]; }
+    set montagem(m) { if (!this.mesa) Object.assign(this, { mesa: [this.montagemVazia(), this.montagemVazia()], ativo: 0 }); this.mesa[this.ativo] = m; }
+    get cheia() { return this.mesa.slice(0, this.vagas).every((m) => m.pao); }
+    aberto(j) { const m = this.mesa[j]; return m.pao && !m.fechado; }
+    // Fechou, saiu ou foi para o lixo: a vez passa sozinha para o outro que ainda está aberto.
+    acertarAtivo() { if (!this.aberto(this.ativo) && this.aberto(1 - this.ativo)) this.ativo = 1 - this.ativo; }
+    get lanchesFeitos() { return this.mesa.map((m, j) => [`mesa${j}`, m]); }
+    retirar(origem) { if (/^mesa/.test(origem)) this.mesa[+origem.slice(4)] = this.montagemVazia(); else super.retirar(origem); this.acertarAtivo(); }
+    descartar() { const foi = super.descartar(); this.acertarAtivo(); return foi; }
+    // Os da bandeja que ainda servem para alguém do balcão. O que sobrou de um erro não conta.
+    get mesaUtil() { const p = this.lanchesPedidos; return this.mesa.filter((m) => m.pao && p.some((i) => (m.fechado ? this.combina(i, m) : m.extras.every((e) => i.pedido.includes(e))))); }
+    // Qual pedido cada lanche está virando: o arranjo em que mais lanches servem para alguém. Devolve o pedido de cada lugar, ou null.
+    donosDe(mesa) {
+      const p = this.lanchesPedidos, serve = (m, i) => m.pao && !m.fechado && m.carnes <= carnesDe(i) && m.extras.every((e) => i.pedido.includes(e)), x = mesa[this.ativo], y = mesa[1 - this.ativo];
+      let melhor = [null, null], nota = -1;
+      for (const a of [...p, null]) for (const b of [...p, null]) {
+        if ((a && a === b) || (a && !serve(x, a)) || (b && !serve(y, b))) continue;
+        const n = (a ? 10 + x.extras.length : 0) + (b ? 10 + y.extras.length : 0); if (n > nota) { nota = n; melhor = [a, b]; }
+      }
+      return this.ativo ? melhor.reverse() : melhor;
+    }
+    get donos() { return this.donosDe(this.mesa); }
+    // Em qual lanche cai o ingrediente: no da vez, se com ele os dois ainda servem para alguém; senão, no outro. Se ninguém pediu, cai no da vez, e aí é erro da criança.
+    destinoDe(id) {
+      const quantos = (d) => d.filter(Boolean).length, antes = quantos(this.donos);
+      const serve = (j) => { if (!this.aberto(j) || this.mesa[j].extras.includes(id)) return false; const d = this.donosDe(this.mesa.map((m, k) => (k === j ? { ...m, extras: [...m.extras, id] } : m))); return !!d[j] && quantos(d) >= antes; };
+      return [this.ativo, 1 - this.ativo].find(serve) ?? this.ativo;
+    }
+    pronto(j) { return this.lanchesPedidos.some((i) => this.combina(i, { ...this.mesa[j], fechado: true })); }
+    // Um toque no lanche fecha. Se a vez é do outro e este ainda não está completo, o toque só passa a vez para ele. No fechado, escolhe qual vai para o lixo.
+    tocarLanche(j) {
+      if (!this.mesa[j].pao) return false;
+      if (this.aberto(j) && (j === this.ativo || this.pronto(j))) return this.fechar(j);
+      if (j === this.ativo) return false;
+      this.ativo = j; this.evento('escolheu');
+      return true;
+    }
+    // salsicha: aqui quer dizer que já tem carne no pão. É o que o resto das regras pergunta.
+    montagemVazia() { return { pao: false, salsicha: false, extras: [], prensado: false, carnes: 0, fechado: false }; }
+
+    // ---------- Pedido ----------
+    sortearItens(quem) {
+      const jeito = this.jeitoDe(quem), falta = this.carta?.falta, lanches = R.lanchesDe(this.niveis);
+      let sorte = this.rng() * lanches.reduce((s, l) => s + D.produtos[l].peso, 0);
+      const tipo = lanches.find((l) => (sorte -= D.produtos[l].peso) < 0) || lanches[0], sabor = this.sortearSabor(), { receita } = C.sabores[sabor];
+      const lanche = { tipo, sabor, prensado: false, ok: false, ...R.sortearPedido(this.rng, this.dia, tipo, { falta, receita, tira: jeito.tira || this.efeito.tira, ate: Math.min(C.tira, receita.length - 1) }) };
+      if (jeito.mais) lanche.mais = jeito.mais;
+      const itens = [lanche];
+      for (const p of R.produtosDe(this.niveis)) if (D.produtos[p].chance && this.rng() < (jeito.tudo ? 1 : this.chanceDe(p, D.produtos[p].chance))) itens.push({ tipo: p, ok: false });
+      const chegando = this.clientes.filter((c) => ['entrando', 'lendo'].includes(c.fase));
+      return Missoes.ajeitar(this.missao, itens, { restam: this.faltam + chegando.length, falta, rng: this.rng });
+    }
+    // O tipo mais novo é o mais pedido, como no outro balcão. A missão "sem alface" só dá certo com quem pede algo que leva alface.
+    sortearSabor() {
+      const m = this.missao, todos = saboresDe(this.niveis.hamburguer), servem = m?.tipo === 'sem' && m.pedidos < m.meta + 2 ? todos.filter((s) => C.sabores[s].receita.includes(m.alvo)) : todos, lista = servem.length ? servem : todos;
+      const peso = (s) => (s === todos.at(-1) ? D.pesoDaNovidade : 1); let sorte = this.rng() * lista.reduce((n, s) => n + peso(s), 0);
+      return lista.find((s) => (sorte -= peso(s)) < 0) || lista[0];
+    }
+    itemDaVisita(sabor, sem = []) { const receita = C.sabores[sabor].receita.filter((id) => id !== this.carta?.falta); return { tipo: 'simples', sabor, prensado: false, ok: false, sem: receita.filter((id) => sem.includes(id)), pedido: receita.filter((id) => !sem.includes(id)) }; }
+    pedidoDaVisita({ sabor, sem }) { return [this.itemDaVisita(sabor || saboresDe(this.niveis.hamburguer).at(-1), sem)]; }
+    pedidoEspecial({ pede, capitulo, sabor, sem, lanches = 1 }) {
+      if (capitulo) return Array.from({ length: lanches }, () => this.itemDaVisita(sabor, sem));
+      const todos = saboresDe(this.niveis.hamburguer), ultimo = todos.at(-1);
+      if (pede === 'tres') return [0, 1, 2].map((k) => this.itemDaVisita(todos[k % todos.length]));
+      const { receita } = C.sabores[ultimo]; return [this.itemDaVisita(ultimo, pede === 'comum' ? [receita[Math.floor(this.rng() * receita.length)]] : [])];
+    }
+    // Na brincadeira da memória, ele leva um lanche fechado. Aberto, ainda não é um lanche.
+    entregarMemoria(c) {
+      const j = [this.ativo, 1 - this.ativo].find((k) => this.mesa[k].fechado);
+      if (j === undefined) { if (this.mesa.some((m) => m.pao)) this.evento('faltaFechar'); return this.recusar(); }
+      this.ativo = j; const foi = super.entregarMemoria(c); this.acertarAtivo(); return foi;
+    }
+    falaDaMemoria(fala, c) { const { sabor, sem } = c.visita.pedido; return fala.replace('{gorjeta}', `R$ ${D.memoria.gorjeta}`).replace('{sem}', `o ${sabor}, sem ${sem.map((id) => ARTIGO[id].slice(2)).join(' e ')}`); }
+    precoDe(item) { return super.precoDe(item) + (C.sabores[item.sabor]?.mais || 0); }
+    // Os lanches que alguém no balcão ainda espera
+    // O da brincadeira da memória fica de fora: a ajuda do balcão entregaria a resposta.
+    get lanchesPedidos() { return this.clientes.filter((c) => c.fase === 'esperando' && !c.visita?.memoria).flatMap((c) => this.pendentes(c)).filter((i) => i.pedido); }
+
+    // ---------- Chapa ----------
+    // Cada carne: { lado: 0 cru para cima, 1 já virada, t: segundos neste lado, queijo }
+    estadoDaCarne(k) {
+      if (!k) return 'vazio';
+      if (k.t < C.doura) return k.lado ? 'assando' : 'crua';
+      if (k.t >= C.doura + C.queima) return 'queimada';
+      return k.lado ? 'pronta' : 'virar';
+    }
+    quaseQueimando(k) { return !!k && k.t >= C.doura + C.queima - C.aviso && k.t < C.doura + C.queima; }
+    atualizar(dt) {
+      super.atualizar(dt);
+      this.descanso = this.descanso.map((d) => Math.max(0, d - dt));
+      if (this.visitante && this.visitante.fase !== 'esperando') return; // na conversa, a chapa espera
+      for (const k of this.chapa) {
+        if (!k) continue;
+        const antes = this.estadoDaCarne(k); k.idade += dt;
+        if (antes !== 'pronta' || !this.cheia) k.t += dt; // sem lugar na bandeja, a pronta espera sem queimar
+        const agora = this.estadoDaCarne(k);
+        if (agora !== antes) this.evento(agora === 'queimada' ? 'queimou' : 'dourou');
+      }
+    }
+    porCarne(i) { this.chapa[i] = { lado: 0, t: 0, queijo: false, idade: 0 }; this.evento('chiou'); }
+    usarChapa(i) {
+      const k = this.chapa[i], estado = this.estadoDaCarne(k);
+      if (estado === 'vazio') { if (this.descanso[i] > 0) return false; this.porCarne(i); return true; }
+      if (estado === 'crua' || estado === 'assando') return false; // ainda não está na hora: criança toca várias vezes, e isso não é erro
+      if (estado === 'queimada') { this.tirarDaChapa(i); this.evento('lixo'); return true; }
+      if (estado === 'virar') { // um toque vira todas, até a que ainda falta um pouquinho
+        for (const x of this.chapa) if (x && !x.lado && x.t >= C.doura / 2 && this.estadoDaCarne(x) !== 'queimada') Object.assign(x, { lado: 1, t: 0, idade: 0 });
+        this.evento('virou');
+        return true;
+      }
+      return this.levarParaOPao(i);
+    }
+    tirarDaChapa(i) { this.chapa[i] = null; this.descanso[i] = C.descanso; }
+    // O lanche de quem está esperando há mais tempo
+    get primeiroPedido() { const fila = this.clientes.filter((c) => c.fase === 'esperando' && this.pendentes(c).some((i) => i.pedido)).sort((a, b) => b.t - a.t); return fila.length ? this.pendentes(fila[0]).find((i) => i.pedido) : null; }
+    // A carne pronta vai para a bandeja, e o pão vem junto. Se quem chegou primeiro quer duplo, as duas vão num toque só.
+    levarParaOPao(i) {
+      const duplo = this.lanchesPedidos.some((p) => carnesDe(p) === 2), livre = [i, 1 - i].find((j) => j < this.vagas && !this.mesa[j].pao);
+      const onde = duplo && this.aberto(this.ativo) && this.montagem.carnes < 2 ? this.ativo : livre;
+      if (onde === undefined) return this.recusar(); // os dois lugares estão ocupados: a carne espera na chapa
+      const m = this.mesa[onde], prontas = this.chapa.map((k, n) => (this.estadoDaCarne(k) === 'pronta' && k.queijo === this.chapa[i].queijo ? n : -1)).filter((n) => n >= 0 && n !== i);
+      const vao = [i, ...(!m.pao && this.primeiroPedido && carnesDe(this.primeiroPedido) === 2 ? prontas : [])], queijo = vao.some((n) => this.chapa[n].queijo);
+      vao.forEach((n) => this.tirarDaChapa(n));
+      Object.assign(m, { pao: true, salsicha: true, carnes: m.carnes + vao.length });
+      if (queijo && !m.extras.includes('cheddar')) m.extras.push('cheddar');
+      if (!this.aberto(this.ativo)) this.ativo = onde; // quem já estava sendo montado continua com a vez
+      this.evento('ingrediente', { id: 'carne', mesa: onde });
+      return true;
+    }
+
+    // ---------- Montagem ----------
+    // O queijo vai em cima das carnes já viradas, em quantas os pedidos do balcão levam queijo: assim a de quem pediu sem queijo não estraga. Sem carne para receber, vai no lanche da bandeja: quem esqueceu ainda conserta.
+    adicionar(id) {
+      this.acertarAtivo();
+      const onde = this.destinoDe(id), m = this.mesa[onde];
+      if (id === 'cheddar') {
+        const nuas = this.chapa.filter((k) => k?.lado && !k.queijo && this.estadoDaCarne(k) !== 'queimada');
+        const pedidos = this.lanchesPedidos, comQueijo = pedidos.filter((p) => p.pedido.includes(id)).reduce((s, p) => s + carnesDe(p), 0), ja = this.chapa.filter((k) => k?.queijo).length + this.mesaUtil.reduce((s, x) => s + (x.extras.includes(id) ? x.carnes : 0), 0), faltam = pedidos.every((p) => p.pedido.includes(id)) ? nuas.length : comQueijo - ja; // ninguém quer sem queijo: vai em todas
+        if (nuas.length && faltam > 0) { nuas.slice(0, faltam).forEach((k) => { k.queijo = true; }); this.evento('ingrediente', { id }); return true; }
+      }
+      if (!m.pao || m.fechado || m.extras.includes(id) || !this.ingredientes.has(id)) return this.recusar();
+      m.extras.push(id);
+      this.evento('ingrediente', { id, mesa: onde });
+      return true;
+    }
+    fechar(j = this.ativo) {
+      if (!this.aberto(j)) return false;
+      this.mesa[j].fechado = true; this.evento('fechou', { mesa: j });
+      this.acertarAtivo();
+      return true;
+    }
+    usarPrensa() { return this.recusar(); }
+    combina(item, m) { return m.fechado && m.carnes === carnesDe(item) && item.pedido.length === m.extras.length && item.pedido.every((id) => m.extras.includes(id)); }
+    // Lanche aberto ainda não é entrega: o toque no cliente não custa a venda.
+    // Errou: o cliente diz o que estava diferente, para a criança acertar o próximo.
+    entregarErrado(c) {
+      const item = this.pendentes(c).find((i) => i.pedido), algumAberto = this.aberto(0) || this.aberto(1), j = [this.ativo, 1 - this.ativo].find((k) => this.mesa[k].fechado);
+      // O fechado é de outro cliente, e o deste ainda está aberto: não troca os dois.
+      const deOutro = j !== undefined && algumAberto && this.lanchesPedidos.some((p) => this.combina(p, this.mesa[j]));
+      if (j === undefined || deOutro) { if (algumAberto && item) this.evento('faltaFechar'); return this.recusar(); }
+      this.ativo = j;
+      const m = this.montagem;
+      const falta = item?.pedido.find((x) => !m.extras.includes(x)), sobra = item && m.extras.find((x) => !item.pedido.includes(x));
+      const levou = super.entregarErrado(c); this.acertarAtivo(); if (!levou) return false;
+      c.fala = m.carnes !== carnesDe(item) ? (carnesDe(item) > 1 ? 'Eram duas carnes!' : 'Era uma carne só!') : falta ? `Faltou ${ARTIGO[falta]}!` : sobra ? `Era sem ${ARTIGO[sobra].slice(2)}!` : c.fala;
+      return true;
+    }
+
+    // ---------- Ajudante ----------
+    // No lugar do pão e da salsicha, ele põe a carne na chapa. Virar continua sendo do jogador. As fritas e a bebida são como no outro balcão.
+    get vagaNaChapa() { return this.chapa.findIndex((k, i) => !k && !this.descanso[i]); }
+    get tarefaDoAjudante() {
+      const nivel = this.niveis.ajudante || 0, naMesa = this.mesaUtil.reduce((s, m) => s + m.carnes, 0);
+      if (nivel >= 1 && this.vagaNaChapa >= 0 && this.lanchesPedidos.reduce((s, p) => s + carnesDe(p), 0) > naMesa + this.chapa.filter(Boolean).length) return 'carne';
+      if (nivel >= 2 && this.fritura === 'pronta' && (this.prontos.fritas < D.prontosNoBalcao || this.quemEspera('fritas'))) return 'fritas';
+      if (nivel >= 3 && this.niveis.geladeira && this.quemEspera('bebida')) return 'bebida';
+      return null;
+    }
+    ajudar(dt) {
+      if (this.tarefaDoAjudante !== 'carne') { super.ajudar(dt); return; }
+      const a = this.ajudante;
+      if (a.tarefa !== 'carne') Object.assign(a, { tarefa: 'carne', t: 0 });
+      if ((a.t += dt) < D.tempoDoAjudante[this.niveis.ajudante - 1]) return;
+      a.t = 0; this.porCarne(this.vagaNaChapa);
+    }
+
+    // O próximo toque para atender este cliente: 'chapa0', 'chapa1', 'lanche0', 'lanche1' (na bandeja), um ingrediente... ou null se só resta esperar.
+    proximoToque(c) {
+      if (this.prontosPara(c).length) return 'cliente';
+      const faltam = this.pendentes(c), alvo = faltam.find((i) => i.pedido);
+      if (faltam.some((i) => i.tipo === 'fritas') && this.fritura !== 'fritando') return 'fritura';
+      if (faltam.some((i) => i.tipo === 'bebida')) return 'geladeira';
+      if (!alvo) return null;
+      const quer = carnesDe(alvo), estados = this.chapa.map((k) => this.estadoDaCarne(k)), lugar = (e) => { const i = estados.indexOf(e); return i < 0 ? null : `chapa${i}`; };
+      const serve = (j, p) => this.aberto(j) && this.mesa[j].carnes <= carnesDe(p) && this.mesa[j].extras.every((e) => p.pedido.includes(e));
+      const dono = this.donos.indexOf(alvo), j = dono >= 0 ? dono : [this.ativo, 1 - this.ativo].filter((k) => serve(k, alvo)).sort((a, b) => this.mesa[b].extras.length - this.mesa[a].extras.length)[0], m = j === undefined ? this.montagemVazia() : this.mesa[j];
+      if (m.pao && m.carnes === quer) { const falta = alvo.pedido.find((e) => !m.extras.includes(e)); return falta && this.destinoDe(falta) === j ? falta : `lanche${j}`; }
+      if (!m.pao && this.cheia) { // sem lugar: vai para o lixo o que não serve para ninguém
+        const sobra = [this.ativo, 1 - this.ativo].find((k) => this.mesa[k].pao && !this.lanchesPedidos.some((p) => serve(k, p) || this.combina(p, this.mesa[k])));
+        return sobra === undefined ? null : sobra === this.ativo ? 'lixo' : `lanche${sobra}`;
+      }
+      if (lugar('queimada')) return lugar('queimada');
+      // Só conta a carne que serve para ele: quem pediu sem queijo não leva a que já tem
+      const queijo = alvo.pedido.includes('cheddar'), falta = quer - m.carnes, servem = this.chapa.map((k, i) => i).filter((i) => this.chapa[i] && (queijo || !this.chapa[i].queijo));
+      if (servem.length < falta) return lugar('vazio') || (this.lanchesPedidos.some((p) => p !== alvo && p.pedido.includes('cheddar')) ? null : lugar('pronta'));
+      if (estados.includes('virar') && !estados.includes('crua')) return lugar('virar');
+      if (queijo && !m.extras.includes('cheddar') && this.chapa.filter((k) => k?.queijo).length < falta && this.chapa.some((k) => k?.lado && !k.queijo)) return 'cheddar';
+      const prontas = servem.filter((i) => estados[i] === 'pronta').sort((a, b) => (this.chapa[b].queijo === queijo) - (this.chapa[a].queijo === queijo));
+      return prontas.length >= falta ? `chapa${prontas[0]}` : null;
+    }
+  }
+
+  // Abre o dia no balcão de hoje.
+  R.saboresDe = saboresDe; R.visitaNoHamburguer = visitaNoHamburguer; R.aindaNaoFez = aindaNaoFez; R.ServicoHamburguer = ServicoHamburguer;
+  R.abrirServico = (o) => (o.niveis?.balcao === 'hamburguer' ? new ServicoHamburguer(o) : new R.Servico(o));
+  if (typeof module !== 'undefined') module.exports = R;
 })(this);
 
 </script>
@@ -1415,7 +1733,7 @@
   const especial = (id, nome, dica) => ({ id, pagina: 'especiais', nivel: 'especial', nome, dica, ganha: (h) => h.r.especial === id });
   const LISTA = [
     especial('astronauta', 'Astronauta', 'Faça o lanche antes de o foguete partir'), especial('alienigena', 'Alienígena', 'Faça um lanche sem nada do espaço'),
-    especial('dinossauro', 'Dinossauro', 'Mate uma fome de milhões de anos'), { ...especial('pirata', 'Pirata', 'Faça o dog que ele procura'), ganha: (h) => h.r.especial === 'pirata' || h.r.capitulo >= D.mapaRasgado.pirataDepoisDe }, // na visita dele ou quando ele aparece na história
+    especial('dinossauro', 'Dinossauro', 'Mate uma fome de milhões de anos'), { ...especial('pirata', 'Pirata', 'Faça o lanche que ele procura'), ganha: (h) => h.r.especial === 'pirata' || h.r.capitulo >= D.mapaRasgado.pirataDepoisDe }, // na visita dele ou quando ele aparece na história
     { id: 'mapa', pagina: 'especiais', nivel: 'especial', nome: 'Dog de Ouro', dica: 'Junte o mapa e ache o tesouro', ganha: (h) => h.r.capitulo === D.mapaRasgado.capitulos.length },
     evento('chuva', 'Dia de chuva'), evento('promocao', 'Promoção'), evento('festa', 'Festa na cidade'), evento('falta', 'Diogo esqueceu'), evento('marketing', 'Marketing'),
     { id: 'excursao', pagina: 'eventos', nome: 'Excursão', dica: 'Acerte os 6 do ônibus', ganha: (h) => h.carta === 'excursao' && !!h.r.picoCerto },
@@ -1459,7 +1777,7 @@
 
 </script>
 <script>
-const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alienigena":"imagens/andando-alienigena.webp?v=6839c27b","andando-astronauta":"imagens/andando-astronauta.webp?v=6c1f9092","andando-beto":"imagens/andando-beto.webp?v=e5ac8cc7","andando-gil":"imagens/andando-gil.webp?v=6a154acc","andando-juca":"imagens/andando-juca.webp?v=a1ab9a27","andando-lara":"imagens/andando-lara.webp?v=7a4afcd4","andando-nanda":"imagens/andando-nanda.webp?v=ed744d58","andando-oscar":"imagens/andando-oscar.webp?v=db50f4da","bandeja-curta":"imagens/bandeja-curta.webp?v=e83edc95","bandeja":"imagens/bandeja.webp?v=ad54e929","bau-aberto":"imagens/bau-aberto.webp?v=eb7666e8","bau-fechado":"imagens/bau-fechado.webp?v=5157088a","carro-de-som":"imagens/carro-de-som.webp?v=34cd92de","cliente-alienigena-bravo":"imagens/cliente-alienigena-bravo.webp?v=d598876d","cliente-alienigena-falando":"imagens/cliente-alienigena-falando.webp?v=e8f62b50","cliente-alienigena-feliz":"imagens/cliente-alienigena-feliz.webp?v=28350be9","cliente-alienigena-neutro":"imagens/cliente-alienigena-neutro.webp?v=284feeb0","cliente-amaro-bravo":"imagens/cliente-amaro-bravo.webp?v=eac94ebe","cliente-amaro-falando":"imagens/cliente-amaro-falando.webp?v=334df893","cliente-amaro-feliz":"imagens/cliente-amaro-feliz.webp?v=22dafa64","cliente-amaro-neutro":"imagens/cliente-amaro-neutro.webp?v=fe2e66ed","cliente-astronauta-bravo":"imagens/cliente-astronauta-bravo.webp?v=e5e9665a","cliente-astronauta-falando":"imagens/cliente-astronauta-falando.webp?v=c95c043d","cliente-astronauta-feliz":"imagens/cliente-astronauta-feliz.webp?v=ff63e919","cliente-astronauta-neutro":"imagens/cliente-astronauta-neutro.webp?v=ffb9f00f","cliente-beto-bravo":"imagens/cliente-beto-bravo.webp?v=ec477741","cliente-beto-feliz":"imagens/cliente-beto-feliz.webp?v=e675e31a","cliente-beto-neutro":"imagens/cliente-beto-neutro.webp?v=09438435","cliente-bia-bravo":"imagens/cliente-bia-bravo.webp?v=56321784","cliente-bia-feliz":"imagens/cliente-bia-feliz.webp?v=59358d1f","cliente-bia-neutro":"imagens/cliente-bia-neutro.webp?v=59b95d76","cliente-caio-bravo":"imagens/cliente-caio-bravo.webp?v=4c57c066","cliente-caio-falando":"imagens/cliente-caio-falando.webp?v=8ce60575","cliente-caio-feliz":"imagens/cliente-caio-feliz.webp?v=7832e702","cliente-caio-neutro":"imagens/cliente-caio-neutro.webp?v=60470e09","cliente-celia-bravo":"imagens/cliente-celia-bravo.webp?v=862ce0f6","cliente-celia-feliz":"imagens/cliente-celia-feliz.webp?v=b96ede4a","cliente-celia-neutro":"imagens/cliente-celia-neutro.webp?v=e0ce88c7","cliente-clara-bravo":"imagens/cliente-clara-bravo.webp?v=40fa2a76","cliente-clara-feliz":"imagens/cliente-clara-feliz.webp?v=0e6aae3d","cliente-clara-neutro":"imagens/cliente-clara-neutro.webp?v=18408539","cliente-davi-bravo":"imagens/cliente-davi-bravo.webp?v=acf4240a","cliente-davi-feliz":"imagens/cliente-davi-feliz.webp?v=3fe9d198","cliente-davi-neutro":"imagens/cliente-davi-neutro.webp?v=ff5bf45b","cliente-dinossauro-bravo":"imagens/cliente-dinossauro-bravo.webp?v=6ca0c371","cliente-dinossauro-falando":"imagens/cliente-dinossauro-falando.webp?v=bb5e1498","cliente-dinossauro-feliz":"imagens/cliente-dinossauro-feliz.webp?v=d67c88f2","cliente-dinossauro-neutro":"imagens/cliente-dinossauro-neutro.webp?v=2ed25451","cliente-diogo-falando":"imagens/cliente-diogo-falando.webp?v=74c2d4f4","cliente-diogo-feliz":"imagens/cliente-diogo-feliz.webp?v=b86e750f","cliente-diogo-neutro":"imagens/cliente-diogo-neutro.webp?v=29cd086c","cliente-dito-bravo":"imagens/cliente-dito-bravo.webp?v=3b5a6fef","cliente-dito-feliz":"imagens/cliente-dito-feliz.webp?v=c81175f2","cliente-dito-neutro":"imagens/cliente-dito-neutro.webp?v=cf9fd297","cliente-gil-bravo":"imagens/cliente-gil-bravo.webp?v=f791d623","cliente-gil-feliz":"imagens/cliente-gil-feliz.webp?v=9fb18be9","cliente-gil-neutro":"imagens/cliente-gil-neutro.webp?v=706fa1d1","cliente-helena-bravo":"imagens/cliente-helena-bravo.webp?v=4f2bfa4e","cliente-helena-feliz":"imagens/cliente-helena-feliz.webp?v=56f0afa0","cliente-helena-neutro":"imagens/cliente-helena-neutro.webp?v=d2527c24","cliente-ivo-bravo":"imagens/cliente-ivo-bravo.webp?v=e16264ba","cliente-ivo-feliz":"imagens/cliente-ivo-feliz.webp?v=21751181","cliente-ivo-neutro":"imagens/cliente-ivo-neutro.webp?v=824e9ad5","cliente-jana-bravo":"imagens/cliente-jana-bravo.webp?v=8b5ae1ca","cliente-jana-feliz":"imagens/cliente-jana-feliz.webp?v=06cb5f87","cliente-jana-neutro":"imagens/cliente-jana-neutro.webp?v=b5b8c7a1","cliente-juca-bravo":"imagens/cliente-juca-bravo.webp?v=54a01508","cliente-juca-feliz":"imagens/cliente-juca-feliz.webp?v=349be588","cliente-juca-neutro":"imagens/cliente-juca-neutro.webp?v=4be3a934","cliente-lara-bravo":"imagens/cliente-lara-bravo.webp?v=f94c1aa2","cliente-lara-feliz":"imagens/cliente-lara-feliz.webp?v=3752487e","cliente-lara-neutro":"imagens/cliente-lara-neutro.webp?v=dea4c7d6","cliente-leo-bravo":"imagens/cliente-leo-bravo.webp?v=2a2957c9","cliente-leo-feliz":"imagens/cliente-leo-feliz.webp?v=a38336c5","cliente-leo-neutro":"imagens/cliente-leo-neutro.webp?v=309e6b6f","cliente-lia-bravo":"imagens/cliente-lia-bravo.webp?v=806d6673","cliente-lia-feliz":"imagens/cliente-lia-feliz.webp?v=e47c6175","cliente-lia-neutro":"imagens/cliente-lia-neutro.webp?v=1635b368","cliente-lurdes-bravo":"imagens/cliente-lurdes-bravo.webp?v=68b12b33","cliente-lurdes-falando":"imagens/cliente-lurdes-falando.webp?v=a7dce85b","cliente-lurdes-feliz":"imagens/cliente-lurdes-feliz.webp?v=ab92e626","cliente-lurdes-neutro":"imagens/cliente-lurdes-neutro.webp?v=b772fc0f","cliente-marina-bravo":"imagens/cliente-marina-bravo.webp?v=13db6970","cliente-marina-feliz":"imagens/cliente-marina-feliz.webp?v=e8f4e42e","cliente-marina-neutro":"imagens/cliente-marina-neutro.webp?v=1c7f1eb0","cliente-mauro-bravo":"imagens/cliente-mauro-bravo.webp?v=78a64e38","cliente-mauro-falando":"imagens/cliente-mauro-falando.webp?v=192db9f8","cliente-mauro-feliz":"imagens/cliente-mauro-feliz.webp?v=340e09c8","cliente-mauro-neutro":"imagens/cliente-mauro-neutro.webp?v=6ded3950","cliente-murilo-bravo":"imagens/cliente-murilo-bravo.webp?v=aec39127","cliente-murilo-feliz":"imagens/cliente-murilo-feliz.webp?v=898a5699","cliente-murilo-neutro":"imagens/cliente-murilo-neutro.webp?v=7d3c0135","cliente-nanda-bravo":"imagens/cliente-nanda-bravo.webp?v=2ec08e1e","cliente-nanda-feliz":"imagens/cliente-nanda-feliz.webp?v=d5ad2164","cliente-nanda-neutro":"imagens/cliente-nanda-neutro.webp?v=5cbb41da","cliente-nara-bravo":"imagens/cliente-nara-bravo.webp?v=4ac770c3","cliente-nara-feliz":"imagens/cliente-nara-feliz.webp?v=00ad0056","cliente-nara-neutro":"imagens/cliente-nara-neutro.webp?v=a2a5d670","cliente-nestor-bravo":"imagens/cliente-nestor-bravo.webp?v=b6782dcd","cliente-nestor-feliz":"imagens/cliente-nestor-feliz.webp?v=d0cce772","cliente-nestor-neutro":"imagens/cliente-nestor-neutro.webp?v=9510f03b","cliente-olga-bravo":"imagens/cliente-olga-bravo.webp?v=5c1bd316","cliente-olga-feliz":"imagens/cliente-olga-feliz.webp?v=edd9a235","cliente-olga-neutro":"imagens/cliente-olga-neutro.webp?v=4a4c5fdf","cliente-oscar-bravo":"imagens/cliente-oscar-bravo.webp?v=40f6bc28","cliente-oscar-feliz":"imagens/cliente-oscar-feliz.webp?v=26ccdb3f","cliente-oscar-neutro":"imagens/cliente-oscar-neutro.webp?v=90482160","cliente-otavio-bravo":"imagens/cliente-otavio-bravo.webp?v=1c86c479","cliente-otavio-feliz":"imagens/cliente-otavio-feliz.webp?v=530d8a3f","cliente-otavio-neutro":"imagens/cliente-otavio-neutro.webp?v=c97757e1","cliente-paula-bravo":"imagens/cliente-paula-bravo.webp?v=47241e0b","cliente-paula-feliz":"imagens/cliente-paula-feliz.webp?v=f7b3ba1d","cliente-paula-neutro":"imagens/cliente-paula-neutro.webp?v=ab555cbc","cliente-pirata-bravo":"imagens/cliente-pirata-bravo.webp?v=58353f30","cliente-pirata-falando":"imagens/cliente-pirata-falando.webp?v=65b319d9","cliente-pirata-feliz":"imagens/cliente-pirata-feliz.webp?v=99f804ab","cliente-pirata-neutro":"imagens/cliente-pirata-neutro.webp?v=49cbbfff","cliente-rita-bravo":"imagens/cliente-rita-bravo.webp?v=222823ce","cliente-rita-feliz":"imagens/cliente-rita-feliz.webp?v=9574ed7b","cliente-rita-neutro":"imagens/cliente-rita-neutro.webp?v=dfb71e4a","cliente-sandro-bravo":"imagens/cliente-sandro-bravo.webp?v=dac29573","cliente-sandro-feliz":"imagens/cliente-sandro-feliz.webp?v=fb302dfb","cliente-sandro-neutro":"imagens/cliente-sandro-neutro.webp?v=7220d5c2","cliente-sueli-bravo":"imagens/cliente-sueli-bravo.webp?v=31162058","cliente-sueli-feliz":"imagens/cliente-sueli-feliz.webp?v=40de8948","cliente-sueli-neutro":"imagens/cliente-sueli-neutro.webp?v=6e1cf84e","cliente-tati-bravo":"imagens/cliente-tati-bravo.webp?v=aa19a6ba","cliente-tati-feliz":"imagens/cliente-tati-feliz.webp?v=0e47e9e3","cliente-tati-neutro":"imagens/cliente-tati-neutro.webp?v=c70546f6","cliente-teo-bravo":"imagens/cliente-teo-bravo.webp?v=a5ddc0c3","cliente-teo-feliz":"imagens/cliente-teo-feliz.webp?v=438c80f5","cliente-teo-neutro":"imagens/cliente-teo-neutro.webp?v=fb96c561","cliente-tiao-bravo":"imagens/cliente-tiao-bravo.webp?v=32e2e7bd","cliente-tiao-falando":"imagens/cliente-tiao-falando.webp?v=384c840c","cliente-tiao-feliz":"imagens/cliente-tiao-feliz.webp?v=60783d30","cliente-tiao-neutro":"imagens/cliente-tiao-neutro.webp?v=591a4d8e","cliente-tonico-bravo":"imagens/cliente-tonico-bravo.webp?v=eac0bb7d","cliente-tonico-feliz":"imagens/cliente-tonico-feliz.webp?v=e00629f0","cliente-tonico-neutro":"imagens/cliente-tonico-neutro.webp?v=6de3f801","cliente-yumi-bravo":"imagens/cliente-yumi-bravo.webp?v=605fb300","cliente-yumi-falando":"imagens/cliente-yumi-falando.webp?v=e45cb92a","cliente-yumi-feliz":"imagens/cliente-yumi-feliz.webp?v=d2523540","cliente-yumi-neutro":"imagens/cliente-yumi-neutro.webp?v=02ebcbbd","cliente-zeca-bravo":"imagens/cliente-zeca-bravo.webp?v=17e8d246","cliente-zeca-feliz":"imagens/cliente-zeca-feliz.webp?v=e1bca828","cliente-zeca-neutro":"imagens/cliente-zeca-neutro.webp?v=0993ee4c","critico":"imagens/critico.webp?v=277d9b94","cuba-bacon":"imagens/cuba-bacon.webp?v=0e7596e8","cuba-batata":"imagens/cuba-batata.webp?v=51c0b1ea","cuba-ketchup":"imagens/cuba-ketchup.webp?v=e7347351","cuba-maionese":"imagens/cuba-maionese.webp?v=37842efc","cuba-milho":"imagens/cuba-milho.webp?v=1ae83dbf","cuba-mostarda":"imagens/cuba-mostarda.webp?v=7820b6c5","cuba-nachos":"imagens/cuba-nachos.webp?v=ab8e6230","cuba-pao-curta":"imagens/cuba-pao-curta.webp?v=0497eacf","cuba-pao":"imagens/cuba-pao.webp?v=506e162f","cuba-salsicha-curta":"imagens/cuba-salsicha-curta.webp?v=2a92c2e4","cuba-salsicha":"imagens/cuba-salsicha.webp?v=fa3226d7","cuba-vazia":"imagens/cuba-vazia.webp?v=658f63c9","cuba-vinagrete":"imagens/cuba-vinagrete.webp?v=30781e31","dog-bacon":"imagens/dog-bacon.webp?v=f935a090","dog-batata":"imagens/dog-batata.webp?v=c098ee79","dog-de-ouro":"imagens/dog-de-ouro.webp?v=d6ff5c2a","dog-ketchup":"imagens/dog-ketchup.webp?v=177383c3","dog-maionese":"imagens/dog-maionese.webp?v=a9b75e66","dog-milho":"imagens/dog-milho.webp?v=94cd24bf","dog-mostarda":"imagens/dog-mostarda.webp?v=76a240b3","dog-nachos":"imagens/dog-nachos.webp?v=6b155abc","dog-pao-frente":"imagens/dog-pao-frente.webp?v=8e91e76d","dog-pao-tras":"imagens/dog-pao-tras.webp?v=d6558c49","dog-papel":"imagens/dog-papel.webp?v=6c1733c3","dog-salsicha":"imagens/dog-salsicha.webp?v=7a33447e","dog-vinagrete":"imagens/dog-vinagrete.webp?v=8e066db9","festa-barraca":"imagens/festa-barraca.webp?v=fb69c54a","festa-casal":"imagens/festa-casal.webp?v=cdf8ef6f","festa-idosos":"imagens/festa-idosos.webp?v=b7709d5b","festa-moca":"imagens/festa-moca.webp?v=7d0e00a3","festa-rapaz":"imagens/festa-rapaz.webp?v=0f0d76e6","festa-sanfona":"imagens/festa-sanfona.webp?v=e06cc251","festa-violao":"imagens/festa-violao.webp?v=fd1aae90","fiscal-anotando":"imagens/fiscal-anotando.webp?v=165bb825","fiscal-aprovando":"imagens/fiscal-aprovando.webp?v=0bbf8b23","fiscal-olhando":"imagens/fiscal-olhando.webp?v=ea929bf4","foguete":"imagens/foguete.webp?v=95e08d9c","fritadeira-fritando":"imagens/fritadeira-fritando.webp?v=7095ade7","fritadeira-pronta":"imagens/fritadeira-pronta.webp?v=2b21a9c1","fritadeira-queimada":"imagens/fritadeira-queimada.webp?v=5ee347fb","fritadeira-vazia":"imagens/fritadeira-vazia.webp?v=71de9c5b","fundo-0-chuva":"imagens/fundo-0-chuva.webp?v=00206644","fundo-0-festa":"imagens/fundo-0-festa.webp?v=fbc435c0","fundo-0":"imagens/fundo-0.webp?v=cf0a82c2","fundo-3-chuva":"imagens/fundo-3-chuva.webp?v=839b1204","fundo-3-festa":"imagens/fundo-3-festa.webp?v=f32a15bd","fundo-3":"imagens/fundo-3.webp?v=6284ab99","geladeira-aberta":"imagens/geladeira-aberta.webp?v=0de67915","geladeira-fechada":"imagens/geladeira-fechada.webp?v=ab9dc1a9","grande-ajudante":"imagens/grande-ajudante.webp?v=db71c812","grande-carro-de-som":"imagens/grande-carro-de-som.webp?v=9dcc2cd3","grande-cliente-diogo-feliz":"imagens/grande-cliente-diogo-feliz.webp?v=2d7caa61","grande-cliente-diogo-neutro":"imagens/grande-cliente-diogo-neutro.webp?v=2e6a7520","grande-festa-casal":"imagens/grande-festa-casal.webp?v=9448c700","grande-fritadeira-pronta":"imagens/grande-fritadeira-pronta.webp?v=7cf4e160","grande-fritadeira-queimada":"imagens/grande-fritadeira-queimada.webp?v=5b985a16","grande-geladeira-fechada":"imagens/grande-geladeira-fechada.webp?v=a811ee11","grande-icone-batata":"imagens/grande-icone-batata.webp?v=226fa851","grande-icone-milho":"imagens/grande-icone-milho.webp?v=0e9c929e","grande-icone-mostarda":"imagens/grande-icone-mostarda.webp?v=611dc20a","grande-icone-vinagrete":"imagens/grande-icone-vinagrete.webp?v=326869bc","grande-item-bebida":"imagens/grande-item-bebida.webp?v=cdbe90cb","grande-item-fritas":"imagens/grande-item-fritas.webp?v=dafd9bd2","grande-lanche-bacon":"imagens/grande-lanche-bacon.webp?v=95b3a97c","grande-lanche-dog":"imagens/grande-lanche-dog.webp?v=02724016","grande-lanche-nachos":"imagens/grande-lanche-nachos.webp?v=22e9b63d","grande-motinha":"imagens/grande-motinha.webp?v=2c8b0d77","grande-moto":"imagens/grande-moto.webp?v=358aeb2d","grande-motoboy":"imagens/grande-motoboy.webp?v=beb6e2e8","grande-prensa-aberta":"imagens/grande-prensa-aberta.webp?v=29ddd9f3","icone-bacon":"imagens/icone-bacon.webp?v=3848a4ad","icone-batata":"imagens/icone-batata.webp?v=30ec5411","icone-ketchup":"imagens/icone-ketchup.webp?v=45847a29","icone-maionese":"imagens/icone-maionese.webp?v=b289dd7c","icone-meleca":"imagens/icone-meleca.webp?v=fe84fa35","icone-milho":"imagens/icone-milho.webp?v=0408db64","icone-minhoca":"imagens/icone-minhoca.webp?v=520bf6d5","icone-mostarda":"imagens/icone-mostarda.webp?v=9487e634","icone-nachos":"imagens/icone-nachos.webp?v=4a002843","icone-pimenta":"imagens/icone-pimenta.webp?v=72fdecaf","icone-queijo":"imagens/icone-queijo.webp?v=7bc5e31f","icone-vinagrete":"imagens/icone-vinagrete.webp?v=440ffd4b","item-bebida":"imagens/item-bebida.webp?v=a61355d5","item-fritas":"imagens/item-fritas.webp?v=dc5bbb01","lanche-bacon-prensado":"imagens/lanche-bacon-prensado.webp?v=498a1e32","lanche-bacon":"imagens/lanche-bacon.webp?v=5842b1ad","lanche-dog-prensado":"imagens/lanche-dog-prensado.webp?v=d246781d","lanche-dog":"imagens/lanche-dog.webp?v=0832ed90","lanche-nachos-prensado":"imagens/lanche-nachos-prensado.webp?v=7d26d8bf","lanche-nachos":"imagens/lanche-nachos.webp?v=1cd49bf0","lixeira-pequena":"imagens/lixeira-pequena.webp?v=b6825e2d","lixeira":"imagens/lixeira.webp?v=6aa22129","logo":"imagens/logo.webp?v=746607d3","loja-caderninho":"imagens/loja-caderninho.webp?v=24fe7a29","loja-caixa":"imagens/loja-caixa.webp?v=81879f36","loja-desenhos":"imagens/loja-desenhos.webp?v=6570b748","loja-luminaria":"imagens/loja-luminaria.webp?v=bba61d79","loja-mesa-chuva":"imagens/loja-mesa-chuva.webp?v=d77b43bc","loja-mesa":"imagens/loja-mesa.webp?v=ecff956f","loja-sofas":"imagens/loja-sofas.webp?v=b94eeb5f","loja-varal":"imagens/loja-varal.webp?v=77aab58a","loja-vaso-chuva":"imagens/loja-vaso-chuva.webp?v=d15fd3d5","loja-vaso":"imagens/loja-vaso.webp?v=13fb7e16","mapa-rasgado":"imagens/mapa-rasgado.webp?v=980d11d5","mapa":"imagens/mapa.webp?v=ba9c149d","moeda":"imagens/moeda.webp?v=95444f97","motinha":"imagens/motinha.webp?v=6d917cd2","moto":"imagens/moto.webp?v=49b3f1b9","motoboy":"imagens/motoboy.webp?v=d5b325ef","nave":"imagens/nave.webp?v=2f1bcf66","onibus-gente":"imagens/onibus-gente.webp?v=dd43cadc","onibus-porta":"imagens/onibus-porta.webp?v=10ccb606","onibus-vazio":"imagens/onibus-vazio.webp?v=d65dbb24","onibus":"imagens/onibus.webp?v=e722a931","paredes-lisas-chuva":"imagens/paredes-lisas-chuva.webp?v=b22bd2f6","paredes-lisas":"imagens/paredes-lisas.webp?v=0a240b2f","porta":"imagens/porta.webp?v=fa42ac55","prensa-aberta":"imagens/prensa-aberta.webp?v=2351011d","prensa-fechada":"imagens/prensa-fechada.webp?v=a65648fa","rua-buraco":"imagens/rua-buraco.webp?v=615c6747","rua-caixote":"imagens/rua-caixote.webp?v=181a19d6","rua-carro":"imagens/rua-carro.webp?v=afed2e37","rua-casa-0":"imagens/rua-casa-0.webp?v=a9f99d08","rua-casa-1":"imagens/rua-casa-1.webp?v=bff210e7","rua-casa-10":"imagens/rua-casa-10.webp?v=bbe0b7c9","rua-casa-11":"imagens/rua-casa-11.webp?v=32518272","rua-casa-12":"imagens/rua-casa-12.webp?v=5be0fd2e","rua-casa-13":"imagens/rua-casa-13.webp?v=eab42adf","rua-casa-14":"imagens/rua-casa-14.webp?v=d07f6dea","rua-casa-15":"imagens/rua-casa-15.webp?v=7f09232b","rua-casa-16":"imagens/rua-casa-16.webp?v=a3d45c70","rua-casa-17":"imagens/rua-casa-17.webp?v=61d0992f","rua-casa-2":"imagens/rua-casa-2.webp?v=84545e8b","rua-casa-3":"imagens/rua-casa-3.webp?v=bbb87cd1","rua-casa-4":"imagens/rua-casa-4.webp?v=44ee3b15","rua-casa-5":"imagens/rua-casa-5.webp?v=0c7b0a6e","rua-casa-6":"imagens/rua-casa-6.webp?v=c112e12e","rua-casa-7":"imagens/rua-casa-7.webp?v=358c59f1","rua-casa-8":"imagens/rua-casa-8.webp?v=cd4d6592","rua-casa-9":"imagens/rua-casa-9.webp?v=1bc3e92e","rua-cavalete":"imagens/rua-cavalete.webp?v=1cbcf1d3","rua-cone":"imagens/rua-cone.webp?v=f2ad3668","rua-fim-chuva":"imagens/rua-fim-chuva.webp?v=0921e4c2","rua-fim":"imagens/rua-fim.webp?v=19ccd786","rua-moeda":"imagens/rua-moeda.webp?v=c4b6ee91","rua-moto-dir":"imagens/rua-moto-dir.webp?v=052d4184","rua-moto-esq":"imagens/rua-moto-esq.webp?v=788cc020","rua-moto":"imagens/rua-moto.webp?v=fe101f4d","rua-poca":"imagens/rua-poca.webp?v=d9c237f8","rua-quadra-1-chuva":"imagens/rua-quadra-1-chuva.webp?v=38fd8d81","rua-quadra-1":"imagens/rua-quadra-1.webp?v=50f12e15","rua-quadra-2-chuva":"imagens/rua-quadra-2-chuva.webp?v=0c213fda","rua-quadra-2":"imagens/rua-quadra-2.webp?v=5f586eb5","rua-taxi":"imagens/rua-taxi.webp?v=2a147a0c","titulo":"imagens/titulo.webp?v=d81fa376","varal":"imagens/varal.webp?v=d29e89b6"};
+const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alienigena":"imagens/andando-alienigena.webp?v=6839c27b","andando-astronauta":"imagens/andando-astronauta.webp?v=6c1f9092","andando-beto":"imagens/andando-beto.webp?v=e5ac8cc7","andando-gil":"imagens/andando-gil.webp?v=6a154acc","andando-juca":"imagens/andando-juca.webp?v=a1ab9a27","andando-lara":"imagens/andando-lara.webp?v=7a4afcd4","andando-nanda":"imagens/andando-nanda.webp?v=ed744d58","andando-oscar":"imagens/andando-oscar.webp?v=db50f4da","bandeja-curta":"imagens/bandeja-curta.webp?v=e83edc95","bandeja":"imagens/bandeja.webp?v=ad54e929","bau-aberto":"imagens/bau-aberto.webp?v=eb7666e8","bau-fechado":"imagens/bau-fechado.webp?v=5157088a","burger-alface":"imagens/burger-alface.webp?v=24231bc4","burger-bacon":"imagens/burger-bacon.webp?v=09c94272","burger-carne":"imagens/burger-carne.webp?v=d6bc51a7","burger-cheddar":"imagens/burger-cheddar.webp?v=e54162bc","burger-maionese":"imagens/burger-maionese.webp?v=a9449f4b","burger-pao-baixo":"imagens/burger-pao-baixo.webp?v=85d9368b","burger-pao-cima":"imagens/burger-pao-cima.webp?v=46edd52a","burger-tomate":"imagens/burger-tomate.webp?v=24fbb1fe","carne-crua":"imagens/carne-crua.webp?v=e128eb6a","carne-grelhada":"imagens/carne-grelhada.webp?v=ecdf7b6b","carne-queijo":"imagens/carne-queijo.webp?v=1eb5d286","carne-queimada":"imagens/carne-queimada.webp?v=166adb8a","carro-de-som":"imagens/carro-de-som.webp?v=34cd92de","chapa":"imagens/chapa.webp?v=ec97f306","cliente-alienigena-bravo":"imagens/cliente-alienigena-bravo.webp?v=d598876d","cliente-alienigena-falando":"imagens/cliente-alienigena-falando.webp?v=e8f62b50","cliente-alienigena-feliz":"imagens/cliente-alienigena-feliz.webp?v=28350be9","cliente-alienigena-neutro":"imagens/cliente-alienigena-neutro.webp?v=284feeb0","cliente-amaro-bravo":"imagens/cliente-amaro-bravo.webp?v=eac94ebe","cliente-amaro-falando":"imagens/cliente-amaro-falando.webp?v=334df893","cliente-amaro-feliz":"imagens/cliente-amaro-feliz.webp?v=22dafa64","cliente-amaro-neutro":"imagens/cliente-amaro-neutro.webp?v=fe2e66ed","cliente-astronauta-bravo":"imagens/cliente-astronauta-bravo.webp?v=e5e9665a","cliente-astronauta-falando":"imagens/cliente-astronauta-falando.webp?v=c95c043d","cliente-astronauta-feliz":"imagens/cliente-astronauta-feliz.webp?v=ff63e919","cliente-astronauta-neutro":"imagens/cliente-astronauta-neutro.webp?v=ffb9f00f","cliente-beto-bravo":"imagens/cliente-beto-bravo.webp?v=ec477741","cliente-beto-feliz":"imagens/cliente-beto-feliz.webp?v=e675e31a","cliente-beto-neutro":"imagens/cliente-beto-neutro.webp?v=09438435","cliente-bia-bravo":"imagens/cliente-bia-bravo.webp?v=56321784","cliente-bia-feliz":"imagens/cliente-bia-feliz.webp?v=59358d1f","cliente-bia-neutro":"imagens/cliente-bia-neutro.webp?v=59b95d76","cliente-caio-bravo":"imagens/cliente-caio-bravo.webp?v=4c57c066","cliente-caio-falando":"imagens/cliente-caio-falando.webp?v=8ce60575","cliente-caio-feliz":"imagens/cliente-caio-feliz.webp?v=7832e702","cliente-caio-neutro":"imagens/cliente-caio-neutro.webp?v=60470e09","cliente-celia-bravo":"imagens/cliente-celia-bravo.webp?v=862ce0f6","cliente-celia-feliz":"imagens/cliente-celia-feliz.webp?v=b96ede4a","cliente-celia-neutro":"imagens/cliente-celia-neutro.webp?v=e0ce88c7","cliente-clara-bravo":"imagens/cliente-clara-bravo.webp?v=40fa2a76","cliente-clara-feliz":"imagens/cliente-clara-feliz.webp?v=0e6aae3d","cliente-clara-neutro":"imagens/cliente-clara-neutro.webp?v=18408539","cliente-davi-bravo":"imagens/cliente-davi-bravo.webp?v=acf4240a","cliente-davi-feliz":"imagens/cliente-davi-feliz.webp?v=3fe9d198","cliente-davi-neutro":"imagens/cliente-davi-neutro.webp?v=ff5bf45b","cliente-dinossauro-bravo":"imagens/cliente-dinossauro-bravo.webp?v=6ca0c371","cliente-dinossauro-falando":"imagens/cliente-dinossauro-falando.webp?v=bb5e1498","cliente-dinossauro-feliz":"imagens/cliente-dinossauro-feliz.webp?v=d67c88f2","cliente-dinossauro-neutro":"imagens/cliente-dinossauro-neutro.webp?v=2ed25451","cliente-diogo-falando":"imagens/cliente-diogo-falando.webp?v=74c2d4f4","cliente-diogo-feliz":"imagens/cliente-diogo-feliz.webp?v=b86e750f","cliente-diogo-neutro":"imagens/cliente-diogo-neutro.webp?v=29cd086c","cliente-dito-bravo":"imagens/cliente-dito-bravo.webp?v=3b5a6fef","cliente-dito-feliz":"imagens/cliente-dito-feliz.webp?v=c81175f2","cliente-dito-neutro":"imagens/cliente-dito-neutro.webp?v=cf9fd297","cliente-gil-bravo":"imagens/cliente-gil-bravo.webp?v=f791d623","cliente-gil-feliz":"imagens/cliente-gil-feliz.webp?v=9fb18be9","cliente-gil-neutro":"imagens/cliente-gil-neutro.webp?v=706fa1d1","cliente-helena-bravo":"imagens/cliente-helena-bravo.webp?v=4f2bfa4e","cliente-helena-feliz":"imagens/cliente-helena-feliz.webp?v=56f0afa0","cliente-helena-neutro":"imagens/cliente-helena-neutro.webp?v=d2527c24","cliente-ivo-bravo":"imagens/cliente-ivo-bravo.webp?v=e16264ba","cliente-ivo-feliz":"imagens/cliente-ivo-feliz.webp?v=21751181","cliente-ivo-neutro":"imagens/cliente-ivo-neutro.webp?v=824e9ad5","cliente-jana-bravo":"imagens/cliente-jana-bravo.webp?v=8b5ae1ca","cliente-jana-feliz":"imagens/cliente-jana-feliz.webp?v=06cb5f87","cliente-jana-neutro":"imagens/cliente-jana-neutro.webp?v=b5b8c7a1","cliente-juca-bravo":"imagens/cliente-juca-bravo.webp?v=54a01508","cliente-juca-feliz":"imagens/cliente-juca-feliz.webp?v=349be588","cliente-juca-neutro":"imagens/cliente-juca-neutro.webp?v=4be3a934","cliente-lara-bravo":"imagens/cliente-lara-bravo.webp?v=f94c1aa2","cliente-lara-feliz":"imagens/cliente-lara-feliz.webp?v=3752487e","cliente-lara-neutro":"imagens/cliente-lara-neutro.webp?v=dea4c7d6","cliente-leo-bravo":"imagens/cliente-leo-bravo.webp?v=2a2957c9","cliente-leo-feliz":"imagens/cliente-leo-feliz.webp?v=a38336c5","cliente-leo-neutro":"imagens/cliente-leo-neutro.webp?v=309e6b6f","cliente-lia-bravo":"imagens/cliente-lia-bravo.webp?v=806d6673","cliente-lia-feliz":"imagens/cliente-lia-feliz.webp?v=e47c6175","cliente-lia-neutro":"imagens/cliente-lia-neutro.webp?v=1635b368","cliente-lurdes-bravo":"imagens/cliente-lurdes-bravo.webp?v=68b12b33","cliente-lurdes-falando":"imagens/cliente-lurdes-falando.webp?v=a7dce85b","cliente-lurdes-feliz":"imagens/cliente-lurdes-feliz.webp?v=ab92e626","cliente-lurdes-neutro":"imagens/cliente-lurdes-neutro.webp?v=b772fc0f","cliente-marina-bravo":"imagens/cliente-marina-bravo.webp?v=13db6970","cliente-marina-feliz":"imagens/cliente-marina-feliz.webp?v=e8f4e42e","cliente-marina-neutro":"imagens/cliente-marina-neutro.webp?v=1c7f1eb0","cliente-mauro-bravo":"imagens/cliente-mauro-bravo.webp?v=78a64e38","cliente-mauro-falando":"imagens/cliente-mauro-falando.webp?v=192db9f8","cliente-mauro-feliz":"imagens/cliente-mauro-feliz.webp?v=340e09c8","cliente-mauro-neutro":"imagens/cliente-mauro-neutro.webp?v=6ded3950","cliente-murilo-bravo":"imagens/cliente-murilo-bravo.webp?v=aec39127","cliente-murilo-feliz":"imagens/cliente-murilo-feliz.webp?v=898a5699","cliente-murilo-neutro":"imagens/cliente-murilo-neutro.webp?v=7d3c0135","cliente-nanda-bravo":"imagens/cliente-nanda-bravo.webp?v=2ec08e1e","cliente-nanda-feliz":"imagens/cliente-nanda-feliz.webp?v=d5ad2164","cliente-nanda-neutro":"imagens/cliente-nanda-neutro.webp?v=5cbb41da","cliente-nara-bravo":"imagens/cliente-nara-bravo.webp?v=4ac770c3","cliente-nara-feliz":"imagens/cliente-nara-feliz.webp?v=00ad0056","cliente-nara-neutro":"imagens/cliente-nara-neutro.webp?v=a2a5d670","cliente-nestor-bravo":"imagens/cliente-nestor-bravo.webp?v=b6782dcd","cliente-nestor-feliz":"imagens/cliente-nestor-feliz.webp?v=d0cce772","cliente-nestor-neutro":"imagens/cliente-nestor-neutro.webp?v=9510f03b","cliente-olga-bravo":"imagens/cliente-olga-bravo.webp?v=5c1bd316","cliente-olga-feliz":"imagens/cliente-olga-feliz.webp?v=edd9a235","cliente-olga-neutro":"imagens/cliente-olga-neutro.webp?v=4a4c5fdf","cliente-oscar-bravo":"imagens/cliente-oscar-bravo.webp?v=40f6bc28","cliente-oscar-feliz":"imagens/cliente-oscar-feliz.webp?v=26ccdb3f","cliente-oscar-neutro":"imagens/cliente-oscar-neutro.webp?v=90482160","cliente-otavio-bravo":"imagens/cliente-otavio-bravo.webp?v=1c86c479","cliente-otavio-feliz":"imagens/cliente-otavio-feliz.webp?v=530d8a3f","cliente-otavio-neutro":"imagens/cliente-otavio-neutro.webp?v=c97757e1","cliente-paula-bravo":"imagens/cliente-paula-bravo.webp?v=47241e0b","cliente-paula-feliz":"imagens/cliente-paula-feliz.webp?v=f7b3ba1d","cliente-paula-neutro":"imagens/cliente-paula-neutro.webp?v=ab555cbc","cliente-pirata-bravo":"imagens/cliente-pirata-bravo.webp?v=58353f30","cliente-pirata-falando":"imagens/cliente-pirata-falando.webp?v=65b319d9","cliente-pirata-feliz":"imagens/cliente-pirata-feliz.webp?v=99f804ab","cliente-pirata-neutro":"imagens/cliente-pirata-neutro.webp?v=49cbbfff","cliente-rita-bravo":"imagens/cliente-rita-bravo.webp?v=222823ce","cliente-rita-feliz":"imagens/cliente-rita-feliz.webp?v=9574ed7b","cliente-rita-neutro":"imagens/cliente-rita-neutro.webp?v=dfb71e4a","cliente-sandro-bravo":"imagens/cliente-sandro-bravo.webp?v=dac29573","cliente-sandro-feliz":"imagens/cliente-sandro-feliz.webp?v=fb302dfb","cliente-sandro-neutro":"imagens/cliente-sandro-neutro.webp?v=7220d5c2","cliente-sueli-bravo":"imagens/cliente-sueli-bravo.webp?v=31162058","cliente-sueli-feliz":"imagens/cliente-sueli-feliz.webp?v=40de8948","cliente-sueli-neutro":"imagens/cliente-sueli-neutro.webp?v=6e1cf84e","cliente-tati-bravo":"imagens/cliente-tati-bravo.webp?v=aa19a6ba","cliente-tati-feliz":"imagens/cliente-tati-feliz.webp?v=0e47e9e3","cliente-tati-neutro":"imagens/cliente-tati-neutro.webp?v=c70546f6","cliente-teo-bravo":"imagens/cliente-teo-bravo.webp?v=a5ddc0c3","cliente-teo-feliz":"imagens/cliente-teo-feliz.webp?v=438c80f5","cliente-teo-neutro":"imagens/cliente-teo-neutro.webp?v=fb96c561","cliente-tiao-bravo":"imagens/cliente-tiao-bravo.webp?v=32e2e7bd","cliente-tiao-falando":"imagens/cliente-tiao-falando.webp?v=384c840c","cliente-tiao-feliz":"imagens/cliente-tiao-feliz.webp?v=60783d30","cliente-tiao-neutro":"imagens/cliente-tiao-neutro.webp?v=591a4d8e","cliente-tonico-bravo":"imagens/cliente-tonico-bravo.webp?v=eac0bb7d","cliente-tonico-feliz":"imagens/cliente-tonico-feliz.webp?v=e00629f0","cliente-tonico-neutro":"imagens/cliente-tonico-neutro.webp?v=6de3f801","cliente-yumi-bravo":"imagens/cliente-yumi-bravo.webp?v=605fb300","cliente-yumi-falando":"imagens/cliente-yumi-falando.webp?v=e45cb92a","cliente-yumi-feliz":"imagens/cliente-yumi-feliz.webp?v=d2523540","cliente-yumi-neutro":"imagens/cliente-yumi-neutro.webp?v=02ebcbbd","cliente-zeca-bravo":"imagens/cliente-zeca-bravo.webp?v=17e8d246","cliente-zeca-feliz":"imagens/cliente-zeca-feliz.webp?v=e1bca828","cliente-zeca-neutro":"imagens/cliente-zeca-neutro.webp?v=0993ee4c","critico":"imagens/critico.webp?v=277d9b94","cuba-alface":"imagens/cuba-alface.webp?v=c20d6128","cuba-bacon-tiras":"imagens/cuba-bacon-tiras.webp?v=e53b1c49","cuba-bacon":"imagens/cuba-bacon.webp?v=0e7596e8","cuba-batata":"imagens/cuba-batata.webp?v=51c0b1ea","cuba-cheddar":"imagens/cuba-cheddar.webp?v=1c9c1a38","cuba-ketchup":"imagens/cuba-ketchup.webp?v=e7347351","cuba-maionese":"imagens/cuba-maionese.webp?v=37842efc","cuba-milho":"imagens/cuba-milho.webp?v=1ae83dbf","cuba-mostarda":"imagens/cuba-mostarda.webp?v=7820b6c5","cuba-nachos":"imagens/cuba-nachos.webp?v=ab8e6230","cuba-pao-curta":"imagens/cuba-pao-curta.webp?v=0497eacf","cuba-pao":"imagens/cuba-pao.webp?v=506e162f","cuba-salsicha-curta":"imagens/cuba-salsicha-curta.webp?v=2a92c2e4","cuba-salsicha":"imagens/cuba-salsicha.webp?v=fa3226d7","cuba-tomate":"imagens/cuba-tomate.webp?v=51db9c4c","cuba-vazia":"imagens/cuba-vazia.webp?v=658f63c9","cuba-vinagrete":"imagens/cuba-vinagrete.webp?v=30781e31","dog-bacon":"imagens/dog-bacon.webp?v=f935a090","dog-batata":"imagens/dog-batata.webp?v=c098ee79","dog-de-ouro":"imagens/dog-de-ouro.webp?v=d6ff5c2a","dog-ketchup":"imagens/dog-ketchup.webp?v=177383c3","dog-maionese":"imagens/dog-maionese.webp?v=a9b75e66","dog-milho":"imagens/dog-milho.webp?v=94cd24bf","dog-mostarda":"imagens/dog-mostarda.webp?v=76a240b3","dog-nachos":"imagens/dog-nachos.webp?v=6b155abc","dog-pao-frente":"imagens/dog-pao-frente.webp?v=8e91e76d","dog-pao-tras":"imagens/dog-pao-tras.webp?v=d6558c49","dog-papel":"imagens/dog-papel.webp?v=6c1733c3","dog-salsicha":"imagens/dog-salsicha.webp?v=7a33447e","dog-vinagrete":"imagens/dog-vinagrete.webp?v=8e066db9","espatula":"imagens/espatula.webp?v=d636c6a5","festa-barraca":"imagens/festa-barraca.webp?v=fb69c54a","festa-casal":"imagens/festa-casal.webp?v=cdf8ef6f","festa-idosos":"imagens/festa-idosos.webp?v=b7709d5b","festa-moca":"imagens/festa-moca.webp?v=7d0e00a3","festa-rapaz":"imagens/festa-rapaz.webp?v=0f0d76e6","festa-sanfona":"imagens/festa-sanfona.webp?v=e06cc251","festa-violao":"imagens/festa-violao.webp?v=fd1aae90","fiscal-anotando":"imagens/fiscal-anotando.webp?v=165bb825","fiscal-aprovando":"imagens/fiscal-aprovando.webp?v=0bbf8b23","fiscal-olhando":"imagens/fiscal-olhando.webp?v=ea929bf4","foguete":"imagens/foguete.webp?v=95e08d9c","fritadeira-fritando":"imagens/fritadeira-fritando.webp?v=7095ade7","fritadeira-pronta":"imagens/fritadeira-pronta.webp?v=2b21a9c1","fritadeira-queimada":"imagens/fritadeira-queimada.webp?v=5ee347fb","fritadeira-vazia":"imagens/fritadeira-vazia.webp?v=71de9c5b","fundo-0-chuva":"imagens/fundo-0-chuva.webp?v=00206644","fundo-0-festa":"imagens/fundo-0-festa.webp?v=fbc435c0","fundo-0":"imagens/fundo-0.webp?v=cf0a82c2","fundo-3-chuva":"imagens/fundo-3-chuva.webp?v=839b1204","fundo-3-festa":"imagens/fundo-3-festa.webp?v=f32a15bd","fundo-3":"imagens/fundo-3.webp?v=6284ab99","geladeira-aberta":"imagens/geladeira-aberta.webp?v=0de67915","geladeira-fechada":"imagens/geladeira-fechada.webp?v=ab9dc1a9","grande-ajudante":"imagens/grande-ajudante.webp?v=db71c812","grande-carro-de-som":"imagens/grande-carro-de-som.webp?v=9dcc2cd3","grande-cliente-diogo-feliz":"imagens/grande-cliente-diogo-feliz.webp?v=2d7caa61","grande-cliente-diogo-neutro":"imagens/grande-cliente-diogo-neutro.webp?v=2e6a7520","grande-festa-casal":"imagens/grande-festa-casal.webp?v=9448c700","grande-fritadeira-pronta":"imagens/grande-fritadeira-pronta.webp?v=7cf4e160","grande-fritadeira-queimada":"imagens/grande-fritadeira-queimada.webp?v=5b985a16","grande-geladeira-fechada":"imagens/grande-geladeira-fechada.webp?v=a811ee11","grande-icone-batata":"imagens/grande-icone-batata.webp?v=226fa851","grande-icone-milho":"imagens/grande-icone-milho.webp?v=0e9c929e","grande-icone-mostarda":"imagens/grande-icone-mostarda.webp?v=611dc20a","grande-icone-vinagrete":"imagens/grande-icone-vinagrete.webp?v=326869bc","grande-item-bebida":"imagens/grande-item-bebida.webp?v=cdbe90cb","grande-item-fritas":"imagens/grande-item-fritas.webp?v=dafd9bd2","grande-lanche-bacon":"imagens/grande-lanche-bacon.webp?v=95b3a97c","grande-lanche-dog":"imagens/grande-lanche-dog.webp?v=02724016","grande-lanche-duplo-bacon":"imagens/grande-lanche-duplo-bacon.webp?v=b5a6a0dd","grande-lanche-duplo-burguer":"imagens/grande-lanche-duplo-burguer.webp?v=ccf97f78","grande-lanche-duplo-salada":"imagens/grande-lanche-duplo-salada.webp?v=d99282c2","grande-lanche-nachos":"imagens/grande-lanche-nachos.webp?v=22e9b63d","grande-lanche-simples-bacon":"imagens/grande-lanche-simples-bacon.webp?v=f3fa2c8b","grande-lanche-simples-burguer":"imagens/grande-lanche-simples-burguer.webp?v=60c89913","grande-lanche-simples-salada":"imagens/grande-lanche-simples-salada.webp?v=c2db8a5c","grande-motinha":"imagens/grande-motinha.webp?v=2c8b0d77","grande-moto":"imagens/grande-moto.webp?v=358aeb2d","grande-motoboy":"imagens/grande-motoboy.webp?v=beb6e2e8","grande-prensa-aberta":"imagens/grande-prensa-aberta.webp?v=29ddd9f3","icone-alface":"imagens/icone-alface.webp?v=74928c91","icone-bacon-tiras":"imagens/icone-bacon-tiras.webp?v=11a3d69e","icone-bacon":"imagens/icone-bacon.webp?v=3848a4ad","icone-batata":"imagens/icone-batata.webp?v=30ec5411","icone-cheddar":"imagens/icone-cheddar.webp?v=61f6ea70","icone-ketchup":"imagens/icone-ketchup.webp?v=45847a29","icone-maionese":"imagens/icone-maionese.webp?v=b289dd7c","icone-meleca":"imagens/icone-meleca.webp?v=fe84fa35","icone-milho":"imagens/icone-milho.webp?v=0408db64","icone-minhoca":"imagens/icone-minhoca.webp?v=520bf6d5","icone-mostarda":"imagens/icone-mostarda.webp?v=9487e634","icone-nachos":"imagens/icone-nachos.webp?v=4a002843","icone-pimenta":"imagens/icone-pimenta.webp?v=72fdecaf","icone-queijo":"imagens/icone-queijo.webp?v=7bc5e31f","icone-tomate":"imagens/icone-tomate.webp?v=f68fa1b3","icone-vinagrete":"imagens/icone-vinagrete.webp?v=440ffd4b","item-bebida":"imagens/item-bebida.webp?v=a61355d5","item-fritas":"imagens/item-fritas.webp?v=dc5bbb01","lanche-bacon-prensado":"imagens/lanche-bacon-prensado.webp?v=498a1e32","lanche-bacon":"imagens/lanche-bacon.webp?v=5842b1ad","lanche-dog-prensado":"imagens/lanche-dog-prensado.webp?v=d246781d","lanche-dog":"imagens/lanche-dog.webp?v=0832ed90","lanche-duplo-bacon":"imagens/lanche-duplo-bacon.webp?v=ee3bd097","lanche-duplo-burguer":"imagens/lanche-duplo-burguer.webp?v=673ac0b1","lanche-duplo-salada":"imagens/lanche-duplo-salada.webp?v=71c5d91e","lanche-nachos-prensado":"imagens/lanche-nachos-prensado.webp?v=7d26d8bf","lanche-nachos":"imagens/lanche-nachos.webp?v=1cd49bf0","lanche-simples-bacon":"imagens/lanche-simples-bacon.webp?v=fe4ed6db","lanche-simples-burguer":"imagens/lanche-simples-burguer.webp?v=e8bd5300","lanche-simples-salada":"imagens/lanche-simples-salada.webp?v=5d6a06eb","lixeira-pequena":"imagens/lixeira-pequena.webp?v=b6825e2d","lixeira":"imagens/lixeira.webp?v=6aa22129","logo":"imagens/logo.webp?v=746607d3","loja-caderninho":"imagens/loja-caderninho.webp?v=24fe7a29","loja-caixa":"imagens/loja-caixa.webp?v=81879f36","loja-desenhos":"imagens/loja-desenhos.webp?v=6570b748","loja-luminaria":"imagens/loja-luminaria.webp?v=bba61d79","loja-mesa-chuva":"imagens/loja-mesa-chuva.webp?v=d77b43bc","loja-mesa":"imagens/loja-mesa.webp?v=ecff956f","loja-sofas":"imagens/loja-sofas.webp?v=b94eeb5f","loja-varal":"imagens/loja-varal.webp?v=77aab58a","loja-vaso-chuva":"imagens/loja-vaso-chuva.webp?v=d15fd3d5","loja-vaso":"imagens/loja-vaso.webp?v=13fb7e16","mapa-rasgado":"imagens/mapa-rasgado.webp?v=980d11d5","mapa":"imagens/mapa.webp?v=ba9c149d","moeda":"imagens/moeda.webp?v=95444f97","motinha":"imagens/motinha.webp?v=6d917cd2","moto":"imagens/moto.webp?v=49b3f1b9","motoboy":"imagens/motoboy.webp?v=d5b325ef","nave":"imagens/nave.webp?v=2f1bcf66","onibus-gente":"imagens/onibus-gente.webp?v=dd43cadc","onibus-porta":"imagens/onibus-porta.webp?v=10ccb606","onibus-vazio":"imagens/onibus-vazio.webp?v=d65dbb24","onibus":"imagens/onibus.webp?v=e722a931","paredes-lisas-chuva":"imagens/paredes-lisas-chuva.webp?v=b22bd2f6","paredes-lisas":"imagens/paredes-lisas.webp?v=0a240b2f","porta":"imagens/porta.webp?v=fa42ac55","prensa-aberta":"imagens/prensa-aberta.webp?v=2351011d","prensa-fechada":"imagens/prensa-fechada.webp?v=a65648fa","rua-buraco":"imagens/rua-buraco.webp?v=615c6747","rua-caixote":"imagens/rua-caixote.webp?v=181a19d6","rua-carro":"imagens/rua-carro.webp?v=afed2e37","rua-casa-0":"imagens/rua-casa-0.webp?v=a9f99d08","rua-casa-1":"imagens/rua-casa-1.webp?v=bff210e7","rua-casa-10":"imagens/rua-casa-10.webp?v=bbe0b7c9","rua-casa-11":"imagens/rua-casa-11.webp?v=32518272","rua-casa-12":"imagens/rua-casa-12.webp?v=5be0fd2e","rua-casa-13":"imagens/rua-casa-13.webp?v=eab42adf","rua-casa-14":"imagens/rua-casa-14.webp?v=d07f6dea","rua-casa-15":"imagens/rua-casa-15.webp?v=7f09232b","rua-casa-16":"imagens/rua-casa-16.webp?v=a3d45c70","rua-casa-17":"imagens/rua-casa-17.webp?v=61d0992f","rua-casa-2":"imagens/rua-casa-2.webp?v=84545e8b","rua-casa-3":"imagens/rua-casa-3.webp?v=bbb87cd1","rua-casa-4":"imagens/rua-casa-4.webp?v=44ee3b15","rua-casa-5":"imagens/rua-casa-5.webp?v=0c7b0a6e","rua-casa-6":"imagens/rua-casa-6.webp?v=c112e12e","rua-casa-7":"imagens/rua-casa-7.webp?v=358c59f1","rua-casa-8":"imagens/rua-casa-8.webp?v=cd4d6592","rua-casa-9":"imagens/rua-casa-9.webp?v=1bc3e92e","rua-cavalete":"imagens/rua-cavalete.webp?v=1cbcf1d3","rua-cone":"imagens/rua-cone.webp?v=f2ad3668","rua-fim-chuva":"imagens/rua-fim-chuva.webp?v=0921e4c2","rua-fim":"imagens/rua-fim.webp?v=19ccd786","rua-moeda":"imagens/rua-moeda.webp?v=c4b6ee91","rua-moto-dir":"imagens/rua-moto-dir.webp?v=052d4184","rua-moto-esq":"imagens/rua-moto-esq.webp?v=788cc020","rua-moto":"imagens/rua-moto.webp?v=fe101f4d","rua-poca":"imagens/rua-poca.webp?v=d9c237f8","rua-quadra-1-chuva":"imagens/rua-quadra-1-chuva.webp?v=38fd8d81","rua-quadra-1":"imagens/rua-quadra-1.webp?v=50f12e15","rua-quadra-2-chuva":"imagens/rua-quadra-2-chuva.webp?v=0c213fda","rua-quadra-2":"imagens/rua-quadra-2.webp?v=5f586eb5","rua-taxi":"imagens/rua-taxi.webp?v=2a147a0c","titulo":"imagens/titulo.webp?v=d81fa376","varal":"imagens/varal.webp?v=d29e89b6"};
 // Busca as imagens aos poucos: primeiro as da tela inicial e do primeiro dia, depois o resto, enquanto a pessoa já joga.
 // Se o jogo precisar de uma que ainda não chegou, ela passa na frente e o jogo espera por ela (veja `desenhar`, em jogo.js).
 (function (raiz) {
@@ -1550,7 +1868,9 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
     ...[...Dados.personagens, ...Dados.passantes, ...Dados.turistas].flatMap((p) => ['neutro', 'feliz', 'bravo'].map((h) => `cliente-${p}-${h}`))];
   // Versões grandes, para quando o desenho aparece ampliado (ferramentas/preparar-grandes.py). Têm a mesma moldura da pequena.
   const GRANDES = ['icone-vinagrete', 'icone-milho', 'icone-batata', 'icone-mostarda', 'moto', 'motinha', 'festa-casal', 'ajudante', 'motoboy', 'fritadeira-pronta', 'fritadeira-queimada', 'geladeira-fechada', 'prensa-aberta', 'item-bebida', 'item-fritas', 'lanche-dog', 'lanche-bacon', 'lanche-nachos', 'carro-de-som', 'cliente-diogo-neutro', 'cliente-diogo-feliz'].map((n) => `grande-${n}`);
-  NOMES.push(...GRANDES);
+  // O balcão de hambúrguer (ferramentas/preparar-hamburguer.js)
+  const DO_HAMBURGUER = [...['pao-cima', 'pao-baixo', 'carne', 'cheddar', 'alface', 'tomate', 'bacon', 'maionese'].map((n) => `burger-${n}`), ...['simples', 'duplo'].flatMap((t) => Object.keys(Dados.chapa.sabores).map((s) => `${t}-${s}`)).flatMap((n) => [`lanche-${n}`, `grande-lanche-${n}`]), 'cuba-bacon-tiras', 'icone-bacon-tiras', 'chapa', 'carne-crua', 'carne-grelhada', 'carne-queimada', 'carne-queijo', 'espatula', ...['cheddar', 'alface', 'tomate'].flatMap((n) => [`cuba-${n}`, `icone-${n}`])];
+  NOMES.push(...GRANDES, ...DO_HAMBURGUER);
   Imagens.registrar(NOMES); // chegam aos poucos: veja carregar.js
   const imagens = Imagens.loja;
   // A loja em cada nível da melhoria, uma peça a mais por vez. No salão, a porta e o varal ficam longe e já vêm na arte: só entram os logos, pequenos, nos vidros.
@@ -1822,6 +2142,11 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
       return FILEIRA[id] ? { id, nome, corta: { pao: 'miolo', salsicha: 26 }[id], caixa: caixaDaFileira(id) } : { id, nome, caixa: PECAS[nome] };
     });
   }
+  // No balcão de hambúrguer sobra só o lado esquerdo: a chapa fica no direito. nivel: o da melhoria.
+  function cubasDoHamburguer(nivel = 1) {
+    const lugar = { cheddar: [16, 343, 50, 69], maionese: [70, 343, 50, 69], alface: [1, 413, 45, 62], tomate: [46, 413, 45, 62], bacon: [91, 413, 45, 62] };
+    return Object.keys(lugar).filter((id) => (Dados.chapa.nivelDe[id] || 1) <= nivel).map((id) => ({ id, nome: id === 'bacon' ? 'cuba-bacon-tiras' : `cuba-${id}`, caixa: lugar[id] }));
+  }
   // `corta`: quanto da ponta direita fica inteiro. O pedaço que sobra sai do meio, sem espremer o desenho.
   // Em 'miolo', as bordas da cuba ficam inteiras e só o miolo afina, para aparecerem os dois pães.
   function cuba(g, { nome, corta, caixa: [x, y, w, h] }) {
@@ -1838,7 +2163,8 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
   function peca(g, nome) { const [x, y, w, h] = PECAS[nome]; g.drawImage(imagens[nome], x, y, w, h); }
 
   // Lugares das máquinas no balcão, todos do mesmo tamanho: qualquer melhoria cabe em qualquer vaga.
-  const VAGAS = { prensa: [138, 271, 64, 69], geladeira: [204, 271, 64, 69], fritura: [204, 343, 64, 69] };
+  const VAGAS = { prensa: [138, 271, 64, 69], geladeira: [204, 271, 64, 69], fritura: [204, 343, 64, 69],
+    'geladeira-h': [138, 271, 64, 69], 'fritura-h': [204, 271, 64, 69] }; // -h: no balcão de hambúrguer, as duas ficam em cima da chapa
 
   // Desenha uma imagem no tamanho dela, apoiada embaixo e à direita da vaga.
   function maquina(g, nome, vaga) {
@@ -1868,6 +2194,34 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
       g.fillStyle = COR.branco; g.beginPath(); g.arc(cx, cy, tam * 0.56, 0, 7); g.fill();
       g.imageSmoothingEnabled = true; g.drawImage(imagens.logo, cx - tam / 2, cy - tam / 2, tam, tam); g.imageSmoothingEnabled = false;
     }
+  }
+  // Hambúrguer em camadas, vistas de lado. cx: o meio. base: onde ele se apoia. caindo: { id, f }, a camada que acabou de entrar e quanto falta para ela assentar, de 1 a 0.
+  // As medidas de cada camada estão em `chapa.camadas`, em dados.js.
+  function hamburguer(g, cx, base, m, larg, caindo = null) {
+    if (!m.pao) return;
+    const camadas = ['pao-baixo', ...Array.from({ length: m.carnes }, () => (m.extras.includes('cheddar') ? ['carne', 'cheddar'] : ['carne'])).flat(), ...['bacon', 'tomate', 'alface', 'maionese'].filter((id) => m.extras.includes(id)), ...(m.fechado ? ['pao-cima'] : [])];
+    g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+    for (const nome of camadas) {
+      const c = Dados.chapa.camadas[nome], f = imagens[`burger-${nome}`], l = larg * (c.larg || 1), alto = (l * f.height) / f.width, y = base - alto + (c.desce || 0) * larg, cai = caindo?.id === nome ? caindo.f ** 2 * 18 : 0;
+      g.drawImage(f, cx - l / 2, y - cai, l, alto); base -= c.sobe * larg;
+    }
+    g.imageSmoothingEnabled = false;
+  }
+  // Uma carne na chapa. estado: o de regras (estadoDaCarne). virando: de 0 a 1 enquanto a espátula vira ela no ar, ou null.
+  function carne(g, cx, cy, estado, queijo, virando = null, relogio = 0) {
+    const larg = 52, alto = 40, desenhar = (nome, y, achata = 1) => g.drawImage(imagens[nome], cx - larg / 2, y - (alto * achata) / 2, larg, alto * achata);
+    g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+    if (virando !== null) {
+      // A espátula entra pela direita, por baixo, levanta a carne e sai
+      const pula = Math.sin(virando * Math.PI), entra = virando < 0.25 ? 1 - virando / 0.25 : virando > 0.6 ? (virando - 0.6) / 0.4 : 0, f = imagens.espatula, l = 78, a = (l * f.height) / f.width;
+      g.fillStyle = `rgba(20,14,20,${0.35 - 0.2 * pula})`; g.beginPath(); g.ellipse(cx, cy + 8, 24 - 7 * pula, 12 - 4 * pula, 0, 0, 7); g.fill();
+      g.save(); g.globalAlpha = 1 - entra * 0.9; g.translate(cx + 8 + entra * 30, cy + 8 - pula * 12); g.rotate(-0.32 * pula + 0.12); g.drawImage(f, -l * 0.35, -a / 2, l, a); g.restore();
+      desenhar(virando < 0.5 ? 'carne-crua' : 'carne-grelhada', cy - pula * 26, Math.max(0.12, Math.abs(Math.cos(virando * Math.PI))));
+    } else desenhar(estado === 'queimada' ? 'carne-queimada' : queijo ? 'carne-queijo' : ['crua', 'virar'].includes(estado) ? 'carne-crua' : 'carne-grelhada', cy + (estado === 'virar' && Math.floor(relogio * 5) % 2 ? -1 : 0));
+    g.imageSmoothingEnabled = false;
+    // Fumacinha: clara enquanto assa, escura quando queimou
+    const queimou = estado === 'queimada';
+    for (let i = 0; i < 3; i++) { const t = (relogio * 0.8 + i / 3 + cx * 0.013) % 1; g.globalAlpha = (queimou ? 0.75 : 0.45) * (1 - t); ret4(g, cx - 14 + i * 12 + Math.sin(t * 7 + i) * 2, cy - 14 - t * 20, 4, 4, queimou ? '#4a4148' : '#ffffff'); g.globalAlpha = 1; }
   }
   // Desenhos pequenos feitos de letras: cada letra é um pixel de lado `p`.
   const CORES = { K: COR.contorno, R: COR.vermelho, r: '#f0606a', Y: COR.amarelo, y: COR.amareloEsc, W: '#ffffff', c: '#d8cfc4', B: '#3f7fc4', b: '#8fc1ea', G: COR.verde, g: '#8d8a90', M: '#a9601f' };
@@ -1923,7 +2277,7 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
     }
   }
 
-  raiz.Arte = { COR, pixels, coracao, raio, caderninho, figura, carroDeSom, onibus, fiscal, estrela, ret, bloco, cliente, andando, passo, lugarNaFila, sino, loja, balcao, cubas, cuba, imagem, melhor, PECAS, VAGAS, peca, maquina, item, visto, hotdog, prensa, icone, riscar };
+  raiz.Arte = { COR, pixels, coracao, raio, caderninho, figura, carroDeSom, onibus, fiscal, estrela, ret, bloco, cliente, andando, passo, lugarNaFila, sino, loja, balcao, cubas, cubasDoHamburguer, hamburguer, carne, cuba, imagem, melhor, PECAS, VAGAS, peca, maquina, item, visto, hotdog, prensa, icone, riscar };
 })(this);
 
 </script>
@@ -2199,14 +2553,14 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
       if (tempo === 3 || tempo === 7) chiado(0.06, 0.14, 2000);
     }
   }
-  // ritmo: batidas por minuto nos menus, com a loja aberta e no horário de pico
+  // ritmo: batidas por minuto nos menus e com a loja aberta. No horário de pico não acelera: decisão do dono do jogo, para não dar ansiedade
   const MUSICAS = {
-    baiao: { nome: 'Baião da Lanchonete', ritmo: [100, 124, 146], tocar: baiao, compassos: [...A, ...A, ...B, ...A] },
-    chapa: { nome: 'Chapa Quente', ritmo: [106, 128, 148], tocar: chapaQuente, compassos: [...CHAPA_A, ...CHAPA_A, ...CHAPA_B, ...CHAPA_SOLO, ...CHAPA_A] },
-    mesa: { nome: 'Última Mesa', ritmo: [96, 116, 136], tocar: ultimaMesa, compassos: [...MESA_A, ...MESA_A2, ...MESA_B, ...MESA_A2] },
-    festa: { nome: 'Festa no Balcão', ritmo: [100, 114, 134], tocar: festaNoBalcao, compassos: [...FESTA_A, ...FESTA_REFRAO, ...FESTA_A, ...FESTA_REFRAO, ...FESTA_PONTE, ...FESTA_REFRAO] },
+    baiao: { nome: 'Baião da Lanchonete', ritmo: [100, 124], tocar: baiao, compassos: [...A, ...A, ...B, ...A] },
+    chapa: { nome: 'Chapa Quente', ritmo: [106, 128], tocar: chapaQuente, compassos: [...CHAPA_A, ...CHAPA_A, ...CHAPA_B, ...CHAPA_SOLO, ...CHAPA_A] },
+    mesa: { nome: 'Última Mesa', ritmo: [96, 116], tocar: ultimaMesa, compassos: [...MESA_A, ...MESA_A2, ...MESA_B, ...MESA_A2] },
+    festa: { nome: 'Festa no Balcão', ritmo: [100, 114], tocar: festaNoBalcao, compassos: [...FESTA_A, ...FESTA_REFRAO, ...FESTA_A, ...FESTA_REFRAO, ...FESTA_PONTE, ...FESTA_REFRAO] },
     // carta: fica fora do rodízio e só toca no dia dessa surpresa
-    junina: { nome: 'Quadrilha da Lanchonete', carta: 'festa', ritmo: [112, 134, 150], tocar: quadrilha, compassos: [...JUNINA_A, ...JUNINA_A, ...JUNINA_B, ...JUNINA_A, ...JUNINA_C, ...JUNINA_B, ...JUNINA_A] },
+    junina: { nome: 'Quadrilha da Lanchonete', carta: 'festa', ritmo: [112, 134], tocar: quadrilha, compassos: [...JUNINA_A, ...JUNINA_A, ...JUNINA_B, ...JUNINA_A, ...JUNINA_C, ...JUNINA_B, ...JUNINA_A] },
     // Gravadas: o id é o nome do arquivo em musicas/, feito por ferramentas/preparar-musicas.js
     retro: { nome: 'Retro Game Music', gravada: true },
     infancia: { nome: '8-bit Console From My Childhood', gravada: true },
@@ -2238,30 +2592,29 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
   };
 
   const VOLUME = 0.22;
-  let atual = 'baiao', ctx, saida, volume, ruido, relogio, proximo = 0, passo = 0, animada = false, corrida = false, abafada = false;
+  let atual = 'baiao', ctx, saida, volume, ruido, relogio, proximo = 0, passo = 0, animada = false, abafada = false;
   const volumeDeAgora = () => (abafada ? VOLUME * 0.3 : VOLUME);
   // ---------- Músicas gravadas ----------
   const enderecoDaGravada = (id) => ({"console":"musicas/console.mp3?v=fdfa4596","curta":"musicas/curta.mp3?v=a9ffe8b9","infancia":"musicas/infancia.mp3?v=d0890392","oitobits":"musicas/oitobits.mp3?v=232e0f9f","retorno":"musicas/retorno.mp3?v=f0d7dfef","retro":"musicas/retro.mp3?v=0bf09e2f"})[id];
-  const NIVEL = 0.43, PRESSA = 1.08; // nivel: para ficarem no mesmo volume das outras. pressa: quanto aceleram no horário de pico
+  const NIVEL = 0.43; // nivel: para ficarem no mesmo volume das outras.
   let discos = {}, disco = null, posicao = 0; // disco: o que está tocando. posicao: de onde continuar depois da pausa
   function baixar(id) {
     const d = discos[id] = {};
     fetch(enderecoDaGravada(id)).then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then((b) => ctx.decodeAudioData(b)).then((som) => { d.som = som; }).catch(() => { d.falhou = true; });
   }
-  const ondeEsta = () => (disco.de + (ctx.currentTime - disco.desde) * disco.giro) % disco.som.buffer.duration;
+  const ondeEsta = () => (disco.de + ctx.currentTime - disco.desde) % disco.som.buffer.duration;
   function tirarDisco() {
     if (!disco) return;
     posicao = ondeEsta(); disco.v.gain.cancelScheduledValues(ctx.currentTime); disco.v.gain.setTargetAtTime(0, ctx.currentTime, 0.05); disco.som.stop(ctx.currentTime + 0.4); disco = null;
   }
-  // Mais baixa nos menus, normal com a loja aberta e um pouco mais rápida no pico
+  // Mais baixa nos menus, normal com a loja aberta. O ritmo é sempre o da gravação
   function girarDisco(buffer) {
-    const giro = corrida ? PRESSA : 1, nivel = animada ? NIVEL : NIVEL * 0.7, agora = ctx.currentTime;
+    const nivel = animada ? NIVEL : NIVEL * 0.7, agora = ctx.currentTime;
     if (!disco) {
       const som = ctx.createBufferSource(), v = ctx.createGain();
-      som.buffer = buffer; som.loop = true; som.playbackRate.value = giro; v.gain.value = nivel;
-      som.connect(v).connect(volume); som.start(0, posicao); disco = { som, v, giro, nivel, de: posicao, desde: agora };
+      som.buffer = buffer; som.loop = true; v.gain.value = nivel;
+      som.connect(v).connect(volume); som.start(0, posicao); disco = { som, v, nivel, de: posicao, desde: agora };
     }
-    if (disco.giro !== giro) { Object.assign(disco, { de: ondeEsta(), desde: agora, giro }); disco.som.playbackRate.value = giro; }
     if (disco.nivel !== nivel) { disco.nivel = nivel; disco.v.gain.setTargetAtTime(nivel, agora, 0.3); }
   }
   function agendar() {
@@ -2276,7 +2629,7 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
     // Se o navegador atrasou, segue de agora em vez de tocar tudo acumulado.
     if (proximo < ctx.currentTime) proximo = ctx.currentTime + 0.05;
     while (proximo < ctx.currentTime + 0.35) {
-      const dur = 60 / MUSICAS[qual].ritmo[corrida ? 2 : animada ? 1 : 0] / 2;
+      const dur = 60 / MUSICAS[qual].ritmo[animada ? 1 : 0] / 2;
       tocarTempo(ctx, saida, ruido, qual, Math.floor(passo / 8), passo % 8, proximo, dur, animada);
       passo = (passo + 1) % (MUSICAS[qual].compassos.length * 8);
       proximo += dur;
@@ -2285,7 +2638,7 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
   const Musica = {
     MUSICAS, ACORDES, DEDILHADO, doDia, tocarTempo, criarRuido, criarSaida, VOLUME,
     get tocando() { return !!relogio; },
-    animar(sim, comPressa = false) { animada = sim; corrida = sim && comPressa; },
+    animar(sim) { animada = sim; },
     // Troca de música: a nova começa do início, depois de um respiro.
     escolher(qual) { if (qual === atual) return; tirarDisco(); discos = {}; posicao = 0; atual = qual; passo = 0; proximo += 0.4; }, // solta a gravada de antes, para não ocupar memória
     // O navegador só deixa tocar depois do primeiro toque na tela.
@@ -2345,7 +2698,9 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
   const ESPECIAL = RICO && new URLSearchParams(location.search).get('especial'); // ?rico&especial=pirata: ele abre todos os dias, para testar. Também astronauta, alienigena e dinossauro
   const MAPA = RICO ? +new URLSearchParams(location.search).get('mapa') || 0 : 0; // ?rico&mapa=3: o capítulo 3 da história abre todos os dias, para testar. De 1 a 9
   const CHAVE = DEV ? 'balcao-criancas-dev' : RICO ? 'balcao-criancas-rico' : 'balcao-criancas-v1'; // salva separado do jogo principal
-  const CENTROS = [47, 135, 223];
+  // Onde fica cada lugar do balcão: os dois clientes ficam perto do meio. ABERTOS: na história, quando vêm até três pessoas juntas.
+  const CENTROS = [80, 135, 190], ABERTOS = [47, 135, 223];
+  const centro = (c, lugar = c.lugar) => (c.visita?.par || c.visita?.noFim ? ABERTOS : CENTROS)[lugar];
 
   const reais = (v) => `${v < 0 ? '-' : ''}R$\u00a0${Math.abs(v).toLocaleString('pt-BR')}`; // espaço que não quebra a linha
   function ler() {
@@ -2398,7 +2753,7 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
     fiscal: null, // última reação do fiscal: { pose, t }
     abriu: 0, // hora, no relógio do jogo, em que a loja abriu: o carro de som passa logo no começo
     cena: 'titulo', relogio: 0, pausado: false, som: salvo.som !== false, musica: salvo.musica !== false, recorde: salvo.recorde || 0, recordeDias: salvo.recordeDias || 0, novoRecorde: false,
-    dia: 1, tentativas: 0, convidado: null, caixa: D.caixaInicial, clientela: D.clientelaInicial, niveis: {}, chamaAjudante: true, feitos: {}, servico: null, estrelas: 0, perfeitos: 0, amizade: {}, gostos: {}, cartas: null, defeito: null, aulas: {}, fregues: null, entrega: null, entregaEm: null, jaPediram: [], missao: null, missoesVistas: [], comprouEm: {}, elogioEm: null, memoriaEm: null, especial: null, mapa: { feitos: 0, volta: 0 }, pagina: 0, melhorSequencia: salvo.melhorSequencia || 0, fechamento: null, faixa: null, efeitos: [], tremor: 0, sinoTocado: 0,
+    dia: 1, tentativas: 0, convidado: null, caixa: D.caixaInicial, clientela: D.clientelaInicial, niveis: {}, chamaAjudante: true, feitos: {}, servico: null, estrelas: 0, perfeitos: 0, amizade: {}, gostos: {}, cartas: null, defeito: null, aulas: {}, fregues: null, entrega: null, entregaEm: null, jaPediram: [], missao: null, missoesVistas: [], comprouEm: {}, elogioEm: null, memoriaEm: null, especial: null, doisLanches: false, mapa: { feitos: 0, volta: 0 }, pagina: 0, melhorSequencia: salvo.melhorSequencia || 0, fechamento: null, faixa: null, efeitos: [], tremor: 0, sinoTocado: 0,
     album: Album.arrumar(salvo.album), vendo: { pagina: 0, qual: null, volta: 'titulo' }, colando: null, // o álbum fica fora da partida: recomeçar não apaga nada
   };
   let botoes = [];
@@ -2430,7 +2785,7 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
   function cuidarDaMusica() {
     if (!audio) return; // ainda não houve toque na tela
     Musica.escolher(DEV?.musica || (jogo.cena === 'titulo' ? 'baiao' : Musica.doDia(jogo.dia, cartaDeHoje()?.id))); // cada dia tem a sua música, e a Festa na cidade tem a dela
-    Musica.animar(!!DEV?.musica || jogo.cena === 'servico' || jogo.entrega?.fase === 'correndo', jogo.cena === 'servico' && jogo.servico?.noPico); // no horário de pico, mais rápida
+    Musica.animar(!!DEV?.musica || jogo.cena === 'servico' || jogo.entrega?.fase === 'correndo');
     if (jogo.musica && !document.hidden && !jogo.pausado) Musica.tocar(audio); else Musica.parar();
   }
   function bip(freq, dur = 0.08, tipo = 'square', vol = 0.04, atraso = 0) {
@@ -2499,7 +2854,7 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
   function novoJogo() {
     const mapa = { feitos: ler().mapaGuardado || 0, volta: 0 }; // perdeu e voltou ao dia 1: a história continua de onde estava
     contar('comecou-partida');
-    Object.assign(jogo, { dia: 1, tentativas: 0, convidado: null, caixa: D.caixaInicial, clientela: D.clientelaInicial, niveis: {}, chamaAjudante: true, feitos: {}, estrelas: 0, perfeitos: 0, amizade: {}, gostos: R.completarGostos(), cartas: null, defeito: null, aulas: {}, fregues: null, entrega: null, entregaEm: null, jaPediram: [], missao: null, missoesVistas: [], comprouEm: {}, elogioEm: null, memoriaEm: null, especial: null, mapa, pagina: 0, novoRecorde: false, cena: 'manha' });
+    Object.assign(jogo, { dia: 1, tentativas: 0, convidado: null, caixa: D.caixaInicial, clientela: D.clientelaInicial, niveis: {}, chamaAjudante: true, feitos: {}, estrelas: 0, perfeitos: 0, amizade: {}, gostos: R.completarGostos(), cartas: null, defeito: null, aulas: {}, fregues: null, entrega: null, entregaEm: null, jaPediram: [], missao: null, missoesVistas: [], comprouEm: {}, elogioEm: null, memoriaEm: null, especial: null, balcao: 'dog', doisLanches: false, mapa, pagina: 0, novoRecorde: false, cena: 'manha' });
     gravar({ partida: null, mapaGuardado: 0 });
     if (RICO && !DEV) { Object.assign(jogo, { dia: 5, caixa: 50000, clientela: 16, estrelas: 99, feitos: { dog: 9, bacon: 9, nachos: 9, prensado: 9, bebida: 9, fritas: 9 }, cena: 'melhorias' }); salvarPartida(jogo.dia); }
     else abrirLoja(); // no dia 1, o dono recebe o jogador direto no balcão
@@ -2509,8 +2864,18 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
   const consertoDeHoje = () => (jogo.defeito?.dia === jogo.dia && jogo.defeito.decisao === 'consertou' ? jogo.defeito.custo : 0);
   const clientelaDeHoje = () => R.movimentoCom(jogo.clientela, parado());
   // Em dia de folga, a loja funciona como se não tivesse ajudante, e o mesmo vale para a máquina quebrada. O nível continua guardado.
-  const niveisDeHoje = () => R.semOQueParou(jogo.chamaAjudante ? jogo.niveis : { ...jogo.niveis, ajudante: 0 }, parado());
-  const salvarPartida = (dia) => gravar({ partida: { dia, tentativas: jogo.tentativas, convidado: jogo.convidado, caixa: jogo.caixa, clientela: jogo.clientela, niveis: jogo.niveis, chamaAjudante: jogo.chamaAjudante, feitos: jogo.feitos, estrelas: jogo.estrelas, perfeitos: jogo.perfeitos, amizade: jogo.amizade, gostos: jogo.gostos, cartas: jogo.cartas, defeito: jogo.defeito, aulas: jogo.aulas, entregaEm: jogo.entregaEm, jaPediram: jogo.jaPediram, missao: jogo.missao, missoesVistas: jogo.missoesVistas, comprouEm: jogo.comprouEm, elogioEm: jogo.elogioEm, memoriaEm: jogo.memoriaEm, especial: jogo.especial, mapa: jogo.mapa, reforma: 4, peca: D.melhorias.loja.pecas[(jogo.niveis.loja || 0) - 1]?.id || null } });
+  const niveisDeHoje = () => { const n = R.semOQueParou(jogo.chamaAjudante ? jogo.niveis : { ...jogo.niveis, ajudante: 0 }, parado()); return noHamburguer() ? { ...n, balcao: 'hamburguer' } : n; };
+  // ---------- Em qual balcão trabalhar hoje ----------
+  // jogo.balcao: o que a criança escolheu por último. A surpresa que é só do cachorro-quente (faltou ingrediente, marketing de um dog) prende o dia nele.
+  const temHamburguer = () => !!jogo.niveis.hamburguer;
+  const soCachorroHoje = () => { const c = cartaDeHoje(); return !!c && (!!c.falta || (!!c.produto && (D.produtos[c.produto].balcao || 'dog') === 'dog')); };
+  const noHamburguer = () => temHamburguer() && jogo.balcao === 'hamburguer' && !soCachorroHoje();
+  function trocarBalcao(qual) {
+    if (jogo.balcao === qual) return;
+    jogo.balcao = qual; mostrarManha(); salvarPartida(jogo.dia); // a missão que só existe no outro balcão é trocada
+    [523, 784].forEach((f, i) => bip(f, 0.08, 'triangle', 0.07, i * 0.06));
+  }
+  const salvarPartida = (dia) => gravar({ partida: { dia, tentativas: jogo.tentativas, convidado: jogo.convidado, caixa: jogo.caixa, clientela: jogo.clientela, niveis: jogo.niveis, chamaAjudante: jogo.chamaAjudante, feitos: jogo.feitos, estrelas: jogo.estrelas, perfeitos: jogo.perfeitos, amizade: jogo.amizade, gostos: jogo.gostos, cartas: jogo.cartas, defeito: jogo.defeito, aulas: jogo.aulas, entregaEm: jogo.entregaEm, jaPediram: jogo.jaPediram, missao: jogo.missao, missoesVistas: jogo.missoesVistas, comprouEm: jogo.comprouEm, elogioEm: jogo.elogioEm, memoriaEm: jogo.memoriaEm, especial: jogo.especial, doisLanches: jogo.doisLanches, mapa: jogo.mapa, balcao: jogo.balcao, reforma: 4, peca: D.melhorias.loja.pecas[(jogo.niveis.loja || 0) - 1]?.id || null } });
   function continuar(p) {
     contar('continuou-partida');
     // Antes da nota de atendimento, vinha um cliente a mais por dia.
@@ -2522,7 +2887,7 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
     const antiga = !p.reforma, pacotes = antiga ? niveis.loja || 0 : 0;
     const ultima = p.peca || (antiga ? ['mesas', 'mesas', 'salao', 'desenhos'][pacotes] : ['', 'varal', 'mesas', 'vasos', 'luminarias', 'salao', ...(p.reforma < 3 ? [] : ['letreiro']), 'desenhos'][niveis.loja || 0]);
     niveis.loja = D.melhorias.loja.pecas.findIndex((x) => x.id === ultima) + 1;
-    Object.assign(jogo, { dia: p.dia, tentativas: p.tentativas || 0, convidado: p.convidado || null, caixa: p.caixa + devolvido, clientela, niveis, chamaAjudante: p.chamaAjudante !== false, feitos: p.feitos || { prensado: p.prensadosFeitos || 0 }, estrelas: (p.estrelas || 0) + (pacotes === 1 ? 6 : 0), perfeitos: p.perfeitos || 0, amizade: p.amizade || {}, gostos: R.completarGostos(p.gostos), cartas: p.cartas?.opcoes.every((c) => D.cartas[c.id]) ? p.cartas : null, defeito: D.defeitos.lista[p.defeito?.id] || p.defeito?.id === null ? { custo: p.defeito.id ? R.custoDoConserto(p.defeito.id, p.caixa) : 0, ...p.defeito } : null, aulas: { ...p.aulas, ...(antiga && { sino: 1 }) }, entregaEm: p.entregaEm ?? null, jaPediram: p.jaPediram || [], missao: p.missao || null, missoesVistas: p.missoesVistas || [], comprouEm: typeof p.comprouEm === 'object' ? p.comprouEm || {} : { caixa: p.comprouEm, estrelas: p.comprouEm }, elogioEm: p.elogioEm ?? null, memoriaEm: p.memoriaEm ?? null, especial: p.especial || null, mapa: { feitos: p.mapa?.feitos || 0, volta: p.mapa?.volta || 0 }, entrega: null, fregues: null, pagina: 0, cena: 'melhorias' });
+    Object.assign(jogo, { dia: p.dia, tentativas: p.tentativas || 0, convidado: p.convidado || null, caixa: p.caixa + devolvido, clientela, niveis, chamaAjudante: p.chamaAjudante !== false, feitos: p.feitos || { prensado: p.prensadosFeitos || 0 }, estrelas: (p.estrelas || 0) + (pacotes === 1 ? 6 : 0), perfeitos: p.perfeitos || 0, amizade: p.amizade || {}, gostos: R.completarGostos(p.gostos), cartas: p.cartas?.opcoes.every((c) => D.cartas[c.id]) ? p.cartas : null, defeito: D.defeitos.lista[p.defeito?.id] || p.defeito?.id === null ? { custo: p.defeito.id ? R.custoDoConserto(p.defeito.id, p.caixa) : 0, ...p.defeito } : null, aulas: { ...p.aulas, ...(antiga && { sino: 1 }) }, entregaEm: p.entregaEm ?? null, jaPediram: p.jaPediram || [], missao: p.missao || null, missoesVistas: p.missoesVistas || [], comprouEm: typeof p.comprouEm === 'object' ? p.comprouEm || {} : { caixa: p.comprouEm, estrelas: p.comprouEm }, elogioEm: p.elogioEm ?? null, memoriaEm: p.memoriaEm ?? null, especial: p.especial || null, doisLanches: p.doisLanches ?? (p.especial?.quem === 'dinossauro' || (p.dia >= D.clientesEspeciais.desdeDia + 2 * D.clientesEspeciais.cadaDias && jogo.album.tem.includes('dinossauro'))), balcao: p.balcao || 'dog', mapa: { feitos: p.mapa?.feitos || 0, volta: p.mapa?.volta || 0 }, entrega: null, fregues: null, pagina: 0, cena: 'melhorias' });
     salvarPartida(jogo.dia); // quem não tinha lanche fixo sorteado acabou de ganhar
     if (jogo.album.novas.length) mostrarFigurinhas(() => { jogo.cena = 'melhorias'; }); // fechou o jogo antes de colar
   }
@@ -2534,7 +2899,7 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
   function irParaManha() {
     if (temCartas() && jogo.cartas?.dia !== jogo.dia) {
       const antes = jogo.cartas, vistos = antes?.vistos || (antes?.opcoes || []).map((c) => c.id), ultimo = antes?.ultimo ?? (antes?.opcoes.length ? antes.dia : null);
-      const evento = R.sortearEvento(niveisDeHoje(), { dia: jogo.dia, ultimo, vistos, clientela: jogo.clientela });
+      const evento = R.sortearEvento(niveisDeHoje(), { dia: jogo.dia, ultimo, vistos, clientela: jogo.clientela, doisLanches: jogo.doisLanches });
       jogo.cartas = evento ? { dia: jogo.dia, escolhida: null, opcoes: [evento], ultimo: jogo.dia, vistos: [...vistos.filter((id) => id !== evento.id), evento.id] } : { dia: jogo.dia, escolhida: 0, opcoes: [], ultimo, vistos };
       salvarPartida(jogo.dia);
     }
@@ -2578,10 +2943,14 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
   const nomeDaCarta = ({ id, falta, produto }, curto) => (produto && curto ? `Marketing ${D.cartas[id].acoes[produto].de}` : falta ? `${D.cartas[id].nome} ${D.artigos[falta]}` : D.cartas[id].nome);
   // A brincadeira da memória. Ao repetir o dia, ele não vem.
   const capituloDeHoje = () => (MEMORIA || ESPECIAL || DEV?.forcar.memoria || DEV?.forcar.visita || DEV?.forcar.especial ? null : R.capituloDoDia(jogo.dia, { ...jogo.mapa, sempre: MAPA || DEV?.forcar.mapa, choveu: !!jogo.cartas?.vistos?.includes('chuva') && cartaDeHoje()?.id !== 'chuva', ocupado: jogo.tentativas > 0 || !!R.visitaDoDia(jogo.dia, cartaDeHoje(), jogo.niveis) })); // pode ser em dia de surpresa, menos quando o Diogo já abre o dia
-  const especialDeHoje = () => (MEMORIA || DEV?.forcar.memoria || DEV?.forcar.visita ? null : R.visitaEspecial(jogo.dia, { invento: DEV?.forcar.invento, ultima: jogo.especial?.em, ultimo: jogo.especial?.quem, tem: jogo.album.tem, mapa: jogo.mapa.feitos, sempre: ESPECIAL || DEV?.forcar.especial, ocupado: jogo.tentativas > 0 || !!cartaDeHoje() || !!R.visitaDoDia(jogo.dia, null) }));
+  const especialDeHoje = () => (MEMORIA || DEV?.forcar.memoria || DEV?.forcar.visita ? null : R.visitaEspecial(jogo.dia, { semInvento: noHamburguer() ? 'queijo' : null, invento: DEV?.forcar.invento, ultima: jogo.especial?.em, ultimo: jogo.especial?.quem, tem: jogo.album.tem, mapa: jogo.mapa.feitos, sempre: ESPECIAL || DEV?.forcar.especial, ocupado: jogo.tentativas > 0 || !!cartaDeHoje() || !!R.visitaDoDia(jogo.dia, null) }));
+  // No balcão de hambúrguer, as visitas que a criança já fez não voltam: continuam aparecendo só no de cachorro-quente.
+  const soSeFalta = (v) => (noHamburguer() && !ESPECIAL && !MEMORIA && !DEV?.forcar.especial && !DEV?.forcar.memoria ? R.aindaNaoFez(v, { tem: jogo.album.tem, memoriaEm: jogo.memoriaEm }) : v);
+  const comAulaDaChapa = (visita, estreia) => (estreia ? { quem: D.recados.quem, ...visita, antes: [...(visita?.antes || []), ...D.chapa.aula] } : visita);
   const memoriaDeHoje = () => R.visitaDaMemoria(jogo.dia, { ultima: jogo.memoriaEm, sempre: MEMORIA || DEV?.forcar.memoria, ocupado: jogo.tentativas > 0 || !!cartaDeHoje() || !!R.visitaDoDia(jogo.dia, null) });
   function abrirLoja() {
-    jogo.servico = new R.Servico({ dia: jogo.dia, clientela: clientelaDeHoje(), niveis: niveisDeHoje(), carta: cartaDeHoje(), amizade: temFregueses() ? jogo.amizade : null, gostos: jogo.gostos, convidado: jogo.convidado, feitos: jogo.feitos, missao: missaoDeHoje(), elogio: jogo.musica && (jogo.elogioEm === null || jogo.dia - jogo.elogioEm >= D.elogio.cadaDias), calma: R.calmaNaTentativa(jogo.tentativas), memoria: capituloDeHoje() || especialDeHoje() || memoriaDeHoje(), visita: DEV?.forcar.visita || (DEV?.forcar.especial || DEV?.forcar.memoria || DEV?.forcar.mapa) ? D.historia[DEV.forcar.visita] || null : MEMORIA || ESPECIAL || MAPA || (jogo.tentativas && jogo.dia > 1) ? null : R.visitaDoDia(jogo.dia, cartaDeHoje(), jogo.niveis) }); // ao repetir, o dono não conta a história outra vez
+    const estreia = noHamburguer() && !jogo.aulas.hamburguer; if (estreia) jogo.aulas = { ...jogo.aulas, hamburguer: 1 };
+    jogo.servico = R.abrirServico({ dia: jogo.dia, clientela: clientelaDeHoje(), niveis: niveisDeHoje(), carta: cartaDeHoje(), amizade: temFregueses() ? jogo.amizade : null, gostos: jogo.gostos, convidado: jogo.convidado, feitos: jogo.feitos, doisLanches: jogo.doisLanches, missao: missaoDeHoje(), elogio: jogo.musica && (jogo.elogioEm === null || jogo.dia - jogo.elogioEm >= D.elogio.cadaDias), calma: R.calmaNaTentativa(jogo.tentativas), memoria: soSeFalta(capituloDeHoje()) || soSeFalta(especialDeHoje()) || soSeFalta(memoriaDeHoje()), visita: DEV?.forcar.visita || (DEV?.forcar.especial || DEV?.forcar.memoria || DEV?.forcar.mapa) ? D.historia[DEV.forcar.visita] || null : MEMORIA || ESPECIAL || MAPA || (jogo.tentativas && jogo.dia > 1) ? null : comAulaDaChapa(R.visitaDoDia(jogo.dia, cartaDeHoje(), jogo.niveis), estreia) }); // ao repetir, o dono não conta a história outra vez
     if (DEV) DEV.forcar = {}; // vale só para um dia
     Object.assign(jogo, { cena: 'servico', abriu: jogo.relogio, fiscal: null, fim: null, efeitos: [], faixa: null, depois: null, pausado: false, caderninho: false, faltaTerminar: false });
     [523, 659, 784].forEach((f, i) => bip(f, 0.12, 'triangle', 0.08, i * 0.09));
@@ -2597,6 +2966,7 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
     jogo.comprouEm = { ...jogo.comprouEm, [R.carteiraDe(id)]: jogo.dia };
     contar(`comprou-${id}-${jogo.niveis[id]}`);
     if (id === 'ajudante') jogo.chamaAjudante = true;
+    if (id === 'hamburguer' && jogo.niveis.hamburguer === 1) jogo.balcao = 'hamburguer'; // comprou: amanhã já começa nele
     if (id === 'delivery') jogo.entregaEm = null; // comprou: a motinha sai no fim deste mesmo dia
     salvarPartida(jogo.dia);
     [659, 880, 1175].forEach((f, i) => bip(f, 0.12, 'triangle', 0.08, i * 0.08));
@@ -2644,7 +3014,7 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
     if (jogo.missao?.dia === jogo.dia) jogo.missoesVistas = [...jogo.missoesVistas, jogo.missao.id].slice(-60);
     jogo.estrelas += f.estrelas.total; jogo.perfeitos = f.perfeitos; jogo.melhorSequencia = Math.max(jogo.melhorSequencia, f.perfeitos);
     const antes = jogo.clientela;
-    jogo.clientela = R.novaClientela(antes, f, jogo.servico.carta);
+    jogo.clientela = R.novaClientela(antes, f, jogo.servico.carta, jogo.doisLanches);
     f.tendencia = Math.sign(jogo.clientela - antes); // a clientela anda em frações, então pode mudar sem aparecer no número
     f.amanha = R.clientesDoDia(jogo.clientela, loja);
     Object.assign(jogo, { fechamento: f, caixa: f.caixa });
@@ -2726,7 +3096,7 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
   const subir = (texto, x, y, cor) => jogo.efeitos.push({ texto, x, y, cor, t: 0 });
   function tratarEventos(s) {
     for (const e of s.eventos.splice(0)) {
-      const x = CENTROS[e.lugar];
+      const x = centro(s.clientes.find((c) => c.lugar === e.lugar) || {}, e.lugar);
       if (e.tipo === 'sino') { bip(1568, 0.35, 'sine', 0.09); bip(2093, 0.3, 'sine', 0.05, 0.02); }
       if (e.tipo === 'onibus') { jogo.faixa = { texto: 'O ônibus chegou!', resto: `${e.total} pessoas descendo: se prepare`, cor: C.amareloEsc, t: 0 }; [0, 0.32].forEach((q) => { bip(311, 0.24, 'sawtooth', 0.04, q); bip(392, 0.24, 'sawtooth', 0.04, q); }); }
       if (e.tipo === 'pico') { jogo.faixa = { texto: e.excursao ? 'Lá vêm eles!' : 'Horário de pico!', resto: e.excursao ? `${e.total} clientes com pressa` : `${e.total} clientes chegando juntos`, cor: C.vermelho, t: 0 }; [659, 784, 659, 784].forEach((f, i) => bip(f, 0.12, 'square', 0.05, i * 0.13)); }
@@ -2740,18 +3110,19 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
       if (e.tipo === 'capituloVem') { const M = D.mapaRasgado; jogo.faixa = { texto: M.nome, resto: `Parte ${e.n} de ${M.capitulos.length}`, cor: '#8a5a2b', t: 0 }; [523, 659, 784].forEach((f, i) => bip(f, 0.16, 'triangle', 0.07, i * 0.12)); }
       if (e.tipo === 'capitulo') { const M = D.mapaRasgado; jogo.mapa = { feitos: e.ganhou ? e.n : e.n - 1, volta: jogo.dia + ((e.ganhou && M.capitulos[e.n]?.espera) || 1) }; contar(`mapa-${e.n}-${e.ganhou ? 'acertou' : 'errou'}`); if (e.ganhou) [784, 988, 1175, 1568].forEach((f, i) => bip(f, 0.18, 'triangle', 0.09, 0.2 + i * 0.1)); }
       if (e.tipo === 'bau') [523, 659, 784, 1047, 1319, 1568].forEach((f, i) => bip(f, 0.2, 'triangle', 0.09, i * 0.1));
-      if (e.tipo === 'especial') { jogo.especial = { em: jogo.dia, quem: e.quem }; contar(`especial-${e.quem}-${e.ganhou ? 'acertou' : 'errou'}`); if (e.ganhou) [784, 988, 1175, 1568].forEach((f, i) => bip(f, 0.16, 'triangle', 0.09, 0.2 + i * 0.1)); }
+      if (e.tipo === 'especial') { jogo.especial = { em: jogo.dia, quem: e.quem }; if (e.quem === 'dinossauro') jogo.doisLanches = true; contar(`especial-${e.quem}-${e.ganhou ? 'acertou' : 'errou'}`); if (e.ganhou) [784, 988, 1175, 1568].forEach((f, i) => bip(f, 0.16, 'triangle', 0.09, 0.2 + i * 0.1)); }
       if (e.tipo === 'memoria') { jogo.memoriaEm = jogo.dia; if (e.ganhou) [784, 988, 1175, 1568].forEach((f, i) => bip(f, 0.16, 'triangle', 0.09, 0.2 + i * 0.1)); }
       if (e.tipo === 'reviu') bip(620, 0.08, 'triangle', 0.07);
       if (e.tipo === 'fala') bip(520, 0.05, 'triangle', 0.06);
       if (e.tipo === 'chegou') bip(988, 0.1, 'sine', 0.05);
-      if (e.tipo === 'ingrediente') bip(420 + Math.random() * 80, 0.05);
+      if (['ingrediente', 'fechou', 'virou', 'escolheu'].includes(e.tipo)) { bip(420 + Math.random() * 80, 0.05); if (s.hamburguer) jogo.novaCamada = { id: e.tipo === 'fechou' ? 'pao-cima' : e.id, mesa: e.mesa, t: jogo.relogio }; }
       if (e.tipo === 'prensando') bip(110, 0.5, 'sawtooth', 0.03);
       if (e.tipo === 'lata') { bip(1200, 0.05, 'triangle', 0.09); bip(300, 0.12, 'sawtooth', 0.03, 0.06); }
-      if (e.tipo === 'fritando') bip(90, 0.6, 'sawtooth', 0.03);
+      if (e.tipo === 'fritando' || e.tipo === 'chiou') bip(90, 0.6, 'sawtooth', 0.03);
       if (e.tipo === 'queimou') { bip(196, 0.25, 'sawtooth', 0.05); bip(147, 0.35, 'sawtooth', 0.05, 0.2); }
       if (e.tipo === 'fritou') { bip(1568, 0.12, 'triangle', 0.09); bip(1568, 0.18, 'triangle', 0.09, 0.16); }
-      if (e.tipo === 'prensou') { bip(1318, 0.12, 'triangle', 0.09); bip(1760, 0.18, 'triangle', 0.09, 0.1); }
+      if (e.tipo === 'prensou' || e.tipo === 'dourou') { bip(1318, 0.12, 'triangle', 0.09); bip(1760, 0.18, 'triangle', 0.09, 0.1); }
+      if (e.tipo === 'faltaFechar') jogo.faltouFechar = jogo.relogio;
       if (e.tipo === 'recusado') { bip(140, 0.1); jogo.tremor = 0.25; }
       if (e.tipo === 'lixo') bip(200, 0.15, 'sawtooth');
       if (e.tipo === 'venda') { bip(784, 0.09, 'triangle', 0.09); bip(1175, 0.16, 'triangle', 0.09, 0.08); subir(`+${reais(e.valor)}`, x, 214, C.verdeEsc); if (e.gorjeta) subir(`+${e.gorjeta} gorjeta`, x, 231, '#a8620a'); }
@@ -2765,8 +3136,9 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
   const lancheCompleto = (id) => ({ pao: true, salsicha: true, extras: D.produtos[id].receita });
   const COMPLETO = lancheCompleto('dog');
   // Ícone do lanche, para os desenhos pequenos. `larg` é a largura do hot dog comum; os seis usam a mesma escala e se apoiam em `base`.
-  function iconeDoLanche(id, prensado, cx, base, larg) {
-    const nome = `lanche-${id}${prensado ? '-prensado' : ''}`, f = A.imagem(nome), k = larg / 336;
+  // sabor: burguer, salada ou bacon, só no hambúrguer. Sem dizer, é o mais completo que a loja já faz.
+  function iconeDoLanche(id, prensado, cx, base, larg, sabor = R.saboresDe(jogo.niveis.hamburguer).at(-1)) {
+    const nome = `lanche-${id}${prensado ? '-prensado' : ''}${D.produtos[id].balcao === 'hamburguer' ? `-${sabor}` : ''}`, f = A.imagem(nome), k = larg / 336;
     g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(A.melhor(g, nome, f.width * k), cx - (f.width * k) / 2, base - f.height * k, f.width * k, f.height * k); g.imageSmoothingEnabled = false;
   }
   // Desenho de cada produto do cardápio, com o meio em (cx, cy)
@@ -2819,12 +3191,13 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
     g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(A.melhor(g, nome, l), x + (tam - l) / 2, y + (tam - a) / 2, l, a); g.imageSmoothingEnabled = false;
   }
   // Placa com o desenho e o preço de cada coisa que a loja vende. Preço que subiu com as melhorias ganha uma setinha.
-  function placaDoCardapio(y) {
-    const produtos = R.produtosDe(niveisDeHoje()), linhas = Math.ceil(produtos.length / 2), alto = 48, h = linhas * alto + 10;
+  function placaDoCardapio(y, alto = 48) {
+    // No balcão de hambúrguer, cada tipo tem o seu lugar na placa.
+    const produtos = R.produtosDe(niveisDeHoje()).flatMap((id) => (D.produtos[id].balcao === 'hamburguer' ? R.saboresDe(jogo.niveis.hamburguer).map((sabor) => ({ id, sabor })) : [{ id }])), linhas = Math.ceil(produtos.length / 2), h = linhas * alto + 10;
     A.bloco(g, 28, y, 214, h, '#3f4a45', C.amarelo);
-    produtos.forEach((id, i) => {
-      const x = 36 + (i % 2) * 101, cy = y + 5 + (Math.floor(i / 2) + 0.5) * alto, preco = R.precoDe(id, jogo.niveis) + R.ajusteDaCarta(cartaDeHoje(), id, jogo.niveis), subiu = preco > D.produtos[id].preco;
-      figuraDoProduto(id, x + 22, cy, 44);
+    produtos.forEach(({ id, sabor }, i) => {
+      const x = 36 + (i % 2) * 101, cy = y + 5 + (Math.floor(i / 2) + 0.5) * alto, preco = R.precoDe(id, jogo.niveis) + R.ajusteDaCarta(cartaDeHoje(), id, jogo.niveis) + (sabor ? D.chapa.sabores[sabor].mais : 0), subiu = preco > D.produtos[id].preco + (sabor ? D.chapa.sabores[sabor].mais : 0);
+      if (sabor) iconeDoLanche(id, false, x + 22, cy + 17, 82, sabor); else figuraDoProduto(id, x + 22, cy, Math.min(44, alto - 4));
       txt(`${D.produtos[id].acrescimo ? '+' : ''}${reais(preco)}`, x + 49, cy, 13, subiu ? C.amarelo : C.creme);
       if (subiu) txt('▲', x + 49, cy - 13, 7, C.amarelo);
     });
@@ -2878,11 +3251,12 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
     botao('Hoje fica sem', 55, 358, 160, 32, () => decidirDefeito('ficou sem'), C.amarelo, C.amareloEsc);
     txt(`Dinheiro: ${reais(jogo.caixa)}. Paga no fim do dia.`, 135, 402, 8.5, C.texto, 'center');
   }
+  const lancheDaCasa = () => (noHamburguer() ? 'simples' : 'dog');
   // Desenho da missão, com o meio em (cx, cy)
   function figuraDaMissao(m, cx, cy, tam) {
     const { tipo, alvo } = m, q = tam / 2, risco = () => A.riscar(g, cx - q, cy - q, tam), icone = (id) => A.icone(g, id, cx - q, cy - q, tam);
-    if (tipo === 'sem') { icone(alvo); risco(); } else if (tipo === 'completo' || tipo === 'produto') { if (alvo === 'prensado') iconeDoLanche('dog', true, cx, cy + tam * 0.2, tam); else figuraDoProduto(alvo || 'dog', cx, cy, tam * 1.05); }
-    else if (tipo === 'combo') { figuraDoProduto('dog', cx - tam * 0.14, cy + tam * 0.12, tam * 0.85); m.alvos.forEach((a, i) => figuraDoProduto(a, cx + tam * (m.alvos.length > 1 ? (i ? 0.34 : 0.02) : 0.3), cy - tam * 0.16, tam * 0.6)); }
+    if (tipo === 'sem') { icone(alvo); risco(); } else if (tipo === 'completo' || tipo === 'produto') { if (alvo === 'prensado') iconeDoLanche('dog', true, cx, cy + tam * 0.2, tam); else figuraDoProduto(alvo || lancheDaCasa(), cx, cy, tam * 1.05); }
+    else if (tipo === 'combo') { figuraDoProduto(lancheDaCasa(), cx - tam * 0.14, cy + tam * 0.12, tam * 0.85); m.alvos.forEach((a, i) => figuraDoProduto(a, cx + tam * (m.alvos.length > 1 ? (i ? 0.34 : 0.02) : 0.3), cy - tam * 0.16, tam * 0.6)); }
     else if (tipo === 'sino') { g.save(); g.translate(cx - tam * 0.45, cy - tam * 0.38); g.scale(tam / 27, tam / 27); A.sino(g, 0, 0, false); g.restore(); }
     else if (tipo === 'semLixo') { figuraEm('lixeira-pequena', cx - q, cy - q, tam); risco(); }
     else if (tipo === 'pico') ['bia', 'nestor', 'caio'].forEach((c, i) => { const f = A.imagem(`cliente-${c}-feliz`), a = tam * 0.8, l = (a * f.width) / f.height; g.imageSmoothingEnabled = true; g.drawImage(f, cx - l / 2 + (i === 2 ? 0 : i ? 1 : -1) * tam * 0.36, cy - a / 2 + (i === 2 ? tam * 0.14 : -tam * 0.1), l, a); g.imageSmoothingEnabled = false; });
@@ -2908,10 +3282,26 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
   // No balcão: uma tirinha embaixo da barra de cima, com o desenho e quanto já foi
   function tiraDaMissao(s) {
     const m = s.missao; if (!m || s.visitante || jogo.faixa) return;
+    if (s.clientes.some((c) => c.fase === 'esperando' && c.itens[0].prensado && (s.escondido(c) || ehDeDecorar(s, c)))) return; // o botão "Esqueci!" fica mais alto e precisa do espaço
     const cor = m.cumprida ? '#dff3d6' : m.falhou ? '#e4dedb' : '#efe2ff', borda = m.cumprida ? C.verdeEsc : m.falhou ? '#a59f9c' : '#7a4bb5', conta = m.cumprida ? 'Feita!' : m.falhou ? 'Amanhã tem outra' : m.fim || m.meta === 1 ? '' : `${m.feito}/${m.meta}`;
     A.bloco(g, 49, 23, 172, 16, cor, borda); if (m.falhou) g.globalAlpha = 0.45; figuraDaMissao(m, 61, 31, 12.5); g.globalAlpha = 1;
     if (m.falhou) { txt(conta, 140, 31.5, 9, '#8d8782', 'center'); return; }
     txt(m.curto, 74, 31.5, cabe(m.curto, conta ? 98 : 138, 9.5), C.texto); if (conta) txt(conta, 215, 31.5, 10.5, m.cumprida ? C.verdeEsc : '#7a4bb5', 'right');
+  }
+  // O próximo pedaço do mapa já pode vir hoje, mas só no hot dog. Antes do primeiro, não conta: é surpresa.
+  const mapaEspera = () => jogo.mapa.feitos > 0 && !!capituloDeHoje();
+  // Dois botões, um para cada balcão. O de hoje fica verde.
+  function escolhaDoBalcao(y) {
+    const preso = soCachorroHoje();
+    [['dog', 'Hot dog'], ['hamburguer', 'Hambúrguer']].forEach(([id, nome], i) => {
+      const x = 28 + i * 109, aqui = (id === 'hamburguer') === noHamburguer(), trancado = id === 'hamburguer' && preso;
+      A.bloco(g, x, y, 105, 35, aqui ? C.verde : trancado ? '#d5d0cc' : C.creme, aqui ? C.verdeEsc : C.amareloEsc);
+      if (trancado) g.globalAlpha = 0.45;
+      iconeDoLanche(id === 'dog' ? 'dog' : 'simples', false, x + 20, y + (id === 'dog' ? 28 : 32), id === 'dog' ? 31 : 62); g.globalAlpha = 1;
+      if (id === 'dog' && !aqui && mapaEspera()) { const p = Math.round(Math.max(0, Math.sin(jogo.relogio * 5)) * 2); A.bloco(g, x + 84, y - 7 - p, 22, 20, C.vermelho); figuraEm('mapa', x + 86, y - 6 - p, 18); } // a história espera neste balcão
+      txt(nome, x + 38, y + 17.5, cabe(nome, 62, 10.5), aqui ? C.branco : trancado ? '#8d8782' : C.texto);
+      area(x, y, 105, 35, () => (trancado ? bip(180, 0.12, 'triangle', 0.06) : trocarBalcao(id)));
+    });
   }
   function telaManha() {
     const conserto = consertoDeHoje(), salario = R.salarioDoAjudante(jogo.niveis);
@@ -2919,7 +3309,8 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
     txt(`Dia ${jogo.dia}`, 135, 57, 20, C.vermelhoEsc, 'center');
     const carta = cartaDeHoje();
     if (carta) { A.bloco(g, 28, 72, 214, 27, C.amarelo, C.amareloEsc); figuraDaCarta(carta, 46, 85.5, 21); const nome = nomeDaCarta(carta, true); txt(nome, 148, 85.5, linhasDe(nome, 178, 11.5).length > 1 ? 9 : 11.5, C.texto, 'center'); }
-    const missao = missaoDeHoje(), y = placaDoCardapio(carta ? 103 : 76), meio = (y + (missao ? 338 : salario ? 371 : 398)) / 2;
+    if (temHamburguer()) escolhaDoBalcao(carta ? 102 : 74);
+    const missao = missaoDeHoje(), y = temHamburguer() ? placaDoCardapio(carta ? 141 : 113, carta ? 37 : 41) : placaDoCardapio(carta ? 103 : 76), meio = (y + (missao ? 338 : salario ? 371 : 398)) / 2 + (temHamburguer() && !conserto ? 12 : 0);
     txt(`${R.clientesDoDia(clientelaDeHoje(), jogo.niveis.loja, carta)} clientes hoje`, 135, meio - 24, 14, C.texto, 'center');
     txt(`Dinheiro: ${reais(jogo.caixa)}`, 135, meio, 14, C.verdeEsc, 'center');
     if (conserto) txt(`Conserto: ${reais(conserto)}`, 135, meio + 24, 14, C.vermelhoEsc, 'center');
@@ -2942,7 +3333,7 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
     const custo = R.proximoCusto(jogo.niveis, id), falta = R.faltaPara(jogo.niveis, id), emEstrelas = R.carteiraDe(id) === 'estrelas', tem = emEstrelas ? jogo.estrelas : jogo.caixa, cx = x + w / 2, cy = y + h / 2;
     const preco = (yy, tam, cor) => { if (emEstrelas) { A.estrela(g, cx - 10, yy, tam + 5, tem >= custo); txt(`${custo}`, cx + 2, yy + 0.5, tam, cor); } else txt(reais(custo), cx, yy, tam, cor, 'center'); };
     if (custo === null) { A.bloco(g, x, y, w, h, '#d9f2cf', C.verdeEsc); A.visto(g, cx - 5.5, cy - 5.5); }
-    else if (falta) { A.bloco(g, x, y, w, h, C.inox, '#8d8a90'); txt(falta === 'delivery' ? 'Precisa do' : 'Precisa da', cx, cy - 6, 7.5, '#6d6a72', 'center'); txt(D.melhorias[falta].nome.toLowerCase(), cx, cy + 6, 7.5, '#6d6a72', 'center'); }
+    else if (falta) { A.bloco(g, x, y, w, h, C.inox, '#8d8a90'); const nome = falta === 'cardapio' ? 'cardápio todo' : D.melhorias[falta].nome.toLowerCase(); txt(['delivery', 'cardapio'].includes(falta) ? 'Precisa do' : 'Precisa da', cx, cy - 6, 7.5, '#6d6a72', 'center'); txt(nome, cx, cy + 6, cabe(nome, w - 6, 7.5), '#6d6a72', 'center'); }
     else if (tem < custo) { A.bloco(g, x, y, w, h, C.inox, '#8d8a90'); preco(cy - 6, 11, '#6d6a72'); const falta = `faltam ${emEstrelas ? custo - tem : reais(custo - tem)}`; txt(falta, cx, cy + 9, cabe(falta, w - 6, 7), '#6d6a72', 'center'); }
     else if (jaComprouHoje(id)) { A.bloco(g, x, y, w, h, C.inox, '#8d8a90'); preco(cy - 6, 11, '#6d6a72'); txt('amanhã', cx, cy + 8.5, 9, C.verdeEsc, 'center'); }
     else { botao('', x, y, w, h, () => comprar(id)); preco(cy - 1, 11.5, C.branco); }
@@ -3062,6 +3453,7 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
       geladeira: [['Vende bebida'], figura('geladeira-fechada', 46)],
       fritura: [['Vende fritas'], figura('fritadeira-pronta', 46)],
       cardapio: [[D.produtos[novoLanche].nome], (x, y) => figuraDoProduto(novoLanche, x + 23, y + 18, 46)],
+      hamburguer: [[['Um balcão novo!', 'Escolha de manhã'], ['Faz dois por vez', 'Na chapa e no pão'], ['Burguer salada', 'Alface e tomate'], ['Burguer bacon', 'Vende mais caro']][depois('hamburguer') - 1], (x, y) => (depois('hamburguer') <= 2 ? figuraEm('chapa', x, y, 46) : iconeDoLanche('simples', false, x + 23, y + 42, 104, R.saboresDe(depois('hamburguer')).at(-1)))],
       motoboy: [['Leva a entrega', 'por você'], figura('motoboy', 46)],
       ajudante: [[['Põe pão e salsicha', 'Tira as fritas', 'Entrega o prensado'][depois('ajudante') - 1]], figura('ajudante', 38)],
       embalagem: [[`Gorjetas: ${Math.round(100 * (D.chanceDeGorjeta + depois('embalagem') * D.gorjetaPorEmbalagem))}%`, 'Clientes esperam mais'], (x, y) => A.hotdog(g, x, y + 10, COMPLETO, 46, { embalagem: depois('embalagem') })],
@@ -3114,10 +3506,10 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
   function dicaDoTutorial(s) {
     const c = s.clientes.filter((x) => x.fase === 'esperando').sort((a, b) => a.paciencia - b.paciencia)[0];
     if (!c || R.aMais(c.visita)) return null; // na brincadeira da memória e nos clientes especiais, a dica entregaria a resposta
-    const novidade = s.pendentes(c).flatMap(R.partesDoItem).some((p) => p !== 'dog' && (jogo.feitos[p] || 0) + s.r.entregues[p] < 2);
+    const novidade = s.pendentes(c).flatMap(R.partesDoItem).some((p) => p !== 'dog' && (jogo.feitos[p] || 0) + s.r.entregues[p] < (D.produtos[p].balcao === 'hamburguer' ? 6 : 2)); // o hambúrguer tem mais passos: ajuda por mais tempo
     if (!novidade && !(jogo.dia === 1 && s.r.certos < 2)) return null;
     const toque = s.proximoToque(c);
-    if (s.niveis.ajudante && (toque === 'pao' || toque === 'salsicha')) return null; // é serviço do ajudante
+    if (s.niveis.ajudante && (toque === 'pao' || toque === 'salsicha' || (/^chapa/.test(toque) && !s.chapa[+toque.slice(5)]))) return null; // é serviço do ajudante
     return toque === 'cliente' ? `cliente${c.lugar}` : toque;
   }
   function destaque(x, y, w, h) {
@@ -3145,7 +3537,7 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
   // Passageiro do ônibus: sai da fila e vem de frente até o balcão. Servido, vai embora pelo lado, como os outros clientes.
   function sairDaFila(c) {
     const { turistas } = jogo.servico, fora = A.lugarNaFila({ salao: R.temPeca(jogo.niveis, 'salao'), mesas: R.temPeca(jogo.niveis, 'mesas') }, c.turista, turistas[c.turista], turistas);
-    andarAteOBalcao(c.quem, CENTROS[c.lugar], fora, Math.min(1, c.t / R.tempoDeAndar(c)), A.passo(c.t));
+    andarAteOBalcao(c.quem, centro(c), fora, Math.min(1, c.t / R.tempoDeAndar(c)), A.passo(c.t));
   }
   // ---------- O Mapa Rasgado ----------
   // O corte dos pedaços, em partes da largura e da altura do desenho. ORDEM: em que ordem eles aparecem. O do X é o primeiro, e o da lanchonete, o último.
@@ -3167,7 +3559,7 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
   const lugarDoPar = (c) => (c.lugar === 2 ? 0 : 2); // onde fica quem veio junto
   const lugarDe = (c, quem) => (quem === c.quem ? c.lugar : quem === c.visita.par ? lugarDoPar(c) : 3 - c.lugar - lugarDoPar(c)); // o terceiro fica no lugar que sobra
   function desenharCapitulo(c) {
-    const { par, noFim, pedacos, tinha } = c.visita, cx = CENTROS[c.lugar];
+    const { par, noFim, pedacos, tinha } = c.visita, cx = centro(c);
     if (noFim && c.vozes?.includes(noFim) && c.vez >= c.vozes.indexOf(noFim)) { // entra andando na hora de falar
       const anda = { ...c, fase: 'entrando' }, chegando = c.fase === 'conversa' && vozDe(c) === noFim && c.t < R.tempoDeAndar(anda);
       desenharPessoa(chegando ? anda : c, noFim, lugarDe(c, noFim));
@@ -3203,7 +3595,7 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
     g.imageSmoothingEnabled = false;
   }
   function desenharEspecial(c) {
-    const { quem, vem } = c.visita, andando = c.fase === 'entrando' || c.fase === 'saindo', p = Math.min(1, c.t / R.tempoDeAndar(c)), cx = CENTROS[c.lugar];
+    const { quem, vem } = c.visita, andando = c.fase === 'entrando' || c.fase === 'saindo', p = Math.min(1, c.t / R.tempoDeAndar(c)), cx = centro(c);
     if (vem && andando) {
       // Longe, do tamanho de quem está na calçada; no balcão, com a cabeça no mesmo lugar e tamanho do desenho de perto. O balcão esconde as pernas.
       const entra = c.fase === 'entrando', salao = R.temPeca(jogo.niveis, 'salao'), raio = vem === 'nave' ? 0.26 : 0, tempo = entra ? p : 1 - p;
@@ -3283,7 +3675,7 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
   // quem e lugar: para desenhar também quem veio junto. Só abre a boca quem está falando.
   const vozDe = (c) => c.vozes?.[c.vez] || c.quem;
   function desenharPessoa(c, quem = c.quem, lugar = c.lugar) {
-    const cx = CENTROS[lugar], fala = vozDe(c) === quem, andando = c.fase === 'entrando' || c.fase === 'saindo';
+    const cx = centro(c, lugar), fala = vozDe(c) === quem, andando = c.fase === 'entrando' || c.fase === 'saindo';
     const fora = lugar === 0 || (lugar === 1 && c.fase === 'entrando') ? -48 : L + 48;
     const p = Math.min(1, c.t / R.tempoDeAndar(c));
     const x = c.fase === 'entrando' ? fora + (cx - fora) * p : c.fase === 'saindo' ? cx + (fora - cx) * p : cx;
@@ -3329,7 +3721,7 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
     if (!c || !['conversa', 'esperando'].includes(c.fase)) return;
     const conversa = c.fase === 'conversa', passo = dica?.startsWith('cliente') ? 'cliente' : dica, dito = conversa ? c.falas[c.vez] : c.visita.passos?.[passo];
     if (!dito) return;
-    const voz = vozDe(c), cx = CENTROS[lugarDe(c, voz)], [x, y, w, h, tam] = conversa ? [6, 56, 258, 66, 11.5] : [92, 56, 172, 66, 10];
+    const voz = vozDe(c), cx = centro(c, lugarDe(c, voz)), [x, y, w, h, tam] = conversa ? [6, 56, 258, 66, 11.5] : [92, 56, 172, 66, 10];
     A.bloco(g, x, y, w, h, C.branco);
     if (conversa) { A.ret(g, cx - 4, y + h - 1, 8, 7, C.contorno); A.ret(g, cx - 3, y + h - 2, 6, 6, C.branco); }
     else { const bico = Math.max(x + 8, cx - 4); A.ret(g, bico, y + h - 1, 8, 7, C.contorno); A.ret(g, bico + 1, y + h - 2, 6, 6, C.branco); }
@@ -3369,7 +3761,7 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
     if (jogo.recordeDias > 1) botao('Pular', 204, 4, 60, 24, () => seguir(passos.length), C.amarelo, C.amareloEsc);
   }
   // Quem pede sempre o mesmo lanche. Nas primeiras visitas ele ainda conta o pedido, e é a hora de decorar.
-  const ehDeDecorar = (s, c) => !!s.amizade && c.fase === 'esperando' && !!D.jeitos[D.fregueses[c.quem]?.jeito]?.lembrar && c.itens.some((i) => i.sem && !i.deSempre && !i.ok);
+  const ehDeDecorar = (s, c) => !s.hamburguer && !!s.amizade && c.fase === 'esperando' && !!D.jeitos[D.fregueses[c.quem]?.jeito]?.lembrar && c.itens.some((i) => i.sem && !i.deSempre && !i.ok);
   // Na primeira vez que alguém diz "o de sempre", o dono explica, e o relógio do dia para enquanto ele fala.
   function aulaDoServico() {
     const s = jogo.servico;
@@ -3379,7 +3771,7 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
     const c = s.clientes.find((k) => k.fase === 'esperando' && s.escondido(k));
     if (!c) return null;
     if ((jogo.aulas.sempre || 0) >= (temCaderninho(s) ? 1 : D.aulas.sempre.passos.length)) return !jogo.aulas.caderninho && temCaderninho(s) ? ['caderninho', {}] : null;
-    const x = Math.max(3, Math.min(L - 85, CENTROS[c.lugar] - 41));
+    const x = Math.max(3, Math.min(L - 85, centro(c) - 41));
     return ['sempre', { nome: D.fregueses[c.quem].nome, pedacos: [[x - 1, 24, 84, 211], [x + 2, c.itens.find((i) => i.sem).prensado ? 23 : 37, 78, 23]] }];
   }
   // No fim do dia em que alguém passa a pedir "o de sempre", o dono mostra onde ver o lanche. Quem convidou volta no dia seguinte.
@@ -3406,7 +3798,7 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
   }
   // Brincadeira da memória, com o pedido escondido: só um "?" e o botão de ver de novo, que perde a gorjeta.
   function balaoEscondido(c) {
-    const cx = CENTROS[c.lugar], x = Math.max(3, Math.min(L - 85, cx - 41));
+    const cx = centro(c), x = Math.max(3, Math.min(L - 85, cx - 41));
     A.bloco(g, x + 1, 46, 80, 15, ROXO); txt('VOCÊ LEMBRA?', x + 41, 53.5, 9, C.branco, 'center');
     A.bloco(g, x, 60, 82, 52, C.branco); plaquinha(c.quem, x + 41, 111);
     txt('?', x + 41, 86, 34, ROXO, 'center');
@@ -3415,52 +3807,72 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
   }
   // Três lanches de uma vez: o balão é mais largo, e cada um ganha um visto quando sai.
   function balaoDeTres(c) {
-    const w = 138, x = Math.max(3, Math.min(L - w - 3, CENTROS[c.lugar] - w / 2)), topo = 56, faltam = c.itens.filter((i) => !i.ok).length;
+    const w = 138, x = Math.max(3, Math.min(L - w - 3, centro(c) - w / 2)), topo = 56, faltam = c.itens.filter((i) => !i.ok).length;
     A.bloco(g, x + 1, topo - 14, w - 2, 15, C.amarelo); txt(faltam === 1 ? 'FALTA 1 LANCHE' : `FALTAM ${faltam} LANCHES`, x + w / 2, topo - 6.5, 9, C.texto, 'center');
-    A.bloco(g, x, topo, w, 55, C.branco); plaquinha(c.quem, CENTROS[c.lugar], 110);
+    A.bloco(g, x, topo, w, 55, C.branco); plaquinha(c.quem, centro(c), 110);
     c.itens.forEach((i, k) => {
       const cx = x + 24.5 + k * 44.5, { curto, breve } = D.produtos[i.tipo];
-      iconeDoLanche(i.tipo, false, cx, topo + 24, 41); txt(breve || curto, cx, topo + 31, 8, C.texto, 'center');
+      iconeDoLanche(i.tipo, false, cx, topo + (i.sabor ? 26 : 24), i.sabor ? 46 : 41, i.sabor); txt(i.sabor ? D.chapa.sabores[i.sabor].nome : breve || curto, cx, topo + 31, 8, C.texto, 'center');
       if (i.ok) { g.globalAlpha = 0.72; A.ret(g, cx - 21.5, topo + 3, 43, 33, C.branco); g.globalAlpha = 1; A.visto(g, cx - 5.5, topo + 12); }
     });
     A.ret(g, x + 6, topo + 37, w - 12, 1, C.creme2); txt('TODOS COMPLETOS', x + w / 2, topo + 46, 9.5, C.verdeEsc, 'center');
-    area(CENTROS[c.lugar] - 47, topo - 2, 94, FIM_DO_CLIENTE - topo + 2, () => jogo.servico.entregar(c.lugar));
+    area(centro(c) - 47, topo - 2, 94, FIM_DO_CLIENTE - topo + 2, () => jogo.servico.entregar(c.lugar));
   }
   // Duas pessoas juntas: cada uma com o seu balão e o seu lanche. O toque em uma delas entrega o lanche dela.
   function baloesDaDupla(c) {
     [c.quem, c.visita.par].forEach((quem, k) => { const lugar = k ? lugarDoPar(c) : c.lugar; balao({ ...c, quem, lugar, itens: [c.itens[k]] }, null, () => jogo.servico.entregar(c.lugar, c.itens[k])); });
   }
+  // Dois lanches: um ao lado do outro, cada um com o nome em cima e o que tirar embaixo. A bebida, se tiver, fica no meio.
+  function balaoDeDois(c) {
+    const w = 126, cx = centro(c), x = c.lugar === 1 ? cx - w / 2 : c.lugar ? Math.max(cx - w / 2, 137) : Math.min(cx - w / 2, 133 - w), topo = 60, lanches = c.itens.filter((i) => i.sem), bebida = c.itens.find((i) => !i.sem);
+    A.bloco(g, x, topo, w, 52, C.branco); plaquinha(c.quem, cx, 111);
+    lanches.forEach((i, k) => {
+      const e = x + 2 + k * 62, meio = e + 30, { curto } = D.produtos[i.tipo], nome = curto.toUpperCase(), n = i.sem.length;
+      A.bloco(g, x + 1 + k * 62, topo - 14, 62, 15, C.amarelo); txt(nome, meio, topo - 6.5, cabe(nome, 56, 9), C.texto, 'center');
+      iconeDoLanche(i.tipo, false, meio + (bebida ? (k ? 4 : -4) : 0), topo + 23, 41);
+      if (n) semIsto(i.sem, meio - (24 + n * 16) / 2, topo + 34.5, 16); else txt('COMPLETO', meio, topo + 34.5, cabe('COMPLETO', 56, 10.5), C.verdeEsc, 'center');
+      if (i.ok) { g.globalAlpha = 0.75; A.ret(g, e, topo + 2, 60, 39, C.branco); g.globalAlpha = 1; A.visto(g, meio - 5.5, topo + 14); }
+    });
+    A.ret(g, x + 62.5, topo + 24, 1, 17, C.creme2);
+    if (bebida) { A.item(g, 'bebida', x + 57, topo + 4, 17); if (bebida.ok) { g.globalAlpha = 0.7; A.ret(g, x + 55, topo + 3, 16, 19, C.branco); g.globalAlpha = 1; A.visto(g, x + 57.5, topo + 7); } }
+    const f = Math.max(0, c.paciencia / c.pacienciaMax), pressa = !!jogo.servico.amizade && D.fregueses[c.quem]?.jeito === 'pressa', bx = pressa ? 15 : 0;
+    if (pressa) A.raio(g, x + 5, 99, 1.4);
+    A.ret(g, x + 6 + bx, 102, w - 12 - bx, 5, C.contorno); A.ret(g, x + 7 + bx, 103, (w - 14 - bx) * f, 3, f > 0.6 ? C.verde : f > 0.35 ? C.amarelo : C.vermelho);
+    area(x, topo - 14, w, 66, () => jogo.servico.entregar(c.lugar)); area(cx - 42, 112, 84, FIM_DO_CLIENTE - 112, () => jogo.servico.entregar(c.lugar));
+  }
   function balao(c, dica, entregar = () => jogo.servico.entregar(c.lugar)) {
     if (c.fase === 'esperando' && c.visita?.par && c.itens.length > 1) { baloesDaDupla(c); return; }
     if (c.fase === 'esperando' && c.visita?.pede === 'tres') { balaoDeTres(c); return; }
+    if (c.fase === 'esperando' && c.dois) { balaoDeDois(c); return; }
     if (jogo.servico.memoriaEscondida(c)) { balaoEscondido(c); return; }
     const foto = jogo.servico.fotoDaMemoria(c); // segundos que faltam para o pedido sumir
     const aoLado = c.visita && !R.aMais(c.visita) && c.lugar === 1 && c.fase === 'esperando'; // na aula, o pedido fica do lado, e a fala ocupa o resto
-    const cx = CENTROS[c.lugar], x = aoLado ? 3 : Math.max(3, Math.min(L - 85, cx - 41));
+    const cx = centro(c), x = aoLado ? 3 : Math.max(3, Math.min(L - 85, cx - 41));
     if (c.fase === 'esperando') {
       // Em cima, o que ele quer: o desenho do lanche, a bebida e as fritas. Embaixo, se o lanche vai completo ou sem alguma coisa.
       // A etiqueta em cima diz o nome do lanche. O que já foi entregue ganha um visto.
-      const lanche = c.itens.find((i) => i.sem), extras = c.itens.filter((i) => !i.sem), n = lanche.sem.length, alto = 52, topo = 112 - alto; // o balão deixa 12 embaixo para o nome
+      const lanche = c.itens.find((i) => i.sem), extras = c.itens.filter((i) => !i.sem), n = lanche.sem.length, maior = lanche.sabor ? 7 : 0, alto = 52 + maior, topo = 112 - alto; // o balão deixa 12 embaixo para o nome
       // Quem pede sempre igual tem o botão "Esqueci!" ou "Decore!" nesse lugar: aí o Tradicional fica sem etiqueta.
       const { curto, breve } = D.produtos[lanche.tipo], outroAviso = c.magoa > 0 || jogo.servico.escondido(c) || ehDeDecorar(jogo.servico, c);
-      const nome = foto ? `MEMORIZE! ${Math.ceil(foto)}` : [lanche.tipo === 'dog' && outroAviso ? '' : (lanche.prensado && breve) || curto, lanche.prensado ? 'prensado' : ''].filter(Boolean).join(' ').toUpperCase();
-      if (nome) { A.bloco(g, x + 1, topo - 14, 80, 15, foto ? ROXO : lanche.prensado ? C.vermelho : C.amarelo); txt(nome, x + 41, topo - 6.5, cabe(nome, 74, 9), foto || lanche.prensado ? C.branco : C.texto, 'center'); }
+      const nome = foto ? `MEMORIZE! ${Math.ceil(foto)}` : lanche.sabor && D.produtos.duplo.desligado ? D.chapa.sabores[lanche.sabor].nome.toUpperCase() : [lanche.tipo === 'dog' && outroAviso ? '' : (lanche.prensado && breve) || curto, lanche.prensado ? 'prensado' : lanche.sabor && lanche.sabor !== 'burguer' ? lanche.sabor : ''].filter(Boolean).join(' ').toUpperCase();
+      if (nome) { A.bloco(g, x + 1, topo - 14, 80, 15, foto ? ROXO : lanche.prensado || lanche.tipo === 'duplo' ? C.vermelho : C.amarelo); txt(nome, x + 41, topo - 6.5, cabe(nome, 74, 9), foto || lanche.prensado || lanche.tipo === 'duplo' ? C.branco : C.texto, 'center'); }
       A.bloco(g, x, topo, 82, alto, C.branco);
       if (!aoLado) plaquinha(c.quem, x + 41, 111); // na aula, o nome já está na fala
       const y = topo + 3, larg = 41, cheio = larg + extras.length * 16;
       const entregue = (vx, vy, w, h) => { g.globalAlpha = 0.7; A.ret(g, vx, vy, w, h, C.branco); g.globalAlpha = 1; A.visto(g, vx + w / 2 - 5.5, vy + h / 2 - 5.5); };
       const inicio = x + 41 - cheio / 2;
-      iconeDoLanche(lanche.tipo, lanche.prensado, inicio + larg / 2, y + 20, larg);
-      extras.forEach((i, k) => { const ix = inicio + larg + 2 + k * 16; A.item(g, i.tipo, ix + (i.tipo === 'fritas' ? 0 : 2), y + 1, 17); if (i.ok) entregue(ix - 1, y, 16, 19); });
-      A.ret(g, x + 6, y + 21, 70, 1, C.creme2);
+      if (maior) iconeDoLanche(lanche.tipo, false, inicio + larg / 2, y + 27, 53, lanche.sabor); // maior, para dar para ver cada camada
+      else iconeDoLanche(lanche.tipo, lanche.prensado, inicio + larg / 2, y + 20, larg);
+      extras.forEach((i, k) => { const ix = inicio + larg + 2 + k * 16; A.item(g, i.tipo, ix + (i.tipo === 'fritas' ? 0 : 2), y + 1 + maior / 2, 17); if (i.ok) entregue(ix - 1, y + maior / 2, 16, 19); });
+      A.ret(g, x + 6, y + 21 + maior, 70, 1, C.creme2);
       if (jogo.servico.escondido(c)) txt('O DE SEMPRE', x + 41, y + 31.5, 9.5, '#7a3d8f', 'center');
-      else if (c.visita?.invento) semIsto([c.visita.invento], x + 41 - (24 + 17.5) / 2, y + 31.5, 17.5); // não existe: o lanche vai completo
-      else if (!n) txt('COMPLETO', x + 41, y + 31.5, 10.5, C.verdeEsc, 'center');
+      else if (c.visita?.invento) semIsto([c.visita.invento], x + 41 - (24 + 17.5) / 2, y + 31.5 + maior, 17.5); // não existe: o lanche vai completo
+      else if (!n) txt('COMPLETO', x + 41, y + 31.5 + maior, 10.5, C.verdeEsc, 'center');
       else {
         const tam = n > 2 ? 16 : 17.5;
-        semIsto(lanche.sem, x + 41 - (24 + n * tam) / 2, y + 31.5, tam);
+        semIsto(lanche.sabor ? lanche.sem.map((id) => (id === 'bacon' ? 'bacon-tiras' : id)) : lanche.sem, x + 41 - (24 + n * tam) / 2, y + 31.5 + maior, tam);
       }
-      if (lanche.ok) { entregue(inicio, y, larg, 20); entregue(x + 3, y + 22.5, 76, 17.5); }
+      if (lanche.ok) { entregue(inicio, y, larg, 20 + maior); entregue(x + 3, y + 22.5 + maior, 76, 17.5); }
       const f = foto ? foto / D.memoria.segundos : Math.max(0, c.paciencia / c.pacienciaMax); // na brincadeira, a barra é o tempo de olhar
       const pressa = !!jogo.servico.amizade && D.fregueses[c.quem]?.jeito === 'pressa', bx = pressa ? 15 : 0; // o raio avisa quem vai embora logo
       if (pressa) A.raio(g, x + 5, 99, 1.4);
@@ -3478,40 +3890,88 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
       A.bloco(g, bx, by, w, h, C.branco); A.ret(g, cx - 4, by + h - 1, 8, 6, C.contorno); A.ret(g, cx - 3, by + h - 2, 6, 5, C.branco);
       txt('♪', bx + 12, by + h / 2, 17, C.vermelho, 'center'); linhas.forEach((l, i) => txt(l, bx + 22, by + h / 2 + (i - (linhas.length - 1) / 2) * 13, 9.5, C.texto));
     } else if (c.fala && c.fase === 'reagindo') {
-      A.bloco(g, x, 96, 82, 22, c.humor === 'feliz' ? '#d9f2cf' : '#ffd9cf'); txt(c.fala, x + 41, 107, 8.5, C.texto, 'center');
+      A.bloco(g, x, 96, 82, 22, c.humor === 'feliz' ? '#d9f2cf' : '#ffd9cf'); txt(c.fala, x + 41, 107, cabe(c.fala, 76, 8.5), C.texto, 'center');
     }
   }
 
   const DOG_DE_OURO = [35, 227, 34]; // x, y e lado, em cima do balcão, entre a lixeira e as latas prontas
-  const ROTULOS = { pao: 'Pão', salsicha: 'Salsicha', ...Object.fromEntries([...D.complementos, ...D.especiais].map((c) => [c.id, c.nome])) };
+  const ROTULOS = { pao: 'Pão', salsicha: 'Salsicha', cheddar: 'Cheddar', alface: 'Alface', tomate: 'Tomate', ...Object.fromEntries([...D.complementos, ...D.especiais].map((c) => [c.id, c.nome])) };
   // Os nomes na bancada só aparecem enquanto se aprende. Depois a comida fala por si e a tela fica limpa.
   const comNomes = () => jogo.dia <= 2;
+  // Os primeiros hambúrgueres também têm os nomes e os avisos.
+  const aprendendoHamburguer = () => !!jogo.servico?.hamburguer && ['simples', 'duplo'].reduce((n, p) => n + (jogo.feitos[p] || 0) + jogo.servico.r.entregues[p], 0) < 10;
   function cuba(peca, dica, usado) {
     const { id, caixa: [x, y, w, h] } = peca, rotulo = ROTULOS[id];
     if (usado) g.globalAlpha = 0.45;
     A.cuba(g, peca);
     g.globalAlpha = 1;
-    if (comNomes()) txt(rotulo, x + w / 2, y + h - (h > 60 ? 11 : 9.5), w > 60 ? 8.5 : h > 60 ? 7.5 : 6.4, C.texto, 'center');
+    if (comNomes() || aprendendoHamburguer()) txt(rotulo, x + w / 2, y + h - (h > 60 ? 11 : 9.5), w > 60 ? 8.5 : h > 60 ? 7.5 : 6.4, C.texto, 'center');
     if (dica === id) destaque(x + 1, y + 1, w - 2, h - 2);
     area(x, y - 1, w, h + 6, () => jogo.servico.adicionar(id));
   }
 
+  // ---------- Balcão de hambúrguer ----------
+  // O meio de cada lanche na bandeja e de cada carne na chapa. Antes da melhoria, só um, no centro.
+  const mesaDe = (s) => (s.vagas > 1 ? [36, 101] : [68.5]), carnesNaChapa = (s) => (s.vagas > 1 ? [[177, 403], [232, 403]] : [[204.5, 403]]);
+  const CHAPA = { x: 139, y: 355, w: 130, h: 116 };
+  function bancadaDeHamburguer(s, dica, treme) {
+    const m = s.montagem, tem = s.mesa.some((x) => x.pao), dois = s.aberto(0) && s.aberto(1);
+    A.peca(g, 'bandeja-curta');
+    const novo = jogo.novaCamada, f = novo ? 1 - (jogo.relogio - novo.t) / 0.16 : 0, faltou = jogo.relogio - (jogo.faltouFechar ?? -9) < 1.6;
+    // Dois lanches lado a lado. Com os dois abertos, a setinha mostra em qual caem os ingredientes, e o outro fica mais claro.
+    s.mesa.forEach((x, j) => {
+      if (!x.pao) return;
+      const cx = mesaDe(s)[j] + treme;
+      if (dois && j !== s.ativo) g.globalAlpha = 0.6;
+      A.hamburguer(g, cx, 331, x, 58, f > 0 && novo.mesa === j ? { id: novo.id, f } : null); g.globalAlpha = 1;
+      if (dois && j === s.ativo) { const y = 272 + Math.round(Math.sin(jogo.relogio * 6) * 1.5); g.fillStyle = C.contorno; g.beginPath(); g.moveTo(cx - 9, y - 1); g.lineTo(cx + 9, y - 1); g.lineTo(cx, y + 10); g.fill(); g.fillStyle = C.amarelo; g.beginPath(); g.moveTo(cx - 6, y + 0.5); g.lineTo(cx + 6, y + 0.5); g.lineTo(cx, y + 7.5); g.fill(); }
+      if (s.aberto(j) && s.pronto(j)) { A.bloco(g, cx - 20, 326, 40, 14, Math.floor(jogo.relogio * 3) % 2 ? C.verde : C.verdeEsc); txt('Fechar', cx, 332.5, 8, C.branco, 'center'); }
+      if (faltou && s.aberto(j) && (j === s.ativo || !dois)) destaque(cx - 31, 282, 62, 58);
+      if (dica === `lanche${j}`) destaque(cx - 31, 272, 62, 68);
+    });
+    if (faltou && tem) { A.bloco(g, 24, 257, 90, 17, C.vermelho); txt('Feche o pão!', 69, 265, 10, C.branco, 'center'); }
+    if (tem) { /* os lanches já estão desenhados */ }
+    else if (s.niveis.ajudante) { figuraEm('ajudante', 14, 279, 48); txt(s.lanchesPedidos.length || s.clientes.some((c) => c.fase === 'esperando' && c.visita?.memoria) ? 'Carne na chapa!' : 'Tudo pronto!', 94, 303, cabe('Carne na chapa!', 66, 8.5), C.vermelhoEsc, 'center'); }
+    else if (aprendendoHamburguer() && !s.visitante) txt('Comece pela carne', 68.5, 303, 9, C.vermelhoEsc, 'center');
+    // A chapa
+    const { x, y, w, h } = CHAPA, carnes = carnesNaChapa(s), so = s.vagas < 2;
+    g.imageSmoothingEnabled = true; g.drawImage(A.imagem('chapa'), x, y, w, h); g.imageSmoothingEnabled = false;
+    carnes.forEach(([cx, cy], i) => {
+      const k = s.chapa[i], estado = s.estadoDaCarne(k);
+      if (!k) {
+        g.strokeStyle = 'rgba(255,255,255,.38)'; g.lineWidth = 1.5; g.setLineDash([4, 3]); g.beginPath(); g.ellipse(cx, cy, 24, 18, 0, 0, 7); g.stroke(); g.setLineDash([]);
+        txt('+', cx, cy + 0.5, 17, 'rgba(255,255,255,.55)', 'center');
+      } else {
+        A.carne(g, cx, cy, estado, k.queijo, k.lado && k.idade < D.chapa.vira ? k.idade / D.chapa.vira : null, jogo.relogio);
+        const pressa = s.quaseQueimando(k), pisca = Math.floor(jogo.relogio * 6) % 2;
+        if (estado === 'crua' || estado === 'assando') { A.ret(g, cx - 20, 427, 40, 6, C.contorno); A.ret(g, cx - 19, 428, 38 * Math.min(1, k.t / D.chapa.doura), 4, C.amarelo); }
+        else if (!pressa || pisca) {
+          const [aviso, cor] = estado === 'queimada' ? ['Queimou', C.vermelhoEsc] : pressa ? [k.lado ? 'Tire já!' : 'Vire já!', C.vermelho] : estado === 'virar' ? ['Vire!', C.amareloEsc] : ['Pronta!', C.verde];
+          A.bloco(g, cx - 24, 425, 48, 13, cor); txt(aviso, cx, 431, 8.5, estado === 'virar' && !pressa ? C.texto : C.branco, 'center');
+        }
+      }
+      if (dica === `chapa${i}`) destaque(cx - 27, 380, 54, 60);
+      if (so) area(138, 344, 132, 134, () => s.usarChapa(0)); else area(i ? 205 : 138, 344, i ? 65 : 67, 134, () => s.usarChapa(i));
+    });
+    for (const p of A.cubasDoHamburguer(s.niveis.hamburguer)) { const abertos = s.mesa.filter((x) => x.pao && !x.fechado); cuba(p, dica, abertos.length > 0 && abertos.every((x) => x.extras.includes(p.id)) && !(p.id === 'cheddar' && s.chapa.some((k) => k?.lado && !k.queijo))); } // apagada: os lanches abertos já têm
+  }
+
   // Vaga ainda sem máquina: mostra o que cabe ali e quanto custa.
   function maquinas(s, dica) {
-    const lugar = (id) => { const [x, y, w, h] = A.VAGAS[id]; if (dica === id) destaque(x, y + 1, w, h - 2); area(x - 1, Math.max(265, y - 1), w + 3, h - 4 + Math.min(4, y - 339 > 0 ? 6 : 0), { geladeira: () => s.usarGeladeira(), fritura: () => s.usarFritura() }[id]); return [x + w / 2, y + h]; };
+    const onde = s.hamburguer ? '-h' : '', lugar = (id) => { const [x, y, w, h] = A.VAGAS[id + onde]; if (dica === id) destaque(x, y + 1, w, h - 2); area(x - 1, Math.max(265, y - 1), w + 3, h - 4 + Math.min(4, y - 339 > 0 ? 6 : 0), { geladeira: () => s.usarGeladeira(), fritura: () => s.usarFritura() }[id]); return [x + w / 2, y + h]; };
     // A máquina quebrada fica apagada no lugar dela
     const quebrada = (id, desenhar, x, y) => { if (parado() !== id || !jogo.niveis[id]) return; g.globalAlpha = 0.4; desenhar(); g.globalAlpha = 1; A.bloco(g, x - 26, y - 7, 52, 14, C.vermelho); txt('Quebrada', x, y, 7.5, C.branco, 'center'); };
-    quebrada('geladeira', () => A.maquina(g, 'geladeira-fechada', 'geladeira'), 236, 300);
-    quebrada('fritura', () => A.maquina(g, 'fritadeira-queimada', 'fritura'), 236, 378);
-    quebrada('prensa', () => A.prensa(g, 138, 255.5, null, false, 0, 64, 86), 170, 300);
+    quebrada('geladeira', () => A.maquina(g, 'geladeira-fechada', 'geladeira' + onde), s.hamburguer ? 170 : 236, 300);
+    quebrada('fritura', () => A.maquina(g, 'fritadeira-queimada', 'fritura' + onde), 236, s.hamburguer ? 306 : 378);
+    if (!s.hamburguer) quebrada('prensa', () => A.prensa(g, 138, 255.5, null, false, 0, 64, 86), 170, 300);
     if (s.niveis.geladeira) {
-      A.maquina(g, s.porta > 0 ? 'geladeira-aberta' : 'geladeira-fechada', 'geladeira');
+      A.maquina(g, s.porta > 0 ? 'geladeira-aberta' : 'geladeira-fechada', 'geladeira' + onde);
       const [cx, base] = lugar('geladeira');
       if (comNomes()) txt('Geladeira', cx, base - 66, 7, C.texto, 'center');
     }
     if (s.niveis.fritura) {
       const estado = s.fritura;
-      A.maquina(g, `fritadeira-${estado}`, 'fritura');
+      A.maquina(g, `fritadeira-${estado}`, 'fritura' + onde);
       const [cx, base] = lugar('fritura'), cy = base - 12;
       if (estado === 'fritando') { A.ret(g, cx - 16, cy - 3, 32, 6, C.contorno); A.ret(g, cx - 15, cy - 2, 30 * (s.oleo / D.tempoDeFritura), 4, C.amarelo); }
       else {
@@ -3529,7 +3989,7 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
   function desenharFiscal() {
     const t = Math.min(1, (jogo.relogio - jogo.abriu) / 1.8), f = jogo.fiscal, passou = f ? jogo.relogio - f.t : 9, pose = f && passou < (f.pose === 'anotando' ? 3 : 1.8) ? f.pose : 'olhando';
     const e = 1 - (1 - t) ** 2, alto = 60 + 55 * e, andando = t < 1 ? Math.abs(Math.sin(jogo.relogio * 9)) * 2 : 0, pulo = pose === 'aprovando' && passou < 0.3 ? Math.sin((passou / 0.3) * Math.PI) * 3 : 0;
-    A.fiscal(g, pose, 135 - 43 * e, 212 + 40 * e - andando - pulo, alto);
+    A.fiscal(g, pose, 135 - (jogo.servico.lugares.length > 1 ? 0 : 43) * e, 212 + 40 * e - andando - pulo, alto);
   }
   function telaServico() {
     const s = jogo.servico, dica = dicaDoTutorial(s);
@@ -3566,6 +4026,7 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
     // bancada
     const treme = jogo.tremor > 0 ? Math.round(Math.sin(jogo.relogio * 60) * 2) : 0;
     const m = s.montagem;
+    if (s.hamburguer) bancadaDeHamburguer(s, dica, treme); else {
     A.peca(g, 'bandeja-curta');
     if (m.pao) A.hotdog(g, 7.5 + treme, 281, m, 122, { embalagem: s.niveis.embalagem });
     else if (s.niveis.ajudante) { figuraEm('ajudante', 14, 279, 48); txt(s.faltaLanche ? 'Já vai o pão!' : 'Tudo pronto!', 94, 303, 8.5, C.vermelhoEsc, 'center'); }
@@ -3578,13 +4039,15 @@ const ENDERECOS = {"ajudante":"imagens/ajudante.webp?v=5c2f9d40","andando-alieni
       if (dica === 'prensa') destaque(138, 258, 64, 83);
       area(136, 265, 67, 77, () => s.usarPrensa());
     }
+    }
     maquinas(s, dica);
     // lixo na beira do balcão, do lado oposto ao sino
-    const temLixo = m.pao && !s.baseDoAjudante;
+    const temLixo = m.pao && !s.baseDoAjudante; // no hambúrguer, `m` é o lanche da vez
     if (comNomes()) { A.bloco(g, 38, 243, 34, 14, temLixo ? C.vermelho : C.inox); txt('Lixo', 56, 250, 7.5, temLixo ? C.branco : '#8d8a90', 'center'); }
-    A.peca(g, 'lixeira-pequena'); area(0, 238, 72, 46, () => s.descartar());
-    if (dica === 'lixo') destaque(1, 238, 72, 46);
-    for (const p of A.cubas(s.niveis.cardapio)) {
+    A.peca(g, 'lixeira-pequena'); if (s.hamburguer && s.mesa[0].pao && s.vagas > 1) area(0, 230, 52, 35, () => s.descartar()); else area(0, 238, 72, 46, () => s.descartar());
+    if (s.hamburguer) mesaDe(s).forEach((cx, i) => { if (s.mesa[i].pao) area(cx - 33, 255, 66, 87, () => s.tocarLanche(i)); }); // o lanche inteiro vale, também o topo
+    if (dica === 'lixo') destaque(1, 238, s.hamburguer ? 35 : 72, 46);
+    for (const p of s.hamburguer ? [] : A.cubas(s.niveis.cardapio)) {
       if (p.id === s.carta?.falta) cuba({ ...p, nome: 'cuba-vazia' }, dica, false); // o ingrediente acabou
       else cuba(p, dica, p.id in m ? m[p.id] : m.extras.includes(p.id));
     }
